@@ -321,3 +321,126 @@ body[data-mode=missions] .scene:not([hidden]){grid-column:1/-1;grid-row:2;min-he
 @media(max-width:560px){.mission-browser .mission-card{grid-template-columns:56px minmax(0,1fr)}}
 
 .company-logo.company-logo-dark{background:#080d16;border-color:#30465c}
+
+/* v0.14 — Archive as an editorial index. All changes stay within the missions experience. */
+@font-face{font-family:'Tahoe Inter';src:url('./fonts/InterVariable.woff2') format('woff2');font-weight:300 600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+body[data-mode=missions] #investigation,body[data-mode=missions] #missionBrowser,body[data-mode=missions] #missionDetailHeader,body[data-mode=missions] #archiveWorkspace{--system:'Tahoe Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--archive-ink:#f0f1f3;--archive-muted:#a6aeb8;--archive-meta:#8b98a6;--archive-line:#282d34;--archive-active:#c1d5e9;--blue:#b9d5ee;font-family:var(--system);color:var(--archive-ink)}
+body[data-mode=missions] #investigation{margin:36px 0 13px}
+body[data-mode=missions] #workspaceHeading{font:300 clamp(36px,4.2vw,64px)/1.06 var(--system);letter-spacing:-.055em;color:#f2f3f4}
+.mission-browser{--system:'Tahoe Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.mission-browser button,.mission-browser input,.mission-browser select,.mission-detail-header button{font-family:var(--system)}
+.mission-browser .catalog-heading{margin:0 0 27px}
+.mission-browser .catalog-kicker{font:400 10px/1.4 var(--system);letter-spacing:.24em;color:#98a8b8;margin:0 0 12px;text-transform:uppercase}
+.mission-browser .catalog-heading p{font-size:14px;line-height:1.7;color:#aeb7c0;max-width:780px;font-weight:400}
+.mission-browser .catalog-switch{gap:30px;border-bottom:1px solid var(--archive-line);margin:0 0 24px}
+.mission-browser .catalog-switch button{font:400 14px/1.4 var(--system);color:#aab3be;padding:11px 0 13px;border:0;border-bottom:1px solid transparent;background:none;white-space:normal}
+.mission-browser .catalog-switch button[aria-pressed=true]{color:#f1f4f6;border-bottom-color:#c8d9e7}
+.mission-browser .catalog-switch button:hover{color:#fff}
+.mission-browser .catalog-switch span{font:400 10px/1.3 var(--mono);margin-left:6px;color:#8fa1b3}
+.mission-browser .archive-search{gap:15px;margin:0 0 13px;grid-template-columns:minmax(0,1fr) auto}
+.mission-browser .search-field label{font:400 10px/1.5 var(--system);text-transform:uppercase;letter-spacing:.14em;color:#a0aab6;margin-bottom:7px}
+.mission-browser .search-box{border:0;border-bottom:1px solid #3b424a;background:transparent;border-radius:0;padding:0 3px;gap:12px;color:#9ca9b6}
+.mission-browser .search-box:focus-within{border-bottom-color:#d4e2ef;outline:none}
+.mission-browser .search-box input{font:400 15px/1.5 var(--system);padding:13px 0;color:#eef0f3;background:transparent;outline:0}
+.mission-browser .search-box input::placeholder{color:#9199a4;opacity:1}
+.mission-browser #archiveClear{font:400 12px/1.4 var(--system);height:44px;padding:0 9px;background:transparent;border:0;border-bottom:1px solid #3b424a;color:#c4cbd3}
+.mission-browser #archiveClear:hover{color:#fff;border-bottom-color:#e3e6eb;background:transparent}
+.mission-browser .archive-filters{gap:9px;margin:0 0 18px}
+.mission-browser .filter-chip{border:1px solid transparent;border-radius:2px;background:none;color:#a7b0ba;font:400 12px/1.35 var(--system);padding:8px 11px;transition:color .14s,background .14s}
+.mission-browser .filter-chip:hover{background:#101317;color:#fff;border-color:#343b44}
+.mission-browser .filter-chip[aria-pressed=true]{background:#14181e;border:1px solid #373f48;color:#e2e8ee}
+.mission-browser .catalog-results-row{align-items:center;gap:16px;margin:0 0 13px;display:flex}
+.mission-browser .archive-results{font:400 12px/1.5 var(--system);color:#b3bac4;margin:0;letter-spacing:.015em}
+.catalog-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-left:auto}
+.catalog-view-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid #282d34;border-radius:2px}
+.catalog-view-switch button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;padding:7px 10px;color:#919ca8;font:400 11px/1.4 var(--system);cursor:pointer;border-radius:1px}
+.catalog-view-switch button svg{width:13px;height:13px;flex:none}
+.catalog-view-switch button:hover,.catalog-view-switch button[aria-pressed=true]{color:#eef1f4;background:#181c22}
+.mission-browser .catalog-filter-details{position:relative;margin:0}
+.mission-browser .catalog-filter-details summary{font:400 12px/1.4 var(--system);min-height:37px;background:transparent;color:#ccd2da;border:1px solid #30363e;padding:9px 12px}
+.mission-browser .catalog-filter-grid{background:#0c1015;border-color:#333b43;padding:14px;position:absolute;right:0;top:100%;width:min(440px,85vw);z-index:5;box-shadow:0 12px 32px #0009}
+.mission-browser .catalog-filter-grid label{font-size:12px}
+.mission-browser .catalog-filter-grid select{font:400 13px/1.4 var(--system);background:#101318;border-color:#343c45}
+.mission-browser .mission-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px;row-gap:0;background:none;border-top:1px solid var(--archive-line)}
+.mission-browser .mission-cards .mission-card{display:grid;grid-template-columns:58px minmax(0,1fr) 26px;align-content:stretch;align-items:start;gap:15px;position:relative;background:transparent;color:var(--archive-ink);border:0;border-bottom:1px solid var(--archive-line);border-radius:0;min-height:136px;margin:0;padding:22px 2px 20px;text-align:left;transition:background .16s,color .16s}
+.mission-browser .mission-cards .mission-card:hover{background:#0d1014;border:0;border-bottom:1px solid #555f6a;color:#fff}
+.mission-browser .mission-cards .mission-card:focus-visible{outline:2px solid #bdd5ee;outline-offset:-2px}
+.mission-browser .mission-cards .mission-card[data-saved=true]{border-color:#46535f}
+.mission-browser .mission-cards .mission-card .mission-org-mark{grid-row:auto;grid-column:1;display:grid;place-items:center;width:58px;height:37px;min-height:37px;align-self:start;margin:2px 0 0;padding:2px;border:0;border-radius:2px;background:none}
+.mission-browser .mission-cards .mission-card .mission-org-mark.mark-light{background:#edeeee;border:0}
+.mission-browser .mission-cards .mission-card .mission-org-mark.mark-dark{background:none;border:0}
+.mission-browser .mission-org-mark img{width:100%;max-height:35px;object-fit:contain}
+.mission-browser .mission-org-text{font:500 9px/1.35 var(--system);letter-spacing:.025em;color:#9ca8b3;text-transform:uppercase;overflow-wrap:normal;text-align:left}
+.mission-copy{display:flex;min-width:0;flex-direction:column;gap:5px;align-items:flex-start}
+.mission-browser .mission-cards .mission-year{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font:400 10px/1.4 var(--system);color:#9aa6b1;letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}
+.mission-date{white-space:nowrap;color:#8f9ba7;font:400 10px/1.4 var(--mono);letter-spacing:.015em}
+.mission-date:before{content:'·';margin-right:7px;color:#68737f}
+.mission-browser .mission-cards .mission-card strong{display:block;font:400 19px/1.28 var(--system);letter-spacing:-.035em;color:#eff1f4;margin:1px 0;overflow-wrap:anywhere}
+.mission-browser .mission-cards .mission-card .mission-summary{font:400 12px/1.55 var(--system);color:#aeb6c0;overflow-wrap:anywhere}
+.mission-browser .mission-cards .mission-card .mission-outcome{display:flex;gap:6px;align-items:flex-start;font:400 11px/1.4 var(--system);letter-spacing:.005em;color:#b8c4d0;margin-top:3px}
+.mission-browser .mission-outcome:before{content:'';width:5px;height:5px;flex:none;margin-top:.42em;border:1px solid #92a6b8;border-radius:50%;background:none}
+.mission-browser .mission-card[data-outcome=ended] .mission-outcome:before{border-radius:0;border-color:#8a929e;background:#8a929e}
+.mission-browser .mission-card[data-outcome=recovered] .mission-outcome:before{background:#bdccd8}
+.mission-browser .mission-card[data-outcome=anomaly] .mission-outcome:before{border-color:#829ab2;background:#829ab2}
+.mission-browser .mission-card .saved-indicator{font:400 10px/1.5 var(--system);color:#d2dce5;border:0;background:none;padding:0}
+.mission-cue{display:flex;min-height:100%;flex-direction:column;justify-content:space-between;align-items:flex-end;color:#b4c1ce}
+.mission-position{font:400 10px/1.4 var(--mono);letter-spacing:.04em;color:#8b98a6}
+.mission-open-arrow{display:block;width:19px;height:19px;flex:none;color:#bdcad7;transition:transform .16s}
+.mission-card:hover .mission-open-arrow{transform:translate(2px,-2px)}
+.mission-browser .mission-cards[data-layout=compact]{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:19px}
+.mission-browser .mission-cards[data-layout=compact] .mission-card{grid-template-columns:44px minmax(0,1fr) 18px;gap:9px;padding:20px 0;min-height:147px}
+.mission-browser .mission-cards[data-layout=compact] .mission-card .mission-org-mark{width:44px;height:31px;min-height:31px}
+.mission-browser .mission-cards[data-layout=compact] .mission-card strong{font-size:16px;line-height:1.25}
+.mission-browser .mission-cards[data-layout=compact] .mission-card .mission-year{font-size:9px}
+.mission-browser .mission-cards[data-layout=compact] .mission-date{font-size:9px}
+.mission-browser .mission-cards[data-layout=compact] .mission-card .mission-summary{font-size:11px}
+.mission-browser .mission-cards[data-layout=compact] .mission-card .mission-outcome{font-size:10px}
+.mission-browser .mission-cards[data-layout=compact] .mission-open-arrow{width:16px;height:16px}
+.mission-browser .archive-pages{justify-content:space-between;padding:14px 0 0;margin:10px 0 5px;font:400 12px/1.5 var(--mono);color:#a7b0ba}
+.mission-browser .archive-pages .button,.mission-browser .directory-shortcut{background:transparent;border:1px solid #373e45;border-radius:0;color:#d4dbe3;font:400 12px/1.4 var(--system)}
+.mission-browser .catalog-disclaimer{font:400 11px/1.75 var(--system);color:#9aa4af!important;border-top:1px solid var(--archive-line);margin-top:22px!important}
+.mission-browser .local-directory{margin-top:26px}
+.mission-browser .local-directory .label{font:400 10px/1.5 var(--system);letter-spacing:.18em;color:#a2aab5}
+.mission-browser .local-directory h3{font:300 27px/1.2 var(--system);letter-spacing:-.035em;color:#eceef2}
+.mission-browser .local-directory>p{color:#aeb6c0;font:400 13px/1.7 var(--system)}
+.mission-browser .local-cards{gap:0 30px;border-top:1px solid var(--archive-line)}
+.mission-browser .local-card{background:transparent;border:0;border-bottom:1px solid var(--archive-line);border-radius:0;padding:22px 2px}
+.mission-browser .company-card-head{grid-template-columns:68px minmax(0,1fr);gap:15px;border:0;margin:0 0 9px;padding:0}
+.mission-browser .company-logo{width:68px;height:43px;border:0;border-radius:2px;padding:5px}
+.mission-browser .company-logo:has(.company-initials){background:transparent}
+.mission-browser .company-initials{font:500 12px/1 var(--system);color:#aab5c0!important;letter-spacing:.08em}
+.mission-browser .company-card-identity h4{font:400 19px/1.25 var(--system)!important;color:#f0f1f4;letter-spacing:-.025em}
+.mission-browser .company-card-identity small{font:400 11px/1.5 var(--system)!important;color:#a1adb7}
+.mission-browser .local-card p{font:400 13px/1.6 var(--system);color:#b0b8c2}
+.mission-browser .local-card small{font:400 11px/1.5 var(--system);color:#929faa}
+.mission-browser .local-card a:not(.company-logo>a){font:400 11px/1.5 var(--system);color:#b9d5ee}
+body[data-mode=missions] .mission-detail-header #backToArchive,body[data-mode=missions] .detail-actions .button{font:400 12px/1.4 var(--system);border-color:#373e46;background:transparent}
+body[data-mode=missions] .detail-heading{border-color:#2c333a}
+body[data-mode=missions] .detail-heading h2{font:300 clamp(31px,4vw,50px)/1.1 var(--system);letter-spacing:-.04em}
+body[data-mode=missions] .detail-incident{font:400 17px/1.5 var(--system);color:#bac4ce}
+body[data-mode=missions] #archiveWorkspace .panel,body[data-mode=missions] #archiveWorkspace #missionInspector,body[data-mode=missions] #archiveWorkspace .mission-media,body[data-mode=missions] #archiveWorkspace .study-branch{border-color:#303840;background:#0a0e13;border-radius:2px}
+body[data-mode=missions] #archiveWorkspace .study-branch[data-branch]{border-top:1px solid #414b55}
+body[data-mode=missions] #archiveWorkspace .panel h3,body[data-mode=missions] #archiveWorkspace .study-branch h4{font-weight:400;color:#eef1f4;letter-spacing:-.02em}
+body[data-mode=missions] #archiveWorkspace .label{color:#a5b1bf}
+body[data-mode=missions] #archiveWorkspace .mission-step{border-color:#313940;background:#0c1117;border-radius:2px}
+@media(max-width:1250px){.mission-browser .mission-cards[data-layout=compact]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.mission-browser .mission-cards{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}.mission-browser .mission-cards[data-layout=compact]{grid-template-columns:repeat(3,minmax(0,1fr))}.mission-browser .local-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.mission-browser .catalog-switch{gap:22px;overflow-x:auto}}
+@media(max-width:650px){
+ body[data-mode=missions] #investigation{margin:25px 0 12px}
+ .mission-browser .catalog-heading{margin-bottom:19px}.mission-browser .catalog-heading p{font-size:13px}
+ .mission-browser .catalog-switch{display:flex;flex-wrap:wrap;gap:0 18px;overflow:visible;margin-bottom:18px}
+ .mission-browser .catalog-switch button{font-size:12px;padding:10px 0;min-height:36px;white-space:normal}
+ .mission-browser .archive-search{gap:9px}.mission-browser .search-box input{font-size:13px}.mission-browser #archiveClear{font-size:12px}
+ .mission-browser .archive-filters{gap:4px;margin-bottom:17px}.mission-browser .filter-chip{font-size:11px;padding:8px}
+ .mission-browser .catalog-results-row{display:flex;align-items:flex-start;gap:10px}
+ .catalog-controls{margin-left:0;gap:9px;width:100%;justify-content:space-between}
+ .mission-browser .catalog-filter-grid{position:static;box-shadow:none;width:100%;min-width:0}
+ .mission-browser .catalog-filter-details[open]{width:100%}
+ .mission-browser .mission-cards,.mission-browser .mission-cards[data-layout=compact]{grid-template-columns:1fr;gap:0}
+ .mission-browser .mission-cards .mission-card,.mission-browser .mission-cards[data-layout=compact] .mission-card{grid-template-columns:50px minmax(0,1fr) 22px;min-height:120px;gap:12px;padding:18px 0}
+ .mission-browser .mission-cards .mission-card .mission-org-mark,.mission-browser .mission-cards[data-layout=compact] .mission-card .mission-org-mark{width:50px;height:33px;min-height:33px}
+ .mission-browser .mission-cards .mission-card strong,.mission-browser .mission-cards[data-layout=compact] .mission-card strong{font-size:17px}
+ .mission-browser .mission-cards .mission-card .mission-year{font-size:10px}
+ .mission-browser .local-cards{grid-template-columns:1fr;gap:0}
+}
+@media(prefers-reduced-motion:reduce){.mission-browser .mission-card,.mission-browser .mission-open-arrow,.mission-browser .filter-chip{transition:none}.mission-card:hover .mission-open-arrow{transform:none}}

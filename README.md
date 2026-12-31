@@ -138,3 +138,12 @@ The mission-card document pictogram is replaced by an organization identity slot
 Brand references: https://www.spacex.com/trademark ; https://www.nasa.gov/nasa-brand-center/brand-guidelines/ ; https://www.esa.int/articles/about-us/esa-partnerships-and-brand-licensing/frequently-asked-questions ; https://www.blueorigin.com/terms-of-use ; https://global.jaxa.jp/policy.html . Official mark sources and assets are listed in global-logos.mjs.
 
 Run `node engine.test.mjs` and `node build-offline.mjs Tahoe-Space-v0.13.html`. The public web remains free and independent, with no operational use or safety certification.
+
+
+## v0.14 — Editorial mission catalog
+
+The mission archive uses an airy, low-chroma editorial index rather than boxed cards. The default three-column desktop index has horizontal entries, hairline dividers, restrained monospaced date/index metadata, official organization identity marks and neutral text outcome labels. A compact view preserves five columns by three rows on wide displays, and both views retain the existing 15 dossiers per page, filters, search, regional company directory, bilingual controls, local saved cases and accessible detail navigation. The selected view is stored locally. Phone and tablet layouts adapt to one or two columns; focus, reduced motion, and full mission names remain available.
+
+The archive and dossier interface use the **Inter** variable Latin font (300–600 weights) from Google Fonts, distributed unmodified from https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 with the upstream SIL Open Font License 1.1 in `fonts/Inter-OFL-1.1.txt` (https://github.com/google/fonts/tree/main/ofl/inter). D-DIN remains in the other sections. The portable build bundles both fonts and licenses without external requests. No mission data, research computations, ownership policy or account/storage features changed.
+
+Run `node engine.test.mjs` and `node build-offline.mjs Tahoe-Space-v0.14.html`.

@@ -14,6 +14,7 @@ let expert=false;
 let active=null,selected=-1,playing=null,chartProjection=null,cursor=null;
 const viewer=createViewer($('spacecraft'));
 let missionId='smap',missionStep=0,archiveGroup='all',archivePage=0,missionView='catalog',archiveTab='cases',companyRegion='all',visualRevealed=false,mediaRenderKey='';
+let archiveLayout='editorial';try{if(localStorage.getItem('tahoe-archive-layout')==='compact')archiveLayout='compact';}catch{}
 let academyOpen=false,academySection='principles';
 const researchDesk=createResearchDesk(archiveCases,{onOpen:id=>openArchiveCase(id),onChange:()=>render()});
 const observableColors={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f',sensor:'#d7a6ff'};
@@ -82,6 +83,30 @@ $('compareMission').addEventListener('click',()=>{const m=currentMission();if(!m
 $('downloadComparison').addEventListener('click',()=>{const cmp=researchDesk.comparison();if(cmp)downloadObject({...cmp,version:'0.7',reportLanguage:getLanguage()},'tahoe-comparacion.json');});
 $('deskArchive').addEventListener('click',()=>showMissionCatalog('cases'));
 const outcomes={partial:'Objetivos parciales',recovered:'Capacidad recuperada',ended:'Pérdida o cancelación',anomaly:'Objetivo principal logrado con anomalía'};
+function applyArchiveLayout(layout=archiveLayout){
+ archiveLayout=layout==='compact'?'compact':'editorial';
+ $('missionCards').dataset.layout=archiveLayout;
+ $('catalogEditorial').setAttribute('aria-pressed',String(archiveLayout==='editorial'));
+ $('catalogCompact').setAttribute('aria-pressed',String(archiveLayout==='compact'));
+}
+for(const [id,layout] of [['catalogEditorial','editorial'],['catalogCompact','compact']])$(id).addEventListener('click',()=>{applyArchiveLayout(layout);try{localStorage.setItem('tahoe-archive-layout',archiveLayout);}catch{}});
+function editorialMissionCard(item,index){
+ const b=node('button',undefined,'mission-card');
+ b.type='button';b.dataset.mission=item.id;b.dataset.outcome=item.severity;b.dataset.saved=String(researchDesk.has(item.id));
+ const copy=node('span',undefined,'mission-copy'),meta=node('span',undefined,'mission-year');
+ meta.append(node('span',item.agency),node('span',item.incidentDate,'mission-date'));
+ const outcome=node('span',outcomes[item.severity]||'Incidente documentado','mission-outcome');
+ copy.append(meta,node('strong',item.name),node('small',localize(item.incident),'mission-summary'),outcome);
+ if(researchDesk.has(item.id))copy.append(node('span','Guardado','saved-indicator'));
+ const cue=node('span',undefined,'mission-cue');
+ const position=node('span',String(index).padStart(2,'0'),'mission-position');position.setAttribute('aria-hidden','true');
+ const arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');arrow.setAttribute('class','mission-open-arrow');arrow.setAttribute('viewBox','0 0 20 20');arrow.setAttribute('aria-hidden','true');const arrowPath=document.createElementNS('http://www.w3.org/2000/svg','path');arrowPath.setAttribute('d','M5 15L15 5M7 5H15V13');arrowPath.setAttribute('fill','none');arrowPath.setAttribute('stroke','currentColor');arrowPath.setAttribute('stroke-width','1.35');arrowPath.setAttribute('stroke-linecap','round');arrowPath.setAttribute('stroke-linejoin','round');arrow.append(arrowPath);
+ cue.append(position,arrow);
+ b.append(missionCardIcon(item),copy,cue,node('span','Abrir expediente','sr-only'));
+ b.addEventListener('click',()=>showCaseDetail(item.id));
+ return b;
+}
+
 function renderMissions(){
  const query=$('missionSearch').value,effectiveGroup=['spacex','nasa'].includes(archiveTab)?archiveTab:archiveGroup,results=searchArchive({query,group:effectiveGroup,outcome:$('archiveOutcome').value}),filtered=orderedArchive(results.cases,{savedOnly:$('savedOnly').checked,saved:researchDesk.savedIds(),sort:$('archiveSort').value}),page=pageArchive(filtered,archivePage);archivePage=page.page;
  const isDirectory=['companies','international'].includes(archiveTab),isInternational=archiveTab==='international';
@@ -94,7 +119,7 @@ function renderMissions(){
  const extraFilters=Number($('archiveOutcome').value!=='all')+Number($('archiveSort').value!=='recent')+Number($('savedOnly').checked);
  $('activeFilterCount').hidden=!extraFilters;set('activeFilterCount',String(extraFilters));
  document.querySelectorAll('.filter-chip[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===archiveGroup)));
- $('missionCards').replaceChildren(...page.items.map(item=>{const b=node('button',undefined,'mission-card');b.type='button';b.dataset.mission=item.id;b.dataset.outcome=item.severity;b.dataset.saved=String(researchDesk.has(item.id));b.append(missionCardIcon(item),node('span',item.agency+' · '+item.incidentDate,'mission-year'),node('strong',item.name),node('small',localize(item.incident)),node('span',t(outcomes[item.severity]||'Incidente documentado'),'mission-outcome'));if(researchDesk.has(item.id))b.append(node('span','Guardado','saved-indicator'));b.append(node('span','Abrir expediente','mission-open-label'));b.addEventListener('click',()=>showCaseDetail(item.id));return b;}));
+ applyArchiveLayout();$('missionCards').replaceChildren(...page.items.map((item,i)=>editorialMissionCard(item,page.page*archivePageSize+i+1)));
  set('missionCount',String(archiveCases.length)+' '+t('expedientes'));
  set('archiveResults',String(page.total)+' '+t('de')+' '+searchArchive({group:effectiveGroup}).cases.length+' '+t('expedientes coincidentes'));
  $('archiveEmpty').hidden=page.total>0;set('archiveEmpty',$('savedOnly').checked?'No hay expedientes guardados que coincidan.':'No se encontraron incidentes con esos filtros. Prueba otro nombre o limpia la búsqueda.');

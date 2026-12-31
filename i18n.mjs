@@ -1,4 +1,10 @@
 const translations=new Map(`
+ARCHIVO INTERNACIONAL / TAHOE	INTERNATIONAL ARCHIVE / TAHOE
+Vista del catálogo	Catalog view
+Vista editorial	Editorial view
+Mosaico compacto	Compact grid
+Archivo	Archive
+Mosaico	Grid
 Rusia / URSS	Russia / USSR
 Rusia	Russia
 Europa	Europe
