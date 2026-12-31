@@ -1,4 +1,16 @@
 const translations=new Map(`
+Investiga incidentes de misiones espaciales civiles: qué ocurrió, sus resultados y las fuentes que los documentan. Abre un expediente para consultar su cronología.	Investigate incidents in civilian space missions: what happened, their outcomes, and the sources that document them. Open a dossier to view its chronology.
+Resumen del expediente	Dossier overview
+Contexto de la misión	Mission context
+Explora el archivo	Explore the archive
+Conoce qué sucedió en misiones espaciales civiles reales, sus resultados y las fuentes que los documentan. Abre un expediente para consultar los detalles y su cronología.	Learn what happened in real civilian space missions, their outcomes and the sources that document them. Open a dossier to view details and its chronology.
+Contenido del archivo	Archive contents
+Expedientes	Dossiers
+Empresas de Chihuahua	Chihuahua companies
+Más filtros	More filters
+Ver empresas coincidentes	View matching companies
+← Volver al catálogo	← Back to catalog
+Exportar expediente	Export dossier
 Buscar en Tahoe Space	Search Tahoe Space
 Cerrar búsqueda	Close search
 Buscar secciones, misiones o empresas	Search sections, missions or companies

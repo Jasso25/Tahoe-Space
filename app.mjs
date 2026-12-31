@@ -10,7 +10,7 @@ let mode='home',dataset=null,imported=null,report=null;
 let expert=false;
 let active=null,selected=-1,playing=null,chartProjection=null,cursor=null;
 const viewer=createViewer($('spacecraft'));
-let missionId='smap',missionStep=0,archiveGroup='all',archivePage=0;
+let missionId='smap',missionStep=0,archiveGroup='all',archivePage=0,missionView='catalog',archiveTab='cases';
 let academyOpen=false,academySection='principles';
 const researchDesk=createResearchDesk(archiveCases,{onOpen:id=>openArchiveCase(id),onChange:()=>render()});
 const observableColors={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f',sensor:'#d7a6ff'};
@@ -47,55 +47,62 @@ function setupLanguage(){
  $('language').addEventListener('change',()=>{stopPlayback();setLanguage($('language').value);translateStatic(document);$('language').value=getLanguage();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();set('levelDescription',expert?'Método, parámetros, métricas y exportación.':'Explicaciones sencillas; parámetros de referencia.');for(const part of anatomyParts){const b=document.querySelector('.part-button[data-part="'+part.id+'"]');if(b)b.textContent=t(part.title);}lesson();render();renderNotes();updateMotionControl();set('noteStatus','');});
 }
 const incidentLabels={normal:'Etapa documentada',incident:'Incidente documentado',partial:'Capacidad parcial',recovered:'Ciencia recuperada',ended:'Misión finalizada'};
-function currentMission(){return archiveCases.find(m=>m.id===missionId)||null;}
+function currentMission(){return missionView==='detail'?archiveCases.find(m=>m.id===missionId)||null:null;}
 function missionCardIcon(id){
  const icons={smap:'<ellipse cx="52" cy="22" rx="22" ry="15"/><rect x="13" y="29" width="15" height="14"/><path d="M27 29 40 20M30 36H7v8h23"/>',hubble:'<rect x="31" y="10" width="18" height="35" rx="6"/><path d="M31 25H8v15h23m18-15h23v15H49M10 30h19M51 30h19"/>',kepler:'<path d="M24 12h27l8 32H17z"/><ellipse cx="37" cy="12" rx="13" ry="5"/><path d="M25 17h24M27 26h24"/>',webb:'<path d="M40 6 47 10v8l-7 4-7-4v-8zM26 14 33 18v8l-7 4-7-4v-8zM54 14 61 18v8l-7 4-7-4v-8zM40 25 47 29v8l-7 4-7-4v-8zM5 43 30 37 75 43 43 52z"/>',intelsat:'<rect x="31" y="14" width="18" height="28"/><path d="M31 25H5v15h26m18-15h26v15H49"/><ellipse cx="40" cy="10" rx="13" ry="6"/>',sentinel:'<rect x="31" y="11" width="18" height="30"/><path d="M31 23H6v13h25m18-13h25v13H49M15 23v13M23 23v13M57 23v13M65 23v13"/>'};
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 80 56');svg.setAttribute('class','mission-icon');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.4');svg.innerHTML=icons[id]||'<rect x="20" y="7" width="40" height="43" rx="4"/><path d="M29 17h22M29 26h22M29 35h16M29 43h10"/><circle cx="55" cy="43" r="8" fill="#102033"/><path d="m52 43 2 2 4-5"/>';return svg;
 }
 function sourceAnchor(title,url){const a=node('a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function updateDashboard(){set('homeCaseCount',archiveCases.length);set('homeModelCount',satelliteGuideModels.length);set('homeSavedCount',researchDesk.savedIds().length);set('homeNoteCount',notes.length);}
-function openArchiveCase(id){if(!archiveCases.some(c=>c.id===id))return;missionId=id;missionStep=0;archiveGroup='all';$('missionSearch').value='';$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';const index=orderedArchive(searchArchive().cases).findIndex(c=>c.id===id);archivePage=Math.max(0,Math.floor(index/archivePageSize));changeMode('missions');$('archiveWorkspace').scrollIntoView({block:'start',behavior:'smooth'});}
+function showCaseDetail(id){if(!archiveCases.some(c=>c.id===id))return;missionId=id;missionStep=0;missionView='detail';viewer.reset();changeMode('missions');$('detailTitle').focus({preventScroll:true});$('missionDetailHeader').scrollIntoView({block:'start',behavior:'smooth'});}
+function openArchiveCase(id){if(!archiveCases.some(c=>c.id===id))return;archiveGroup='all';archiveTab='cases';$('missionSearch').value='';$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';const index=orderedArchive(searchArchive().cases).findIndex(c=>c.id===id);archivePage=Math.max(0,Math.floor(index/archivePageSize));showCaseDetail(id);}
+function showMissionCatalog(tab=archiveTab){missionView='catalog';archiveTab=tab;changeMode('missions');$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
 function updateArchiveFilters(resetPage=true){if(resetPage)archivePage=0;render();}
 $('missionSearch').addEventListener('input',()=>updateArchiveFilters());
 $('archiveOutcome').addEventListener('change',()=>updateArchiveFilters());
 $('savedOnly').addEventListener('change',()=>updateArchiveFilters());$('archiveSort').addEventListener('change',()=>updateArchiveFilters());
 $('archiveClear').addEventListener('click',()=>{$('missionSearch').value='';$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';archiveGroup='all';updateArchiveFilters();$('missionSearch').focus();});
 document.querySelectorAll('.filter-chip').forEach(b=>b.addEventListener('click',()=>{archiveGroup=b.dataset.group;updateArchiveFilters();}));
-$('backToArchive').addEventListener('click',()=>{$('missionBrowser').scrollIntoView({block:'start',behavior:'smooth'});$('missionSearch').focus({preventScroll:true});});
-$('archivePrev').addEventListener('click',()=>{archivePage--;updateArchiveFilters(false);});
-$('archiveNext').addEventListener('click',()=>{archivePage++;updateArchiveFilters(false);});
+for(const [id,tab] of [['catalogCases','cases'],['catalogCompanies','companies'],['directoryShortcut','companies']])$(id).addEventListener('click',()=>{archiveTab=tab;render();if(id==='directoryShortcut')$('catalogCompanies').focus({preventScroll:true});});
+$('backToArchive').addEventListener('click',()=>showMissionCatalog('cases'));
+$('archivePrev').addEventListener('click',()=>{archivePage--;updateArchiveFilters(false);$('archiveResults').scrollIntoView({block:'start',behavior:'smooth'});});
+$('archiveNext').addEventListener('click',()=>{archivePage++;updateArchiveFilters(false);$('archiveResults').scrollIntoView({block:'start',behavior:'smooth'});});
 function renderResearchDesk(){report=researchDesk.render();return report;}
 $('saveMission').addEventListener('click',()=>{const m=currentMission();if(!m)return;researchDesk.toggle(m.id);set('missionSaveStatus',researchDesk.persistent?'Colección actualizada.':'Colección actualizada solo durante esta sesión.');});
 $('compareMission').addEventListener('click',()=>{const m=currentMission();if(!m)return;researchDesk.pick(m.id);changeMode('compare');$('researchDesk').scrollIntoView({block:'start',behavior:'smooth'});});
 $('downloadComparison').addEventListener('click',()=>{const cmp=researchDesk.comparison();if(cmp)downloadObject({...cmp,version:'0.7',reportLanguage:getLanguage()},'tahoe-comparacion.json');});
-$('deskArchive').addEventListener('click',()=>{changeMode('missions');$('missionBrowser').scrollIntoView({block:'start',behavior:'smooth'});});
+$('deskArchive').addEventListener('click',()=>showMissionCatalog('cases'));
 const outcomes={partial:'Objetivos parciales',recovered:'Capacidad recuperada',ended:'Pérdida o cancelación',anomaly:'Objetivo principal logrado con anomalía'};
 function renderMissions(){
  const query=$('missionSearch').value,results=searchArchive({query,group:archiveGroup,outcome:$('archiveOutcome').value}),filtered=orderedArchive(results.cases,{savedOnly:$('savedOnly').checked,saved:researchDesk.savedIds(),sort:$('archiveSort').value}),page=pageArchive(filtered,archivePage);archivePage=page.page;
- if(!page.items.some(m=>m.id===missionId)){missionId=page.items[0]?.id??null;missionStep=0;}
- const m=currentMission();
+ const companyResults=searchArchive({query}).companies;
+ const m=currentMission(),detail=missionView==='detail'&&!!m;
+ $('missionBrowser').hidden=detail;$('missionDetailHeader').hidden=!detail;
+ $('caseCatalog').hidden=archiveTab!=='cases';$('localDirectory').hidden=archiveTab!=='companies';$('catalogCases').setAttribute('aria-pressed',String(archiveTab==='cases'));$('catalogCompanies').setAttribute('aria-pressed',String(archiveTab==='companies'));
+ set('catalogCaseTotal',String(page.total));set('catalogCompanyTotal',String(companyResults.length));
+ const extraFilters=Number($('archiveOutcome').value!=='all')+Number($('archiveSort').value!=='recent')+Number($('savedOnly').checked);
+ $('activeFilterCount').hidden=!extraFilters;set('activeFilterCount',String(extraFilters));
  document.querySelectorAll('.filter-chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===archiveGroup)));
- $('missionCards').replaceChildren(...page.items.map(item=>{const b=node('button',undefined,'mission-card');b.type='button';b.dataset.mission=item.id;b.dataset.outcome=item.severity;b.dataset.saved=String(researchDesk.has(item.id));b.setAttribute('aria-pressed',String(item.id===missionId));b.append(missionCardIcon(item.id),node('span',item.agency+' · '+item.incidentDate,'mission-year'),node('strong',item.name),node('small',localize(item.incident)),node('span',t(outcomes[item.severity]||'Incidente documentado'),'mission-outcome'));if(researchDesk.has(item.id))b.append(node('span','Guardado','saved-indicator'));b.addEventListener('click',()=>{missionId=item.id;missionStep=0;viewer.reset();render();$('archiveWorkspace').scrollIntoView({block:'start',behavior:'smooth'});});return b;}));
+ $('missionCards').replaceChildren(...page.items.map(item=>{const b=node('button',undefined,'mission-card');b.type='button';b.dataset.mission=item.id;b.dataset.outcome=item.severity;b.dataset.saved=String(researchDesk.has(item.id));b.append(missionCardIcon(item.id),node('span',item.agency+' · '+item.incidentDate,'mission-year'),node('strong',item.name),node('small',localize(item.incident)),node('span',t(outcomes[item.severity]||'Incidente documentado'),'mission-outcome'));if(researchDesk.has(item.id))b.append(node('span','Guardado','saved-indicator'));b.append(node('span','Abrir expediente','mission-open-label'));b.addEventListener('click',()=>showCaseDetail(item.id));return b;}));
  set('missionCount',String(archiveCases.length)+' '+t('expedientes'));
- set('archiveResults',String(page.total)+' '+t('de')+' '+archiveCases.length+' '+t('expedientes coincidentes')+(query.trim()||archiveGroup==='chihuahua'?' · '+results.companies.length+' '+t(results.companies.length===1?'empresa del directorio':'empresas del directorio'):''));
+ set('archiveResults',String(page.total)+' '+t('de')+' '+archiveCases.length+' '+t('expedientes coincidentes'));
  $('archiveEmpty').hidden=page.total>0;set('archiveEmpty',$('savedOnly').checked?'No hay expedientes guardados que coincidan.':'No se encontraron incidentes con esos filtros. Prueba otro nombre o limpia la búsqueda.');
+ $('directoryShortcut').hidden=!(page.total===0&&companyResults.length>0&&query.trim());
  $('archivePages').hidden=page.pages<2;$('archivePrev').disabled=page.page===0;$('archiveNext').disabled=page.page>=page.pages-1;set('archivePageLabel',t('Página')+' '+(page.page+1)+' '+t('de')+' '+page.pages);
- const showDirectory=archiveGroup==='chihuahua'||(query.trim()&&results.companies.length);
- $('localDirectory').hidden=!showDirectory;
- set('localCount',String(results.companies.length));
- $('localCards').replaceChildren(...results.companies.map(c=>{const d=node('article',undefined,'local-card');d.append(node('h4',c.name),node('small',localize(c.location)),node('p',localize(c.summary)),node('small',localize(c.status)));for(const [label,url] of c.sources)d.append(sourceAnchor(label,url));return d;}));
- if(showDirectory&&!results.companies.length)$('localCards').append(node('p','No hay empresas del directorio que coincidan.'));
- $('archiveWorkspace').hidden=!m;
- if(!m){$('export').disabled=true;report=null;return;}
+ set('localCount',String(companyResults.length));$('localCards').replaceChildren(...companyResults.map(c=>{const d=node('article',undefined,'local-card');d.append(node('h4',c.name),node('small',localize(c.location)),node('p',localize(c.summary)),node('small',localize(c.status)));for(const [label,url] of c.sources)d.append(sourceAnchor(label,url));return d;}));
+ if(!companyResults.length)$('localCards').append(node('p','No hay empresas del directorio que coincidan.'));
+ $('archiveWorkspace').hidden=!detail;
+ if(!detail){$('export').disabled=true;report=null;return;}
+ set('detailMeta',m.agency+' · '+m.incidentDate+' · '+t(outcomes[m.severity]||'Incidente documentado'));set('detailTitle',m.name);set('detailIncident',localize(m.incident));
  const saved=researchDesk.has(m.id);$('saveMission').setAttribute('aria-pressed',String(saved));set('saveMission',saved?'Quitar guardado':'Guardar expediente');set('missionSaveStatus','');
  if(missionStep>=m.events.length)missionStep=0;
  $('missionSteps').replaceChildren(...m.events.map((ev,i)=>{const b=node('button',undefined,'mission-step');b.type='button';b.dataset.step=i;b.setAttribute('aria-pressed',String(i===missionStep));b.append(node('small',ev.date),node('span',localize(ev.title)));b.addEventListener('click',()=>{missionStep=i;renderMissionStep();});return b;}));
- set('missionAgency',m.agency);set('missionIncident',localize(m.incident));set('missionPurpose',localize(m.purpose));set('missionSubsystem',localize(m.subsystem));set('missionEvidence',localize(m.evidence));set('missionOutcome',localize(m.outcome));set('missionLimits',localize(m.limits));set('missionQuestion',localize(m.question));set('missionAnswer',localize(m.answer));
+ set('missionAgency',m.agency);set('missionIncident','Contexto de la misión');set('missionPurpose',localize(m.purpose));set('missionSubsystem',localize(m.subsystem));set('missionEvidence',localize(m.evidence));set('missionOutcome',localize(m.outcome));set('missionLimits',localize(m.limits));set('missionQuestion',localize(m.question));set('missionAnswer',localize(m.answer));
  $('missionSources').replaceChildren(...m.sources.map(([title,url])=>sourceAnchor(title,url)));
  $('missionRelated').hidden=!m.relatedOrganizations?.length;
  $('relatedLinks').replaceChildren(...(m.relatedOrganizations||[]).map(r=>{const d=node('div');d.append(node('p',r.name+' · '+localize(r.relationship)),sourceAnchor('Fuente de la relación',r.url));return d;}));
  const model=m.illustration==='model';
- set('viewerTitle',m.name+' / '+t('Expediente histórico'));set('viewNotice',model?(m.id==='intelsat'?'MODELO GENÉRICO':'MODELO ILUSTRATIVO'):'FICHA DOCUMENTAL');set('sceneCaption',model?'VISUALIZACIÓN CONCEPTUAL':'ARCHIVO · SIN MODELO DEL VEHÍCULO');set('sceneType',m.agency+' · '+m.name);
+ set('viewerTitle','Resumen del expediente');set('viewNotice',model?(m.id==='intelsat'?'MODELO GENÉRICO':'MODELO ILUSTRATIVO'):'FICHA DOCUMENTAL');set('sceneCaption',model?'VISUALIZACIÓN CONCEPTUAL':'ARCHIVO · SIN MODELO DEL VEHÍCULO');set('sceneType',m.agency+' · '+m.name);
  set('viewerDisclaimer',model?'Cronología documental y modelo artístico. No es una reconstrucción del fallo ni contiene telemetría interna de este incidente.':'Representación documental simbólica. No es un modelo del vehículo, simulación del fallo ni telemetría del vuelo.');
  $('spacecraft').setAttribute('aria-label',m.name+' · '+t(model?'Modelo visual ilustrativo':'Ficha documental simbólica'));
  for(const id of ['rotateLeft','rotateRight','resetView','dragHint'])$(id).hidden=!model;
@@ -134,29 +141,30 @@ $('academyClose').addEventListener('click',()=>toggleAcademy(false));
 document.querySelectorAll('.academy-tab').forEach(b=>b.addEventListener('click',()=>{if(satelliteGuideSections.includes(b.dataset.academy)){academySection=b.dataset.academy;updateAcademy();}}));
 function lesson(){
  document.body.dataset.mode=mode;const home=mode==='home',desk=mode==='compare';$('homeDashboard').hidden=!home;$('homeHero').hidden=!home;$('researchDesk').hidden=!desk;$('archiveWorkspace').hidden=home||desk;$('levelRow').hidden=home||desk;set('sceneCaption','VISUALIZACIÓN CONCEPTUAL');$('dragHint').hidden=false;
- const headings={home:'Centro de exploración',anatomy:'Aula espacial',missions:'Archivo de misiones',real:'Observatorio de datos',simulation:'Laboratorio térmico',sensor:'Laboratorio de señales',import:'Telemetría propia',compare:'Mesa de investigación'};set('workspaceHeading',headings[mode]||headings.home);
+ const headings={home:'Centro de exploración',anatomy:'Aula espacial',missions:'Misiones reales',real:'Observatorio de datos',simulation:'Laboratorio térmico',sensor:'Laboratorio de señales',import:'Telemetría propia',compare:'Mesa de investigación'};set('workspaceHeading',headings[mode]||headings.home);
  const anatomy=mode==='anatomy',sim=mode==='simulation',real=mode==='real',archive=mode==='missions',sensor=mode==='sensor';
- for(const id of ['missionBrowser','missionInspector','missionTimeline','missionResearch','backToArchive'])$(id).hidden=!archive;
+ for(const id of ['missionBrowser','missionInspector','missionTimeline','missionResearch'])$(id).hidden=!archive;
+ $('missionDetailHeader').hidden=true;$('levelRow').hidden=home||desk||archive;$('notebook').hidden=archive;$('glossary').hidden=archive;
  $('sensorControls').hidden=!sensor;
  const heat=$('thermalControl');if(sim&&!expert){$('quickActions').after(heat)}else{$('settingsPanel').querySelector('#thresholdControl').after(heat)}
  for(const id of ['anatomyInspector'])$(id).hidden=!anatomy;
  for(const id of ['eventInspector','replay','stats','plotPanel','evidencePanel'])$(id).hidden=anatomy||archive;
  $('quickActions').hidden=!(real||sim||sensor);
- $('export').hidden=anatomy||home||desk;$('exportCsv').hidden=anatomy||archive||home||desk;
- $('guide').hidden=mode==='import'||home||desk;
+ $('export').hidden=anatomy||home||desk||archive;$('exportCsv').hidden=anatomy||archive||home||desk;
+ $('guide').hidden=mode==='import'||home||desk||archive;$('guideNext').hidden=!anatomy;
  $('settingsPanel').hidden=!expert||archive||anatomy||home||desk;
  if(anatomy){
  set('guideStep','01 / CONOCE');set('guideTitle','¿Cómo funciona un satélite?');set('guideText','Un satélite artificial se mantiene en órbita alrededor de un cuerpo celeste. Usa energía para alimentar sus instrumentos, registrar información y comunicarse con la Tierra. Gira el modelo para explorar sus partes.');
  }else if(archive){
- set('guideStep','02 / DESCUBRE');set('guideTitle','¿Qué ocurrió en estas misiones?');set('guideText','Selecciona una misión, recorre la cronología y compara lo documentado con lo que aún no sabemos.');set('guideNext','Siguiente: datos reales →');
+ set('guideStep','02 / DESCUBRE');set('guideTitle','¿Qué ocurrió en estas misiones?');set('guideText','Selecciona una misión, recorre la cronología y compara lo documentado con lo que aún no sabemos.');
  }else if(real){
- set('guideStep','03 / INVESTIGA');set('guideTitle','Encuentra una anomalía en los datos');set('guideText','Compara una muestra anterior, la anomalía marcada por NASA/JPL y una muestra posterior. Una anomalía es un comportamiento fuera de lo esperado, no necesariamente un fallo.');set('guideNext','Siguiente: experimento →');
+ set('guideStep','03 / INVESTIGA');set('guideTitle','Encuentra una anomalía en los datos');set('guideText','Compara una muestra anterior, la anomalía marcada por NASA/JPL y una muestra posterior. Una anomalía es un comportamiento fuera de lo esperado, no necesariamente un fallo.');
  set('plotHelp','La franja naranja es el intervalo de anomalía publicado; los puntos rojos son alertas del detector. Selecciona la línea azul para explorar muestras. El índice no representa tiempo real.');
  }else if(sim){
- set('guideStep','04 / EXPERIMENTA');set('guideTitle','¿Qué sucede si añadimos calor?');set('guideText','El bloque representa un cuerpo térmico ideal, no SMAP. Cambia el calor añadido, compara antes y después y mira cómo evoluciona su temperatura.');set('guideNext','Siguiente: señales →');
+ set('guideStep','04 / EXPERIMENTA');set('guideTitle','¿Qué sucede si añadimos calor?');set('guideText','El bloque representa un cuerpo térmico ideal, no SMAP. Cambia el calor añadido, compara antes y después y mira cómo evoluciona su temperatura.');
  set('plotHelp','La línea azul muestra la temperatura calculada en kelvin; la discontinua es el modelo sin calor extra. La franja naranja marca el cambio definido en el ensayo.');
  }else if(sensor){
- set('guideStep','05 / EXPERIMENTA');set('guideTitle','¿Un dato anómalo siempre significa una falla?');set('guideText','Cambia el tipo de error de una señal ficticia, su magnitud y el ruido. Compara el error definido con lo que detecta el método.');set('guideNext','Volver a explorar →');set('plotHelp','La línea discontinua representa la referencia ideal conocida del ejercicio. La línea azul contiene las mediciones artificiales; las alertas no son fallas reales.');
+ set('guideStep','05 / EXPERIMENTA');set('guideTitle','¿Un dato anómalo siempre significa una falla?');set('guideText','Cambia el tipo de error de una señal ficticia, su magnitud y el ruido. Compara el error definido con lo que detecta el método.');set('plotHelp','La línea discontinua representa la referencia ideal conocida del ejercicio. La línea azul contiene las mediciones artificiales; las alertas no son fallas reales.');
  }else set('plotHelp','Selecciona un punto de la gráfica para explorar la lectura de tu archivo.');
  updateAcademy();
 }
@@ -166,7 +174,7 @@ function changeMode(next){
  document.querySelectorAll('.tab').forEach(x=>{const on=x.dataset.mode===mode;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
  updateNavSelection();lesson();render();
 }
-function launchMode(next){closeNavigation();if(next==='import'&&!expert)setLevel(true);changeMode(next);if(next==='home'){document.querySelector('.brand').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});return;}$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
+function launchMode(next){closeNavigation();if(next==='missions'){showMissionCatalog('cases');return;}if(next==='import'&&!expert)setLevel(true);changeMode(next);if(next==='home'){document.querySelector('.brand').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});return;}$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
 function setLevel(on){
  expert=on;document.body.classList.toggle('expert',on);
  $('guided').setAttribute('aria-pressed',String(!on));$('advanced').setAttribute('aria-pressed',String(on));
@@ -174,7 +182,7 @@ function setLevel(on){
  if(!on){$('threshold').value='4';$('missing').value='0';$('capacity').value='300';$('emissivity').value='.85';}if(!on&&mode==='import')changeMode('real');else{lesson();render();}
 }
 $('guided').addEventListener('click',()=>setLevel(false));$('advanced').addEventListener('click',()=>setLevel(true));
-$('guideNext').addEventListener('click',()=>{if(mode==='anatomy'){toggleAcademy(!academyOpen);return;}changeMode(mode==='missions'?'real':mode==='real'?'simulation':mode==='simulation'?'sensor':'anatomy');});
+$('guideNext').addEventListener('click',()=>{if(mode==='anatomy')toggleAcademy(!academyOpen);});
 function jumpLesson(which){
  if(!active?.points.length)return;
  stopPlayback();const points=active.points;
@@ -268,7 +276,7 @@ $('settingsToggle').addEventListener('click',closeNavigation);
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>launchMode(b.dataset.mode)));
 document.querySelectorAll('[data-launch-mode]').forEach(b=>b.addEventListener('click',()=>launchMode(b.dataset.launchMode)));
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();launchMode('home');});
-function openNotebook(){closeNavigation();$('notebook').scrollIntoView({block:'start',behavior:'smooth'});$('noteInput').focus({preventScroll:true});}
+function openNotebook(){closeNavigation();$('notebook').hidden=false;$('notebook').scrollIntoView({block:'start',behavior:'smooth'});$('noteInput').focus({preventScroll:true});}
 $('navNotebook').addEventListener('click',openNotebook);$('homeOpenNotebook').addEventListener('click',openNotebook);
 // Global search stays entirely local and reuses the documentary archive filters.
 const globalSearchSections=[
@@ -283,8 +291,7 @@ const globalSearchSections=[
  ['notebook','Cuaderno','Observaciones personales','notebook notes notas observaciones']
 ];
 function openFilteredArchive(query,companies=false){
- missionId='smap';missionStep=0;archiveGroup='all';archivePage=0;$('missionSearch').value=query;$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';launchMode('missions');
- if(companies)document.querySelector('.local-directory')?.scrollIntoView({block:'start',behavior:'smooth'});else $('missionBrowser').scrollIntoView({block:'start',behavior:'smooth'});
+ missionId='smap';missionStep=0;archiveGroup='all';archivePage=0;$('missionSearch').value=query;$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';showMissionCatalog(companies?'companies':'cases');
 }
 function appendSearchGroup(title,items){
  if(!items.length)return;const group=node('section',undefined,'search-result-group');group.append(node('h3',title));for(const item of items){const button=node('button',undefined,'search-result');button.type='button';button.append(node('strong',item.title),node('small',item.detail));button.addEventListener('click',()=>{$('globalSearchDialog').close();item.open();});group.append(button);}$('globalSearchResults').append(group);
@@ -317,6 +324,7 @@ $('motionToggle').addEventListener('click',()=>{motionPaused=!motionPaused;try{l
 motionPreference.addEventListener('change',updateMotionControl);
 for(const id of ['threshold','heat','missing','capacity','emissivity','scenario','magnitude','noise'])$(id).addEventListener('input',()=>{stopPlayback();render();});
 $('csv').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw new Error('Archivo demasiado grande (5 MB).');imported={points:parseCsv(await file.text()),name:file.name};selected=-1;stopPlayback();render();}catch(err){imported=null;render();set('status',err.message);}});
+$('exportMission').addEventListener('click',()=>{if(mode==='missions'&&report)downloadObject({...report,visualization:'Illustrative; does not indicate actual position, attitude, or fault location.'},'tahoe-expediente-'+missionId+'.json');});
 $('export').addEventListener('click',()=>{if(!report)return;const blob=new Blob([JSON.stringify({...report,selectedSample:active?.points[selected]??null,visualization:'Illustrative; does not indicate actual position, attitude, or fault location.'},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='tahoe-analysis-'+mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);});
 
 $('exportCsv').addEventListener('click',()=>{if(!active?.points.length)return;const content='sample,value\n'+active.points.map(p=>p.sample+','+(Number.isFinite(p.value)?p.value:'')).join('\n'),blob=new Blob([content],{type:'text/csv'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='tahoe-'+mode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);});

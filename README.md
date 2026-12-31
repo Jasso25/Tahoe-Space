@@ -97,3 +97,9 @@ Build the offline edition with `node build-offline.mjs Tahoe-Space-v0.8.html`.
 The search icon sits before Home on desktop and stays available beside the mobile menu. Its accessible dialog searches navigation destinations, the 68 documentary mission dossiers, and the separate Chihuahua company directory locally in Spanish and English. The original planet drifts slowly and its decorative surface rotates with CSS; users can pause or resume the motion, and reduced-motion preferences disable it automatically. The motion is decorative, not a simulated spacecraft trajectory. The scientific model and records remain unchanged.
 
 Build the standalone version with `node build-offline.mjs Tahoe-Space-v0.9.html`.
+
+## v0.10 — Focused real-mission archive
+
+The archive opens as a catalog instead of automatically loading an unrelated case. A short introduction explains the documentary scope, while two internal views separate mission dossiers from the independently sourced Chihuahua company directory. Search and organization filters stay prominent; result, sorting and saved-case filters are available under More filters. Selecting a case opens a dedicated detail view with a return action, source-linked evidence, chronology, illustration, local collection controls and downloadable dossier. No scientific content is removed. Cross-section sequential lesson buttons have been removed; the satellite academy's local Learn more control and within-catalog pagination remain.
+
+Build with `node build-offline.mjs Tahoe-Space-v0.10.html`.
