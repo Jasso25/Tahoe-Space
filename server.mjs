@@ -1,0 +1,5 @@
+import http from 'node:http';
+import {readFile} from 'node:fs/promises';
+const routes=new Map([['/','index.html'],['/index.html','index.html'],['/style.css','style.css'],['/app.mjs','app.mjs'],['/engine.mjs','engine.mjs'],['/smap-p1.json','smap-p1.json']]);
+const types={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',mjs:'text/javascript; charset=utf-8',json:'application/json'};
+http.createServer(async(req,res)=>{let path;try{path=new URL(req.url,'http://localhost').pathname;}catch{res.writeHead(400).end();return;}const file=routes.get(path);if(!file||req.method!=='GET'){res.writeHead(404).end('Not found');return;}try{const body=await readFile(new URL('./'+file,import.meta.url));res.writeHead(200,{'Content-Type':types[file.split('.').pop()],'X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});res.end(body);}catch{res.writeHead(404).end('Not found');}}).listen(Number(process.env.PORT||8080),'127.0.0.1',()=>console.log('Tahoe Space: http://127.0.0.1:'+(process.env.PORT||8080)));

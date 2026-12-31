@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {median,analyze,evaluate,parseCsv,thermalLab,rankThermalObservation} from './engine.mjs';
+assert.equal(median([4,1,2,3]),2.5);
+const a=analyze([0,1,0,1,0,1,0,1,12,13,null,12],{baseline:[0,1,0,1,0,1,0,1]});
+assert.deepEqual(a.intervals.map(({start,end})=>[start,end]),[[8,9],[11,11]]);
+assert.equal(a.missing,1);
+assert.equal(evaluate(a.points,[[8,9],[11,11]]).recall,1);
+assert.equal(analyze([1,1,1,1,1,1,1,1,9],{baseline:Array(8).fill(1)}).usable,false);
+assert.deepEqual(parseCsv('sample,value\n0,1\n1,\n2,2').map(x=>x.value),[1,null,2]);
+assert.throws(()=>parseCsv('sample,value\n2,1\n1,2'));
+const s=thermalLab(), fine=thermalLab({dt:2.5});
+assert.ok(Math.abs(s.data.at(-1).value-fine.data.at(-1).value)<1e-5);
+const eq=thermalLab({watts:4,extraWatts:0});
+const stable=thermalLab({initialK:eq.initialEquilibriumK,watts:4,extraWatts:0});
+assert.ok(Math.abs(stable.data.at(-1).value-eq.initialEquilibriumK)<1e-8);
+const vals=s.data.map(x=>x.value),n=thermalLab({extraWatts:0}).data.map(x=>x.value);
+assert.equal(rankThermalObservation(vals,n,vals).eventRMSE,0);
+assert.equal(rankThermalObservation(vals.map(()=>null),n,vals).conclusion,'Insufficient evidence');
+console.log('PASS: median, interval grouping, labels, missingness, baseline rejection, CSV validations, RK4 convergence, equilibrium, hypothesis residual and insufficient evidence.');
+
+import {readFileSync} from 'node:fs';
+const real=JSON.parse(readFileSync(new URL('./smap-p1.json',import.meta.url),'utf8'));
+assert.equal(real.points.length,800);assert.equal(real.training.length,300);assert.ok(real.points.every((x,i)=>x.sample===1800+i&&Number.isFinite(x.value)));
+assert.deepEqual(real.labels,[[2149,2349]]);
+const realRun=analyze(real.points.map(x=>x.value),{baseline:real.training,threshold:4});
+const measured=evaluate(realRun.points,real.labels.map(([a,b])=>[a-1800,b-1800]));
+assert.equal(measured.tp+measured.fp+measured.fn+measured.tn+measured.unknown,800);
+console.log('Real P-1 benchmark (selected window, exploratory only):',JSON.stringify(measured));

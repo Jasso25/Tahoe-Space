@@ -1,9 +1,34 @@
-# 🌌 Tahoe Space
+# Tahoe Space
+**Mission Investigation Lab** · Diego Jasso · Chihuahua, Mexico
 
-Satellite program for UACH — Ingeniería Aeroespacial. Building space technology from Chihuahua, Mexico.
+Independent research prototype for exploratory anomaly investigation in civilian spacecraft telemetry. Tahoe Space (formerly ECHO) is not a flight-certified product, an official UACH project, or a NASA/JPL endorsement.
 
-## About
+## Start
+- Node.js 18+; no third-party runtime dependencies.
+- Run `node server.mjs` and open the printed local URL.
+- Run `node engine.test.mjs` for deterministic unit tests.
+- Static site: all analysis executes in the browser. Imported CSVs remain local. No tracking, API keys, accounts or network uploads.
 
-Tahoe is a satellite program developed at Universidad Autónoma de Chihuahua (UACH).
+## Included case: real NASA SMAP telemetry
+The NASA JPL Telemanom benchmark published by Hundman et al. (2018) contains anonymized, normalized telemetry. Tahoe bundles a contiguous 800-sample P-1 test window [1800, 2599], chosen around the first published anomaly [2149, 2349], plus 300 training values from indices [0, 299]. Values are not volts or watts. Channel-specific physical details and the absolute sampling timeline are unavailable. This is not a generalization benchmark or a root-cause label. Only values and indices were retained; no command information.
 
-Status: In development 🚧
+- Original: https://github.com/khundman/telemanom
+- Paper: https://arxiv.org/abs/1802.04431
+- Data mirror: https://huggingface.co/datasets/appleparan/telemanom
+- Labels: https://github.com/khundman/telemanom/blob/master/labeled_anomalies.csv
+- Source data license notice: TELEMANOM-LICENSE.txt. No endorsement.
+- Re-fetch on Windows with Node and curl.exe: `node fetch-smap.mjs`. The bundled snapshot records retrieval time, source, windows, labels and raw numerical values; the script checks sample completeness. Upstream mirror may change. A specific SHA-256 is reported at retrieval.
+
+## Scientific method
+1. Robust reference detector: median m and median absolute deviation MAD, robust scale = 1.4826 MAD. Flag samples with |(x-m)/scale| >= threshold. Zero dispersion or fewer than eight reference observations is insufficient evidence. Contiguous flags form intervals. Missing values are never interpolated and split intervals. Reference labels evaluate sample-level precision/recall, excluding masked or unevaluable samples; no point adjustment.
+2. Passive thermal laboratory: lumped, isothermal educational body in vacuum. Energy balance C dT/dt = P − εσA(T^4 − T_background^4), with SI quantities and fixed inputs. RK4 steps of 5 seconds and event boundary alignment; analytic radiative equilibrium provides a check. Competing simulated traces are compared by RMSE over observed points. Exact equations do not imply exact real-world predictions. No orbit, propulsion, attitude, flight control, commands, or operational recommendations.
+3. Local CSV schema: sample,value (exactly two columns, strictly increasing finite sample coordinates, numeric values or blank/NA/null). No original physical units inferred. Limits: 5 MB and 100,000 rows. The first quarter is a local exploratory reference, not independent ground truth.
+4. Missing data masking is deterministic, illustrative and optional. Report JSON records data, method results and warnings.
+
+## Validation and limitations
+Default 4 robust-sigma detector on the bundled window: precision 10.8%, recall 2.0% (per sample, no missingness). This poor result is intentionally reported; contextual anomalies require stronger models and separate holdout validation. Do not interpret 12 detector intervals as confirmed spacecraft failures.
+
+The bundled tests cover estimator behavior, flags, gaps, invalid input, exact equilibrium and RK4 step-halving convergence for the chosen scenario, and model residuals. The prototype does not identify real root causes, calibrate uncertainty probabilities, or predict vehicle response. Operational use would require domain-specific validation, calibrated sensors, independent holdouts, qualified engineering review and applicable verification standards. No safety-critical use.
+
+## Roadmap
+Add independent civilian telemetry sources with explicit data licenses, mission-independent validation with pre-registered metrics and held-out cases, calibrated measurement uncertainty, transparent causal hypothesis models and reproducible audit reports. The interface uses original low-poly space illustrations; no Astroneer assets.

@@ -1,0 +1,65 @@
+import {analyze,evaluate,parseCsv,thermalLab,rankThermalObservation} from './engine.mjs';
+const $=id=>document.getElementById(id);
+let mode='real',dataset=null,imported=null,report=null,error='';
+const fmt=(v,n=2)=>v===null||!Number.isFinite(v)?'—':v.toFixed(n);
+const mask=(points,pct)=>points.map((p,i)=>({...p,value:(i*73%100)<pct?null:p.value}));
+const set=(id,s)=>{$(id).textContent=s;};
+function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
+function links(entries){$('sourceLinks').replaceChildren(...entries.map(([label,url])=>{const p=node('p'),a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a);return p;}));}
+function tiles(items){const grid=node('div',undefined,'resultGrid');for(const [label,val] of items){const d=node('div',label),b=node('b',val);d.append(b);grid.append(d);}return grid;}
+function textResult(...items){$('results').replaceChildren(...items);}
+function legend(items){$('legend').replaceChildren(...items.map(([text,color])=>{const el=node('span',text);el.style.setProperty('--swatch',color);return el;}));}
+function graph(points,{baseline=null,thresholds=[],labels=[],detections=[],compare=[]}={}){
+ const svg=$('chart');svg.replaceChildren();if(!points.length)return;
+ const ns='http://www.w3.org/2000/svg',el=(name,attrs,txt)=>{const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;svg.append(e);return e;};
+ const W=800,H=330,L=70,R=18,T=20,B=42,vals=[...points,...compare].map(p=>p.value).concat(thresholds,baseline??[]).filter(Number.isFinite);if(!vals.length)return;
+ let lo=Infinity,hi=-Infinity;for(const v of vals){lo=Math.min(lo,v);hi=Math.max(hi,v);}if(hi===lo){lo-=1;hi+=1;}const g=(hi-lo)*.08;lo-=g;hi+=g;
+ const minX=points[0].sample,maxX=points.at(-1).sample,x=v=>L+(v-minX)/(maxX-minX||1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ for(let j=0;j<=5;j++){const val=lo+(hi-lo)*j/5,cy=y(val);el('line',{x1:L,y1:cy,x2:W-R,y2:cy,stroke:'#294958'});el('text',{x:L-9,y:cy+4,fill:'#9fb9bc','text-anchor':'end','font-size':11},fmt(val,2));}
+ for(let j=0;j<=4;j++){const val=minX+(maxX-minX)*j/4,cx=x(val);el('text',{x:cx,y:H-15,fill:'#9fb9bc','text-anchor':'middle','font-size':11},fmt(val,0));}
+ for(const [a,b] of labels)el('rect',{x:x(a),y:T,width:Math.max(2,x(b)-x(a)),height:H-T-B,fill:'#e8ad66',opacity:'.23'});
+ if(baseline!==null)el('line',{x1:L,y1:y(baseline),x2:W-R,y2:y(baseline),stroke:'#a7b8bc','stroke-dasharray':'5 6'});
+ for(const t of thresholds)if(Number.isFinite(t))el('line',{x1:L,y1:y(t),x2:W-R,y2:y(t),stroke:'#ffca91','stroke-dasharray':'4 5',opacity:'.65'});
+ const trace=(data,color,width,dash='')=>{let d='',open=false;for(const p of data){if(!Number.isFinite(p.value)){open=false;continue;}d+=(open?'L':'M')+x(p.sample).toFixed(2)+' '+y(p.value).toFixed(2)+' ';open=true;}el('path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-dasharray':dash,'stroke-linejoin':'round'});};
+ trace(compare,'#8ec3eb',1.8,'5 4');trace(points,'#8be0c6',2);if(points.length<=2000)for(let i=0;i<points.length;i++){const p=points[i];if(Number.isFinite(p.value)&&!Number.isFinite(points[i-1]?.value)&&!Number.isFinite(points[i+1]?.value))el('circle',{cx:x(p.sample),cy:y(p.value),r:1.9,fill:'#8be0c6'});}
+ for(const a of detections){const p=points[a.start];if(p&&Number.isFinite(p.value))el('circle',{cx:x(p.sample),cy:y(p.value),r:3.5,fill:'#f5a5a2',stroke:'#132b38','stroke-width':1});}
+}
+function render(){
+ const pct=Number($('missing').value),threshold=Number($('threshold').value),heat=Number($('heat').value);
+ set('thresholdText',threshold.toFixed(1)+' σ robustas');set('missingText',pct+'%');set('heatText',heat+' W');
+ $('thresholdControl').hidden=mode==='simulation';$('thermalControl').hidden=mode!=='simulation';$('importControl').hidden=mode!=='import';
+ $('export').disabled=true;error='';report=null;set('status','');$('chart').replaceChildren();$('results').replaceChildren();links([]);
+ if(mode==='simulation'){
+  const event=thermalLab({extraWatts:heat}),normal=thermalLab({extraWatts:0}),obs=mask(event.data,pct),rank=rankThermalObservation(obs.map(x=>x.value),normal.data.map(x=>x.value),event.data.map(x=>x.value));
+  set('caseTitle','Calorímetro pasivo');set('caseBadge','SIMULACIÓN EDUCATIVA');set('caseDescription','Modelo de un cuerpo térmico homogéneo en vacío, con aporte térmico y radiación. No representa un vehículo específico.');
+  set('count',obs.length);set('missingCount',obs.filter(p=>p.value===null).length);set('stat3Label','EQUILIBRIO FINAL');set('stat3',fmt(event.finalEquilibriumK,1)+' K');
+  set('chartTitle','Temperatura vs. tiempo');set('axisUnit','K · segundos');set('evidenceTitle','Comparación de dos hipótesis');
+  graph(obs,{compare:normal.data});legend([['Simulación con calor añadido','#8be0c6'],['Modelo sin cambio','#8ec3eb']]);
+  textResult(tiles([['RMSE sin cambio (K)',fmt(rank.normalRMSE,4)],['RMSE con calor añadido (K)',fmt(rank.eventRMSE,4)]]),node('p',rank.conclusion==='Insufficient evidence'?'Datos insuficientes.':rank.conclusion==='Indistinguishable under this experiment'?'Hipótesis indistinguibles en este ensayo.':rank.conclusion==='Normal model fits better'?'El modelo sin cambio se ajusta mejor.':'El modelo con aporte adicional se ajusta mejor.'),node('p','C·dT/dt = P − εσA(T⁴ − Tfondo⁴). Integración RK4 de 5 s. Los datos se generan con el mismo modelo; esto NO prueba que una causa real sea identificable. Parámetros: C=300 J/K, A=0.025 m², ε=0.85, P inicial=4 W, fondo=3 K, cambio a 2400 s.'));
+  report={mode,model:event.params,observations:obs,comparison:rank,limitations:'Synthetic experiment; same-model comparison, not spacecraft validation.'};
+ }else{
+  const real=mode==='real',source=real?dataset:imported;
+  set('caseTitle',real?'SMAP · canal P-1':'Telemetría propia');set('caseBadge',real?'DATOS REALES ANONIMIZADOS':'ARCHIVO LOCAL');
+  set('caseDescription',real?'Mediciones de un canal relacionado con potencia publicado por JPL. El instrumento exacto, unidades originales y tiempos absolutos fueron anonimizados.':'Importa registros de dos columnas para un análisis exploratorio sin subirlos a un servidor.');
+  if(real)links([['Dataset original · Telemanom','https://github.com/khundman/telemanom'],['Publicación científica · 2018','https://arxiv.org/abs/1802.04431'],['Copia de datos utilizada','https://huggingface.co/datasets/appleparan/telemanom']]);
+  set('stat3Label','INTERVALOS DETECTADOS');set('chartTitle',real?'P-1 · ventana de muestras 1800–2599':'Valores importados');set('axisUnit',real?'NORMALIZADO · índice':'UNIDAD NO ESPECIFICADA');set('evidenceTitle','Evidencia, no causalidad');
+  if(!source){set('count','—');set('missingCount','—');set('stat3','—');set('status',real?'No se pudo cargar la muestra. Verifica el servidor local.':'Selecciona un CSV con encabezado sample,value.');$('legend').replaceChildren();return;}
+  const observed=mask(source.points,pct),r=analyze(observed.map(p=>p.value),{baseline:real?source.training:undefined,threshold});
+  const labels=real?source.labels:[],base=source.points[0].sample,relative=labels.map(([a,b])=>[a-base,b-base]),metrics=evaluate(r.points,relative,threshold);
+  set('count',observed.length);set('missingCount',r.missing);set('stat3',r.usable?r.intervals.length:'—');
+  set('status',r.usable?'Umbral |z robusta| ≥ '+threshold+' · intervalos contiguos. '+(real?'Detector basal experimental, no fiable para decisiones.':''):'Referencia insuficiente o dispersión cero: no se emite detección.');
+  graph(observed,{baseline:r.center,thresholds:r.usable?[r.center-threshold*r.scale,r.center+threshold*r.scale]:[],labels,detections:r.intervals});
+  legend([['Valor observado','#8be0c6'],['Umbral / etiqueta publicada','#e8ad66'],['Inicio de detección','#f5a5a2']]);
+  const rows=[['Mediana de referencia',fmt(r.center,4)],['MAD × 1.4826',fmt(r.scale,4)],['Muestras de referencia',String(r.baselineCount)]];
+  if(metrics)rows.push(['Precisión por muestra',metrics.precision===null?'No definida':fmt(metrics.precision*100,1)+'%'],['Sensibilidad por muestra',metrics.recall===null?'No definida':fmt(metrics.recall*100,1)+'%'],['Muestras sin evaluación',String(metrics.unknown)]);
+  const list=node('div',undefined,'intervals');for(const a of r.intervals){list.append(node('p','▸ '+observed[a.start].sample+' → '+observed[a.end].sample+' · pico |z| '+fmt(a.peak,2)));}
+  textResult(tiles(rows),list,node('p',real?'El recorte contiene la primera anomalía etiquetada (2149–2349). No es una evaluación independiente del detector ni prueba una causa; sus métricas pueden ser bajas. El modelo es un detector simple de referencia.':'Sin etiquetas externas ni un modelo físico no podemos identificar la causa del cambio.'));
+  report={mode,source:real?{mission:source.mission,channel:source.channel,sourceURL:source.sourceURL,mirrorURL:source.mirrorURL,retrievedAt:source.retrievedAt,warning:source.warning}: {name:source.name},threshold,missingPercentage:pct,observations:observed,labels,analysis:r,metrics};
+ }
+ $('export').disabled=false;
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();}));
+for(const id of ['threshold','heat','missing'])$(id).addEventListener('input',render);
+$('csv').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw new Error('Archivo demasiado grande (5 MB).');imported={points:parseCsv(await file.text()),name:file.name};render();}catch(err){imported=null;render();set('status',err.message);}});
+$('export').addEventListener('click',()=>{if(!report)return;const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='tahoe-analysis-'+mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);});
+try{const resp=await fetch('./smap-p1.json');if(!resp.ok)throw Error('dataset');dataset=await resp.json();if(dataset.points.length!==800||dataset.training.length!==300)throw Error('sample length');}catch(e){console.error(e)}render();
