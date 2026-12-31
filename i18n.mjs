@@ -1,4 +1,48 @@
 const translations=new Map(`
+Aprende a tu ritmo.	Learn at your own pace.
+Una idea a la vez. Sin cronómetro ni calificaciones; vuelve, practica o profundiza cuando quieras.	One idea at a time. No timer or grades; return, practice or explore deeper whenever you like.
+Comienza cuando quieras	Start whenever you are ready
+Progreso local · sin plazos	Local progress · no deadlines
+tema practicado	topic practiced
+temas practicados	topics practiced
+temas en este nivel	topics at this level
+practicados	practiced
+Practicado	Practiced
+Tema practicado	Topic practiced
+Elegir tema	Choose topic
+Cerrar temario	Close syllabus
+Entiende	Understand
+Ejemplo	Example
+Practica	Practice
+Conecta	Connect
+Paso	Step
+En palabras simples	In simple terms
+Empieza por entender la idea. La fórmula viene después.	Start by understanding the idea. The formula comes next.
+Leer explicación técnica	Read the technical explanation
+Vamos paso a paso	Let’s go step by step
+La fórmula	The formula
+Ver ejemplo completo	See full worked example
+Probar un minilaboratorio (opcional)	Try a mini-lab (optional)
+Intenta una pregunta	Try a question
+No es un examen. Puedes probar todas las veces que quieras o seguir al siguiente paso.	This is not a test. Try as many times as you like or move to the next step.
+Tómate tu tiempo. Selecciona una respuesta cuando estés listo.	Take your time. Select an answer when you are ready.
+¡Bien!	Well done!
+Veamos la solución	Let’s look at the solution
+Respuesta	Answer
+Casi. Probemos con una pista.	Almost. Let’s try a hint.
+Ver solución	See solution
+¿Cómo se relaciona con el espacio?	How does it relate to space?
+Puedes volver a cualquier paso cuando quieras.	You can return to any step whenever you like.
+Volver a guía	Back to guided lesson
+Ver lección completa	View complete lesson
+Pasos de la lección	Lesson steps
+← Anterior	← Previous
+Ver ejemplo →	See example →
+Practicar →	Practice →
+Ver conexión →	See connection →
+Siguiente tema →	Next topic →
+Elegir otro tema →	Choose another topic →
+Explorar minilaboratorio (opcional)	Explore mini-lab (optional)
 Ciencias	Science
 Ciencias aplicadas	Applied sciences
 TAHOE / AULA DE CIENCIAS	TAHOE / SCIENCE CLASSROOM
