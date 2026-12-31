@@ -85,3 +85,9 @@ A new home dashboard groups learning, documentary research and educational exper
 In research mode the SMAP and synthetic signal exercises add sample-level matching alerts, unlabelled alerts, missed labels and neither-alert-nor-label counts, plus a fixed threshold comparison on the same observations. These results describe the exploratory detector on the included labelled samples only; they neither establish causes nor recommend operating thresholds, and are included in JSON output. The real data, historical archive, six visual mission models, seven educational 2D diagrams, original passive thermal model, CSV import, notebook and D-DIN font license are preserved. The experience stays dependency-free and bilingual.
 
 Use `node engine.test.mjs` to run the model and research-desk tests. Use `node build-offline.mjs Tahoe-Space-v0.7.html` to create the same application as a self-contained HTML file.
+
+## v0.8 — Cinematic identity and simplified navigation
+
+An original, thin geometric vector wordmark replaces the generic headline, using two widely spaced rows with no trailing lines. The rest of the interface retains the bundled D-DIN family at regular weight and uses a quieter black/blue editorial palette, full-width vector space artwork and outlined actions. One persistent navigation exposes Home, Satellites, Missions, Labs, Research Desk and Notebook. Labs has an accessible disclosure with all four research/education views, including CSV import (which enables the research experience automatically); the compact navigation remains usable on phones. All v0.7 data, models, safety limits, local collections and notes are preserved.
+
+Build the offline edition with `node build-offline.mjs Tahoe-Space-v0.8.html`.

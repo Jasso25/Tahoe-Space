@@ -1,4 +1,16 @@
 const translations=new Map(`
+Navegación principal	Main navigation
+Menú	Menu
+Satélites	Satellites
+Laboratorios	Laboratories
+Telemetría SMAP	SMAP telemetry
+Datos reales de NASA/JPL	Real NASA/JPL data
+Simulación de temperatura	Temperature simulation
+Importar CSV	Import CSV
+Investiga tus propios datos	Investigate your own data
+Cuaderno	Notebook
+Explora el espacio. Comprende la evidencia.	Explore space. Understand the evidence.
+Ajustes	Settings
 SPACE SCIENCE / CHIHUAHUA, MÉXICO	SPACE SCIENCE / CHIHUAHUA, MEXICO
 Explora.	Explore.
 Investiga.	Investigate.

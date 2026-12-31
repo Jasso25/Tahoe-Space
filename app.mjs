@@ -164,9 +164,9 @@ function changeMode(next){
  if(!['home','anatomy','missions','real','simulation','sensor','import','compare'].includes(next))return;
  stopPlayback();if(next!=='anatomy')academyOpen=false;mode=next;selected=-1;
  document.querySelectorAll('.tab').forEach(x=>{const on=x.dataset.mode===mode;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
- lesson();render();
+ updateNavSelection();lesson();render();
 }
-function launchMode(next){changeMode(next);if(next==='home'){window.scrollTo({top:0,behavior:'smooth'});return;}$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
+function launchMode(next){closeNavigation();if(next==='import'&&!expert)setLevel(true);changeMode(next);if(next==='home'){document.querySelector('.brand').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});return;}$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
 function setLevel(on){
  expert=on;document.body.classList.toggle('expert',on);
  $('guided').setAttribute('aria-pressed',String(!on));$('advanced').setAttribute('aria-pressed',String(on));
@@ -254,10 +254,22 @@ function render(){
  }
  $('export').disabled=false;$('exportCsv').disabled=false;refreshViewer();
 }
+const narrowNav=window.matchMedia('(max-width: 1040px)');
+function setMobileNavigation(open){const show=open&&narrowNav.matches;$('mainNav').classList.toggle('mobile-open',show);$('menuToggle').setAttribute('aria-expanded',String(show));}
+function setLabNavigation(open){$('labMenu').hidden=!open;$('labToggle').setAttribute('aria-expanded',String(open));}
+function closeNavigation(){setLabNavigation(false);setMobileNavigation(false);}
+function updateNavSelection(){const lab=['real','simulation','sensor','import'].includes(mode);$('labToggle').classList.toggle('active',lab);}
+$('menuToggle').addEventListener('click',()=>{const next=$('menuToggle').getAttribute('aria-expanded')!=='true';if(next){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');setMobileNavigation(true);}else closeNavigation();});
+$('labToggle').addEventListener('click',()=>setLabNavigation($('labMenu').hidden));
+narrowNav.addEventListener('change',closeNavigation);
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))setLabNavigation(false);if(!e.target.closest('#mainNav,#menuToggle'))setMobileNavigation(false);});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('labMenu').hidden){setLabNavigation(false);$('labToggle').focus();}else if($('menuToggle').getAttribute('aria-expanded')==='true'){closeNavigation();$('menuToggle').focus();}});
+$('settingsToggle').addEventListener('click',closeNavigation);
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>launchMode(b.dataset.mode)));
- document.querySelectorAll('[data-launch-mode]').forEach(b=>b.addEventListener('click',()=>launchMode(b.dataset.launchMode)));
- document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();launchMode('home');});
- $('navArchive').addEventListener('click',e=>{e.preventDefault();launchMode('missions');});$('navDesk').addEventListener('click',e=>{e.preventDefault();launchMode('compare');});$('homeOpenNotebook').addEventListener('click',()=>$('notebook').scrollIntoView({block:'start',behavior:'smooth'}));
+document.querySelectorAll('[data-launch-mode]').forEach(b=>b.addEventListener('click',()=>launchMode(b.dataset.launchMode)));
+document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();launchMode('home');});
+function openNotebook(){closeNavigation();$('notebook').scrollIntoView({block:'start',behavior:'smooth'});$('noteInput').focus({preventScroll:true});}
+$('navNotebook').addEventListener('click',openNotebook);$('homeOpenNotebook').addEventListener('click',openNotebook);
 for(const id of ['threshold','heat','missing','capacity','emissivity','scenario','magnitude','noise'])$(id).addEventListener('input',()=>{stopPlayback();render();});
 $('csv').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw new Error('Archivo demasiado grande (5 MB).');imported={points:parseCsv(await file.text()),name:file.name};selected=-1;stopPlayback();render();}catch(err){imported=null;render();set('status',err.message);}});
 $('export').addEventListener('click',()=>{if(!report)return;const blob=new Blob([JSON.stringify({...report,selectedSample:active?.points[selected]??null,visualization:'Illustrative; does not indicate actual position, attitude, or fault location.'},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='tahoe-analysis-'+mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);});
