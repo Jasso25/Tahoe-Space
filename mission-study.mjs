@@ -79,3 +79,9 @@ export function missionStudyBranches(m){
   {key:'learning',title:'Límites y aprendizaje',fields:[['Qué no demuestra el expediente',m.limits],['Aprendizaje del caso',m.studyLearning??m.answer],['Pregunta para investigar',m.question]]}
  ];
 }
+
+// Only recognize actual YouTube video links. Never embed arbitrary hosts or untrusted markup.
+export function youtubeVideoId(value){
+ try{const u=new URL(String(value).trim());if(u.protocol!=='https:'||u.username||u.password||u.port)return null;const host=u.hostname.toLowerCase();let id;if(host==='youtu.be')id=u.pathname.split('/')[1];else if(['youtube.com','www.youtube.com','m.youtube.com','youtube-nocookie.com','www.youtube-nocookie.com'].includes(host)){if(u.pathname==='/watch')id=u.searchParams.get('v');else if(/^\/(embed|shorts|live)\//.test(u.pathname))id=u.pathname.split('/')[2];}return typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)?id:null;}catch{return null;}
+}
+export function youtubeEmbedURL(value,origin=''){const id=youtubeVideoId(value);if(!id)return null;const u=new URL('https://www.youtube-nocookie.com/embed/'+id);if(/^https?:\/\//.test(origin))u.searchParams.set('origin',origin);u.searchParams.set('playsinline','1');return u.href;}

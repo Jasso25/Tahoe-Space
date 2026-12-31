@@ -157,3 +157,7 @@ for(const m of archiveCases){assert.equal(missionStudyBranches(m).length,3);asse
 assert.equal(archiveCases.find(m=>m.id==='starship-flight-14').events.length,4);assert(archiveCases.find(m=>m.id==='starliner-cft').events.length>=6);
 for(const [id,items] of Object.entries(officialMissionMedia)){assert(archiveCases.some(m=>m.id===id));for(const media of items){assert(media.url.startsWith('https://'));if(media.asset)assert(media.asset.startsWith('https://assets.science.nasa.gov/'));}}
 console.log('PASS: 15 dossiers per page, 68 three-branch studies, primary-source timeline additions and official audiovisual metadata.');
+
+import {youtubeVideoId,youtubeEmbedURL} from './mission-study.mjs';
+assert.equal(youtubeVideoId('https://youtu.be/SqAVWvOT-1c?t=9'),'SqAVWvOT-1c');assert.equal(youtubeVideoId('https://www.youtube.com/watch?v=KXysNxbGdCg'),'KXysNxbGdCg');assert.equal(youtubeVideoId('https://www.youtube.com.evil.example/watch?v=KXysNxbGdCg'),null);assert.equal(youtubeVideoId('javascript:alert(1)'),null);assert.equal(youtubeVideoId('https://youtube.com/watch?v=bad'),null);assert(youtubeEmbedURL('https://youtu.be/SqAVWvOT-1c','http://localhost:8080').startsWith('https://www.youtube-nocookie.com/embed/SqAVWvOT-1c?'));
+console.log('PASS: validated YouTube URLs, privacy-enhanced embedded player and hostile host rejection.');

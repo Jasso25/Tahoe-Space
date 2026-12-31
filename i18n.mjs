@@ -1,4 +1,18 @@
 const translations=new Map(`
+Sitio oficial	Official website
+Logotipo de la organización	Organization logo
+Abrir enlace de YouTube	Open YouTube link
+Reproduce un video de referencia por tu cuenta. Un enlace personal no forma parte del archivo oficial.	Play your own reference video. A personal link is not part of the official archive.
+Enlace de YouTube	YouTube link
+Cargar	Load
+Video personal de YouTube	Personal YouTube video
+Introduce un enlace de video de YouTube válido.	Enter a valid YouTube video link.
+Referencia personal, no verificada por Tahoe.	Personal reference, not verified by Tahoe.
+Ver video en Tahoe	Watch video in Tahoe
+El reproductor se carga solo al seleccionarlo.	The player loads only when selected.
+Abrir en YouTube	Open on YouTube
+YouTube puede bloquear el reproductor en un archivo local. Abre Tahoe desde su servidor o utiliza el enlace original.	YouTube may block the player in a local file. Open Tahoe from its server or use the original link.
+Si el propietario restringe la reproducción integrada, utiliza el enlace original.	If the owner restricts embedded playback, use the original link.
 Se abre en el sitio del proveedor.	Opens on the publisher’s website.
 MATERIAL AUDIOVISUAL OFICIAL	OFFICIAL AUDIOVISUAL MATERIAL
 Video de la misión	Mission video

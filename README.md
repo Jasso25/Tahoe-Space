@@ -109,3 +109,13 @@ Build with `node build-offline.mjs Tahoe-Space-v0.10.html`.
 The catalog now displays 15 dossiers per page (five columns by three rows on large displays, fewer columns on smaller displays). Every dossier has a chronological event sequence and three analytic branches: objectives and scope, documentary evidence and results, and limits and learning. Additional primary-source milestones have been added for specific cases. Official audiovisual references specify whether the material is a webcast, actual context, an overview, or a later visualization. Selected NASA SVS visual/archival files can be streamed on demand through native controls; the rest link to the verified publisher's video page rather than copying its media. Unverified videos are never fabricated. The page and analysis remain usable offline; external media needs internet access. The illustrative viewer remains optional. Neither footage nor the branching layout proves a physical cause.
 
 Build with `node build-offline.mjs Tahoe-Space-v0.11.html`.
+
+## v0.12 — Organization shortcuts and embedded YouTube
+
+The archive groups all dossiers, SpaceX, NASA, and the Chihuahua company directory in four independent navigation tabs. Search and advanced filters work within the selected organization. Official YouTube links render an on-demand privacy-enhanced iframe rather than simply opening a new page. Personal video URLs are validated and shown separately, never added to the official record. Other media remains on its official provider where a valid YouTube upload could not be verified. YouTube may restrict embedded playback or reject local file URLs; serve Tahoe over HTTP using the existing Node server and keep the original source link available. No YouTube video files are downloaded or rebroadcast by Tahoe.
+
+Build with `node build-offline.mjs Tahoe-Space-v0.12.html`.
+
+Company directory cards display the source-verified corporate marks for identification, with links to the respective official websites (not an assertion of endorsement or local incident attribution). The downloadable visual assets retain their original proportions and artwork. The separate company presence and incident records remain unchanged.
+
+For a portable browser preview with YouTube's required HTTP referrer, keep the generated HTML, `preview-local.cjs`, and `ABRIR_TAHOE.cmd` in one directory. Double-click the Windows launcher (Node.js must be installed). It serves only that HTML on a random loopback port and opens the default browser. Close the server window when finished.

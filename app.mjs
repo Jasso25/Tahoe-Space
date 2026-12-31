@@ -1,5 +1,6 @@
 import {t,getLanguage,setLanguage,translateStatic,localize} from './i18n.mjs';
-import {officialMissionMedia,missionStudyBranches} from './mission-study.mjs';
+import {companyLogos} from './company-logos.mjs';
+import {officialMissionMedia,missionStudyBranches,youtubeVideoId,youtubeEmbedURL} from './mission-study.mjs';
 import {archiveCases,searchArchive,pageArchive,archivePageSize,normalizeArchiveText} from './archive.mjs';
 import {createResearchDesk,orderedArchive,detectorThresholdReview} from './research-desk.mjs';
 import {renderSatelliteAcademy,satelliteGuideSections,satelliteGuideModels} from './satellite-guide.mjs';
@@ -64,8 +65,8 @@ $('archiveOutcome').addEventListener('change',()=>updateArchiveFilters());
 $('savedOnly').addEventListener('change',()=>updateArchiveFilters());$('archiveSort').addEventListener('change',()=>updateArchiveFilters());
 $('archiveClear').addEventListener('click',()=>{$('missionSearch').value='';$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';archiveGroup='all';updateArchiveFilters();$('missionSearch').focus();});
 document.querySelectorAll('.filter-chip').forEach(b=>b.addEventListener('click',()=>{archiveGroup=b.dataset.group;updateArchiveFilters();}));
-for(const [id,tab] of [['catalogCases','cases'],['catalogCompanies','companies'],['directoryShortcut','companies']])$(id).addEventListener('click',()=>{archiveTab=tab;render();if(id==='directoryShortcut')$('catalogCompanies').focus({preventScroll:true});});
-$('backToArchive').addEventListener('click',()=>showMissionCatalog('cases'));
+for(const [id,tab] of [['catalogCases','cases'],['catalogSpaceX','spacex'],['catalogNASA','nasa'],['catalogCompanies','companies'],['directoryShortcut','companies']])$(id).addEventListener('click',()=>{archiveTab=tab;archiveGroup='all';archivePage=0;render();if(id==='directoryShortcut')$('catalogCompanies').focus({preventScroll:true});});
+$('backToArchive').addEventListener('click',()=>showMissionCatalog(archiveTab));
 $('archivePrev').addEventListener('click',()=>{archivePage--;updateArchiveFilters(false);$('archiveResults').scrollIntoView({block:'start',behavior:'smooth'});});
 $('archiveNext').addEventListener('click',()=>{archivePage++;updateArchiveFilters(false);$('archiveResults').scrollIntoView({block:'start',behavior:'smooth'});});
 function renderResearchDesk(){report=researchDesk.render();return report;}
@@ -75,22 +76,22 @@ $('downloadComparison').addEventListener('click',()=>{const cmp=researchDesk.com
 $('deskArchive').addEventListener('click',()=>showMissionCatalog('cases'));
 const outcomes={partial:'Objetivos parciales',recovered:'Capacidad recuperada',ended:'Pérdida o cancelación',anomaly:'Objetivo principal logrado con anomalía'};
 function renderMissions(){
- const query=$('missionSearch').value,results=searchArchive({query,group:archiveGroup,outcome:$('archiveOutcome').value}),filtered=orderedArchive(results.cases,{savedOnly:$('savedOnly').checked,saved:researchDesk.savedIds(),sort:$('archiveSort').value}),page=pageArchive(filtered,archivePage);archivePage=page.page;
+ const query=$('missionSearch').value,effectiveGroup=['spacex','nasa'].includes(archiveTab)?archiveTab:archiveGroup,results=searchArchive({query,group:effectiveGroup,outcome:$('archiveOutcome').value}),filtered=orderedArchive(results.cases,{savedOnly:$('savedOnly').checked,saved:researchDesk.savedIds(),sort:$('archiveSort').value}),page=pageArchive(filtered,archivePage);archivePage=page.page;
  const companyResults=searchArchive({query}).companies;
  const m=currentMission(),detail=missionView==='detail'&&!!m;
  $('missionBrowser').hidden=detail;$('missionDetailHeader').hidden=!detail;
- $('caseCatalog').hidden=archiveTab!=='cases';$('localDirectory').hidden=archiveTab!=='companies';$('catalogCases').setAttribute('aria-pressed',String(archiveTab==='cases'));$('catalogCompanies').setAttribute('aria-pressed',String(archiveTab==='companies'));
- set('catalogCaseTotal',String(page.total));set('catalogCompanyTotal',String(companyResults.length));
+ $('caseCatalog').hidden=archiveTab==='companies';$('localDirectory').hidden=archiveTab!=='companies';$('archiveFilters').hidden=archiveTab!=='cases';for(const [id,tab] of [['catalogCases','cases'],['catalogSpaceX','spacex'],['catalogNASA','nasa'],['catalogCompanies','companies']])$(id).setAttribute('aria-pressed',String(archiveTab===tab));
+ const countFor=group=>orderedArchive(searchArchive({query,group,outcome:$('archiveOutcome').value}).cases,{savedOnly:$('savedOnly').checked,saved:researchDesk.savedIds()}).length;set('catalogCaseTotal',String(countFor('all')));set('catalogSpaceXTotal',String(countFor('spacex')));set('catalogNASATotal',String(countFor('nasa')));set('catalogCompanyTotal',String(companyResults.length));
  const extraFilters=Number($('archiveOutcome').value!=='all')+Number($('archiveSort').value!=='recent')+Number($('savedOnly').checked);
  $('activeFilterCount').hidden=!extraFilters;set('activeFilterCount',String(extraFilters));
  document.querySelectorAll('.filter-chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===archiveGroup)));
  $('missionCards').replaceChildren(...page.items.map(item=>{const b=node('button',undefined,'mission-card');b.type='button';b.dataset.mission=item.id;b.dataset.outcome=item.severity;b.dataset.saved=String(researchDesk.has(item.id));b.append(missionCardIcon(item.id),node('span',item.agency+' · '+item.incidentDate,'mission-year'),node('strong',item.name),node('small',localize(item.incident)),node('span',t(outcomes[item.severity]||'Incidente documentado'),'mission-outcome'));if(researchDesk.has(item.id))b.append(node('span','Guardado','saved-indicator'));b.append(node('span','Abrir expediente','mission-open-label'));b.addEventListener('click',()=>showCaseDetail(item.id));return b;}));
  set('missionCount',String(archiveCases.length)+' '+t('expedientes'));
- set('archiveResults',String(page.total)+' '+t('de')+' '+archiveCases.length+' '+t('expedientes coincidentes'));
+ set('archiveResults',String(page.total)+' '+t('de')+' '+searchArchive({group:effectiveGroup}).cases.length+' '+t('expedientes coincidentes'));
  $('archiveEmpty').hidden=page.total>0;set('archiveEmpty',$('savedOnly').checked?'No hay expedientes guardados que coincidan.':'No se encontraron incidentes con esos filtros. Prueba otro nombre o limpia la búsqueda.');
  $('directoryShortcut').hidden=!(page.total===0&&companyResults.length>0&&query.trim());
  $('archivePages').hidden=page.pages<2;$('archivePrev').disabled=page.page===0;$('archiveNext').disabled=page.page>=page.pages-1;set('archivePageLabel',t('Página')+' '+(page.page+1)+' '+t('de')+' '+page.pages);
- set('localCount',String(companyResults.length));$('localCards').replaceChildren(...companyResults.map(c=>{const d=node('article',undefined,'local-card');d.append(node('h4',c.name),node('small',localize(c.location)),node('p',localize(c.summary)),node('small',localize(c.status)));for(const [label,url] of c.sources)d.append(sourceAnchor(label,url));return d;}));
+ set('localCount',String(companyResults.length));$('localCards').replaceChildren(...companyResults.map(c=>{const d=node('article',undefined,'local-card');const head=node('div',undefined,'company-card-head'),identity=node('div',undefined,'company-card-identity'),mark=node('div',undefined,'company-logo');const logo=companyLogos[c.name];const fallback=node('span',c.name.split(/[ /]+/).slice(0,2).map(w=>w[0]).join(''),'company-initials');if(logo){const a=sourceAnchor('',logo.source);a.setAttribute('aria-label',t('Sitio oficial')+' · '+c.name);a.title=t('Logotipo de la organización')+' · '+c.name;const img=document.createElement('img');img.src=logo.image;img.alt='';img.decoding='async';img.addEventListener('error',()=>{a.replaceChildren(fallback);});a.append(img);mark.append(a);}else mark.append(fallback);identity.append(node('h4',c.name),node('small',localize(c.location)));head.append(mark,identity);d.append(head,node('p',localize(c.summary)),node('small',localize(c.status)));for(const [label,url] of c.sources)d.append(sourceAnchor(label,url));return d;}));
  if(!companyResults.length)$('localCards').append(node('p','No hay empresas del directorio que coincidan.'));
  $('archiveWorkspace').hidden=!detail;
  if(!detail){$('export').disabled=true;report=null;return;}
@@ -113,8 +114,17 @@ function renderMissions(){
  $('export').disabled=false;renderMissionStep();
 }
 const mediaTypes={replay:'Retransmisión oficial', 'replay-page':'Página oficial de la transmisión', documentary:'Documental oficial', visualization:'Visualización oficial (no es grabación del fallo)', launch:'Grabación del lanzamiento (no del incidente)', context:'Material contextual (no del incidente)', overview:'Resumen de misión (no del incidente)', 'incident-context':'Material relacionado con el incidente (no necesariamente lo muestra)'};
-function stopMissionPlayers(){for(const v of $('mediaList').querySelectorAll('video')){v.pause();v.removeAttribute('src');v.load();}}
+function stopMissionPlayers(){for(const v of $('mediaList').querySelectorAll('video')){v.pause();v.removeAttribute('src');v.load();}for(const f of document.querySelectorAll('#mediaList iframe,#personalPlayer iframe'))f.remove();$('personalPlayer').replaceChildren();$('personalVideoUrl').value='';$('personalVideoStatus').textContent='';$('personalMedia').open=false;}
 function clearMissionMedia(){if(!$('missionMedia'))return;stopMissionPlayers();$('missionMedia').hidden=true;$('mediaList').replaceChildren();mediaRenderKey='';}
+function buildYouTubePlayer(url,title){
+ const src=youtubeEmbedURL(url,location.origin);if(!src)return null;
+ const player=node('div',undefined,'youtube-player');
+ const frame=document.createElement('iframe');frame.src=src;frame.title=title;frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='encrypted-media; picture-in-picture; fullscreen; web-share';frame.allowFullscreen=true;player.append(frame);
+ const fallback=sourceAnchor('Abrir en YouTube','https://www.youtube.com/watch?v='+youtubeVideoId(url));fallback.className='youtube-fallback';player.append(fallback);
+ if(location.protocol==='file:')player.append(node('p','YouTube puede bloquear el reproductor en un archivo local. Abre Tahoe desde su servidor o utiliza el enlace original.','media-hint'));else player.append(node('p','Si el propietario restringe la reproducción integrada, utiliza el enlace original.','media-hint'));
+ return player;
+}
+$('personalVideoForm').addEventListener('submit',e=>{e.preventDefault();const url=$('personalVideoUrl').value;const player=buildYouTubePlayer(url,t('Video personal de YouTube'));if(!player){$('personalPlayer').replaceChildren();set('personalVideoStatus','Introduce un enlace de video de YouTube válido.');return;}set('personalVideoStatus','Referencia personal, no verificada por Tahoe.');$('personalPlayer').replaceChildren(player);});
 function renderOfficialMedia(m){
  const entries=officialMissionMedia[m.id]??[];const key=m.id+'|'+getLanguage();$('missionMedia').hidden=false;
  if(mediaRenderKey!==key){stopMissionPlayers();mediaRenderKey=key;$('mediaList').replaceChildren();
@@ -122,7 +132,7 @@ function renderOfficialMedia(m){
  for(const media of [...entries].sort((a,b)=>Number(!!b.asset)-Number(!!a.asset))){
   const card=node('article',undefined,'official-media-card');card.append(node('span',mediaTypes[media.kind],'media-kind'),node('h4',media.title),node('p',media.publisher,'media-credit'));
   if(media.asset){const player=node('div',undefined,'official-player');const play=node('button','Reproducir video oficial','button primary');play.type='button';play.addEventListener('click',()=>{const v=document.createElement('video');v.controls=true;v.preload='none';v.playsInline=true;v.src=media.asset;v.setAttribute('aria-label',media.title);v.addEventListener('error',()=>{player.replaceChildren(node('p','No se pudo reproducir aquí. Abre la fuente oficial.'));});player.replaceChildren(v);v.play().catch(()=>{});});player.append(play);card.append(player);}
-  const link=sourceAnchor(media.asset?'Abrir fuente audiovisual':media.kind==='replay-page'?'Ver transmisión en la página oficial':'Ver video en su fuente oficial',media.url);link.className='official-media-link';if(!media.asset){const preview=node('div',undefined,'external-media-preview');const icon=node('span','▷','media-play-icon');icon.setAttribute('aria-hidden','true');preview.append(icon,link,node('small','Se abre en el sitio del proveedor.'));card.append(preview);}else card.append(link);$('mediaList').append(card);
+  const link=sourceAnchor(media.asset?'Abrir fuente audiovisual':media.kind==='replay-page'?'Ver transmisión en la página oficial':'Ver video en su fuente oficial',media.url);link.className='official-media-link';if(!media.asset&&youtubeVideoId(media.url)){const wrap=node('div',undefined,'youtube-preview');const play=node('button','Ver video en Tahoe','button primary');play.type='button';play.addEventListener('click',()=>{const player=buildYouTubePlayer(media.url,media.title);if(player)wrap.replaceChildren(player);});wrap.append(play,node('small','El reproductor se carga solo al seleccionarlo.'));card.append(wrap,link);}else if(!media.asset){const preview=node('div',undefined,'external-media-preview');const icon=node('span','▷','media-play-icon');icon.setAttribute('aria-hidden','true');preview.append(icon,link,node('small','Se abre en el sitio del proveedor.'));card.append(preview);}else card.append(link);$('mediaList').append(card);
  }
  if(!entries.length){const p=node('p','Sin video oficial verificado','media-unavailable');$('mediaList').append(p);for(const [title,url] of m.sources.slice(0,2))$('mediaList').append(sourceAnchor(title,url));}
  }
