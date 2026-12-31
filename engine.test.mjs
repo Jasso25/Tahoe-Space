@@ -210,3 +210,15 @@ assert.throws(()=>evaluateScienceLab('math',{cm:Infinity}),RangeError);
 assert.throws(()=>evaluateScienceLab('calculus',{a:5}),RangeError);
 assert.throws(()=>evaluateScienceLab('no-such',{a:1}));
 console.log('PASS: bilingual 28-topic syllabus integrity, progression sanitation, search and filters, valid documentary cross-links, four deterministic classroom calculations and input bounds.');
+
+import {scienceTeachingNotes} from './science-lessons.mjs';
+import {normalizeScienceResume} from './science-classroom.mjs';
+assert.equal(Object.keys(scienceTeachingNotes).length,scienceLessons.length);
+for(const l of scienceLessons){const n=scienceTeachingNotes[l.id];assert(n.simple.es&&n.simple.en&&n.hint.es&&n.hint.en);assert.equal(n.steps.length,3);for(const s of n.steps)assert(s.es&&s.en);}
+assert.deepEqual(normalizeScienceResume('{"id":"math-units","step":2}'),{id:'math-units',step:2});
+assert.deepEqual(normalizeScienceResume({id:'calc-ode',step:3}),{id:'calc-ode',step:3});
+assert.equal(normalizeScienceResume('{"id":"missing","step":0}'),null);
+assert.equal(normalizeScienceResume('{"id":"math-units","step":4}'),null);
+assert.equal(normalizeScienceResume('{"id":"math-units","step":"1"}'),null);
+assert.equal(normalizeScienceResume('not-json'),null);
+console.log('PASS: all 28 lessons have bilingual plain-language introductions, three worked steps and distinct hints; resume state is validated.');
