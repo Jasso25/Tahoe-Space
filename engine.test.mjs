@@ -79,3 +79,39 @@ assert.equal(localize(missions[0].incident),missions[0].incident.en);
 assert.equal(setLanguage('es'),'es');assert.equal(t('⚙ Ajustes'),'⚙ Ajustes');assert.equal(t('CSV limit: 100,000 rows.'),'Límite CSV: 100,000 filas.');
 assert.equal(setLanguage('unsupported'),'es');assert.equal(getLanguage(),'es');
 console.log('PASS: six bilingual documentary cases, deterministic synthetic exercise, missingness, state labels, parameter bounds, RK4 convergence and language preferences.');
+
+import {archiveCases,searchArchive,pageArchive,archiveGroups,archiveOutcomes,normalizeArchiveText} from './archive.mjs';
+import {chihuahuaCompanies} from './chihuahua-companies.mjs';
+assert.equal(archiveCases.length,68);
+assert.equal(new Set(archiveCases.map(c=>c.id)).size,archiveCases.length);
+assert.equal(chihuahuaCompanies.length,9);
+for(const c of archiveCases){
+ assert.ok(archiveGroups.includes(c.organization));
+ assert.ok(archiveOutcomes.includes(c.severity));
+ assert.match(c.incidentDate,/^\d{4}(-\d{2}(-\d{2})?)?$/);
+ assert.ok(c.sources.length>=1&&c.sources.every(([label,url])=>label&&url.startsWith('https://')));
+ assert.ok(c.events.length===3);
+ for(const value of [c.type,c.purpose,c.incident,c.subsystem,c.outcome,c.evidence,c.limits,c.question,c.answer,...c.events.flatMap(e=>[e.title,e.detail])])assert.ok(value.es&&value.en);
+ for(const relation of c.relatedOrganizations||[]) assert.ok(relation.name&&relation.relationship.es&&relation.relationship.en&&relation.url.startsWith('https://'));
+}
+for(const c of chihuahuaCompanies){
+ assert.ok(c.location.es&&c.location.en&&c.status.es&&c.status.en&&c.summary.es&&c.summary.en&&c.sources.every(s=>s[1].startsWith('https://')));
+}
+assert.equal(normalizeArchiveText('Blue Originil'),'blue origin');
+assert.deepEqual(searchArchive({query:'Space X'}).cases.map(c=>c.id),searchArchive({query:'SpaceX'}).cases.map(c=>c.id));
+assert.equal(searchArchive({query:'Blue Originil'}).cases.length,6);
+assert.equal(searchArchive({query:'Mars Climate Orbiter'}).cases[0].id,'mars-climate-orbiter');
+assert.equal(searchArchive({query:'Honeywell'}).cases[0].id,'artemis-1');
+assert.equal(searchArchive({query:'Bell'}).cases.length,0);
+assert.equal(searchArchive({query:'Bell'}).companies[0].name,'Bell Mexico');
+assert.equal(searchArchive({group:'chihuahua'}).cases.length,4);
+assert.equal(searchArchive({group:'chihuahua'}).companies.length,9);
+assert.equal(searchArchive({query:'Safran'}).cases.length,3);
+assert.equal(searchArchive({query:'unrelated-nonexistent-xyz'}).cases.length,0);
+assert.equal(searchArchive({group:'spacex',outcome:'ended'}).cases.every(c=>c.organization==='spacex'&&c.severity==='ended'),true);
+const all=searchArchive().cases;assert.equal(all.length,68);
+const paged=Array.from({length:pageArchive(all).pages},(_,i)=>pageArchive(all,i).items).flat();
+assert.deepEqual(paged.map(c=>c.id),all.map(c=>c.id));
+assert.equal(pageArchive([],99).page,0);assert.equal(pageArchive(all,99).items.length,5);
+setLanguage('en');assert.equal(t('Buscar misión o empresa'),'Search mission or company');assert.equal(t('↑ Volver al archivo'),'↑ Back to archive');setLanguage('es');
+console.log('PASS: 68 documentary cases, 9 separate company entries, bilingual data, source URLs, accent and alias search, outcome filters, overlap and pagination.');

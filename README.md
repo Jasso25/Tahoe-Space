@@ -56,3 +56,14 @@ Research mode exposes the same evidence, adjustable robust threshold, missingnes
 - The new mission material is sourced directly in the UI and in missions.mjs from NASA/JPL, NASA Science, ESA and Intelsat's public corporate report. No external API, protected recordings or external visual assets are required.
 
 Run `node engine.test.mjs` for deterministic cases, language, mission-data integrity and numerical checks. Build the standalone HTML using `node build-offline.mjs Tahoe-Space-v0.4.html`. The six mission silhouettes and all UI graphics are original code-native visualizations. Neither experience is operational or certified.
+
+
+## v0.5 — Searchable civilian incident archive
+
+The archive now provides 68 documentary cases from NASA/JPL (including historical science missions), SpaceX, Blue Origin, ESA/Arianespace and commercial operators. It is a curated, extensible collection with sources reviewed as of December 31, 2026, **not an exhaustive incident census, operational database, company safety ranking or failure model**. Cases distinguish failed objectives, partial outcomes, successful missions with anomalies, and recovered capabilities. Tests and ground events are explicitly described as such. The original six illustrative spacecraft models remain available; new cases use a symbolic documentary card instead of invented geometry.
+
+Search supports Spanish/English, case-insensitive and accent-insensitive names, alternate names such as Space X, BlueOrigin and mission aliases, combined with organization and outcome filters. Large results are paginated nine per page. Organization membership can overlap (for example NASA and SpaceX missions), so filter counts should not be summed. Source links and dates accompany every case. No private telemetry, causal simulation, procedures or reconstruction of launch vehicles are included.
+
+The separate Chihuahua directory lists nine verified industrial entities. Four archival cases have source-linked corporate program relationships with Safran, Honeywell or GKN Aerospace. **No fault or incident is attributed to a Chihuahua facility.** Safran's local Blue Origin program relationship is listed at the directory level, not assigned to any particular Blue Origin anomaly. A directory match does not imply a failed mission. Source and outcome descriptions are deliberately high-level and distinguish reported results from unconfirmed causes. This version keeps prior educational simulations, local CSV analysis, notebook and bilingual settings intact.
+
+Data modules: `missions.mjs` (original six), `incident-cases.mjs` (additional public records), `chihuahua-companies.mjs` (directory), `archive.mjs` (search/filter/pagination). Extend these modules with dated primary source links and explicit limitations. Run `node engine.test.mjs` and `node build-offline.mjs Tahoe-Space-v0.5.html`.

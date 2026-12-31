@@ -124,7 +124,7 @@ function missionMesh(id){
 const civilModels=Object.fromEntries(['smap','hubble','kepler','webb','sentinel','intelsat'].map(id=>[id,missionMesh(id)]));
 
 const palette={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f',incident:'#ff8e98',partial:'#ffc477',recovered:'#7de2ba',ended:'#a9b4c9',sensor:'#d7a6ff'};
-export function createViewer(svg){let yaw=-.46,pitch=.26,mode='real',state={kind:'normal'},value=null,drag=null,selectedPart='bus',missionId='smap';
+export function createViewer(svg){let yaw=-.46,pitch=.26,mode='real',state={kind:'normal'},value=null,drag=null,selectedPart='bus',missionId='smap',documentary=false;
  const projection=([x,y,z],zoom=1)=>{const xx=x*Math.cos(yaw)+z*Math.sin(yaw),zz=-x*Math.sin(yaw)+z*Math.cos(yaw),yy=y*Math.cos(pitch)-zz*Math.sin(pitch),depth=y*Math.sin(pitch)+zz*Math.cos(pitch);const perspective=1+depth*.032;const scale=(mode==='simulation'||mode==='sensor'?104:mode==='anatomy'?77:mode==='missions'?73:67)*zoom;return[340+xx*scale*perspective,226-yy*scale*perspective,depth];};
  const pathPoints=v=>v.map(p=>p.slice(0,2).map(n=>n.toFixed(1)).join(',')).join(' ');
  function draw(){svg.replaceChildren();const accent=palette[state.kind]||palette.normal;
@@ -134,7 +134,13 @@ export function createViewer(svg){let yaw=-.46,pitch=.26,mode='real',state={kind
   // A status ring surrounds the whole schematic, deliberately not localized to equipment.
   const ring=tag('g',{opacity:state.kind==='normal'?.35:.95});ring.append(tag('ellipse',{cx:340,cy:233,rx:257,ry:155,fill:'none',stroke:accent,'stroke-width':1.8,'stroke-dasharray':'47 18 6 18'}));svg.append(ring);
   if(mode==='import'||mode==='sensor'){svg.append(tag('path',{d:'M94 223 L146 223 L173 188 L197 257 L234 156 L257 288 L283 223 L331 223 L344 203 L365 238 L385 223 L586 223',stroke:accent,fill:'none','stroke-width':2.6,'stroke-linejoin':'round'}));svg.append(tag('text',{x:340,y:308,fill:'#aebed5','font-size':15,'text-anchor':'middle'},t(mode==='sensor'?'Señal educativa sintética':'Archivo local · sin geometría de vehículo')));return;}
-  const mesh=mode==='real'?satellite:mode==='anatomy'?anatomyModel:mode==='missions'?(civilModels[missionId]||satellite):lab(value);
+  if(mode==='missions'&&documentary){
+    const archive=tag('g',{stroke:'#9ebee3','stroke-width':2,fill:'none','stroke-linejoin':'round'});
+    archive.append(tag('rect',{x:248,y:106,width:184,height:218,rx:16,fill:'#0e1f32'}),tag('path',{d:'M276 151 H404 M276 184 H404 M276 217 H377 M276 250 H359'}),tag('circle',{cx:413,cy:294,r:40,fill:'#112941',stroke:accent}),tag('path',{d:'M396 294 L409 307 L433 280',stroke:accent,'stroke-width':4}));
+    svg.append(archive,tag('text',{x:340,y:360,'text-anchor':'middle','font-size':12,fill:accent},t('ESTADO DOCUMENTADO · NO TELEMETRÍA')));
+    return;
+ }
+ const mesh=mode==='real'?satellite:mode==='anatomy'?anatomyModel:mode==='missions'?(civilModels[missionId]||satellite):lab(value);
   const g=tag('g');const parts=[...mesh.faces.map(f=>({kind:'face',f,xyz:f.v.map(p=>projection(p)),depth:f.v.map(p=>projection(p)[2]).reduce((a,b)=>a+b,0)/f.v.length})),...mesh.lines.map(f=>{const xyz=[projection(f.a),projection(f.b)];return {kind:'line',f,xyz,depth:(xyz[0][2]+xyz[1][2])/2};})].sort((a,b)=>a.depth-b.depth);
   for(const part of parts){const f=part.f;if(part.kind==='face')g.append(tag('polygon',{points:pathPoints(part.xyz),fill:f.fill,stroke:mode==='anatomy'&&f.part===selectedPart?'#a7d6ff':f.stroke,'stroke-width':mode==='anatomy'&&f.part===selectedPart?Math.max(f.sw||.6,.9):f.sw||.6,'stroke-linejoin':'round'}));else g.append(tag('line',{x1:part.xyz[0][0],y1:part.xyz[0][1],x2:part.xyz[1][0],y2:part.xyz[1][1],stroke:f.stroke,'stroke-width':f.sw,opacity:f.opacity,'stroke-linecap':'round'}));}svg.append(g);
   if(mode==='anatomy'){const part=anatomyParts.find(x=>x.id===selectedPart);if(part){const [x,y]=projection(part.anchor);svg.append(tag('circle',{cx:x,cy:y,r:12,stroke:'#b5ddff','stroke-width':2,fill:'#1a4c78',opacity:.96}),tag('circle',{cx:x,cy:y,r:4,fill:'#f0f8ff'}));const tx=Math.max(115,Math.min(565,x));svg.append(tag('line',{x1:x,y1:y-12,x2:tx,y2:y-36,stroke:'#b5ddff','stroke-width':1.2}),tag('rect',{x:tx-100,y:y-59,width:200,height:23,rx:5,fill:'#0b1727',stroke:'#5b91c2'}),tag('text',{x:tx,y:y-43,'text-anchor':'middle',fill:'#d9eeff','font-size':11},t(part.title)));}return;}
@@ -143,8 +149,8 @@ export function createViewer(svg){let yaw=-.46,pitch=.26,mode='real',state={kind
  }
  function rotate(d){yaw+=d;draw();}
  function reset(){yaw=-.46;pitch=.26;draw();}
- svg.addEventListener('pointerdown',e=>{if(mode==='import')return;drag={x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);});
+ svg.addEventListener('pointerdown',e=>{if(mode==='import'||mode==='sensor'||(mode==='missions'&&documentary))return;drag={x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);});
  svg.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};draw();});
  for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,()=>{drag=null;});
- return{draw,rotate,reset,selectPart(id){if(anatomyParts.some(p=>p.id===id)){selectedPart=id;draw();}},update(next){mode=next.mode;state=next.state;value=next.model;missionId=next.missionId||'smap';draw();}};
+ return{draw,rotate,reset,selectPart(id){if(anatomyParts.some(p=>p.id===id)){selectedPart=id;draw();}},update(next){mode=next.mode;state=next.state;value=next.model;missionId=next.missionId||'smap';documentary=!!next.documentary;draw();}};
 }

@@ -1,4 +1,40 @@
 const translations=new Map(`
+Archivo de incidentes civiles	Civilian incident archive
+↑ Volver al archivo	↑ Back to archive
+Investiga misiones reales	Investigate real missions
+Colección ampliable de incidentes documentados; no es un inventario completo ni una clasificación de seguridad de empresas. Cada expediente distingue resultados, causas e incertidumbre. Fuentes revisadas al 31 de diciembre de 2026.	Expandable collection of documented incidents; not a complete inventory or an enterprise safety ranking. Each dossier distinguishes outcomes, causes and uncertainty. Sources reviewed December 31, 2026.
+Buscar misión o empresa	Search mission or company
+Ej. NASA, SpaceX, Blue Origin, Safran…	E.g. NASA, SpaceX, Blue Origin, Safran…
+Resultado	Outcome
+Todos los resultados	All outcomes
+Pérdida o cancelación	Loss or cancellation
+Objetivos parciales	Partial objectives
+Capacidad recuperada	Capability restored
+Objetivo principal logrado con anomalía	Main objective achieved with anomaly
+Limpiar	Clear
+Filtrar organización	Filter organization
+Todas	All
+ESA / Europa	ESA / Europe
+Otras	Other
+expedientes	dossiers
+de	of
+expedientes coincidentes	matching dossiers
+empresas del directorio	directory companies
+No se encontraron incidentes con esos filtros. Prueba otro nombre o limpia la búsqueda.	No incidents match those filters. Try another name or clear the search.
+← Anterior	← Previous
+Siguiente →	Next →
+Página	Page
+Chihuahua · directorio aeroespacial	Chihuahua · aerospace directory
+Empresas con presencia verificada	Companies with verified presence
+La presencia local o la relación con un programa espacial no vincula una planta con un incidente. Las siguientes fichas incluyen las fuentes de la presencia en Chihuahua.	Local presence or a relationship with a space program does not link a facility to an incident. The following entries include sources for their presence in Chihuahua.
+No hay empresas del directorio que coincidan.	No matching directory companies.
+Empresa relacionada · no atribución de falla	Related company · no failure attribution
+Fuente de la relación	Relationship source
+FICHA DOCUMENTAL	DOCUMENTARY FILE
+ARCHIVO · SIN MODELO DEL VEHÍCULO	ARCHIVE · NO VEHICLE MODEL
+Representación documental simbólica. No es un modelo del vehículo, simulación del fallo ni telemetría del vuelo.	Symbolic documentary representation. Not a vehicle model, failure simulation or flight telemetry.
+Ficha documental simbólica	Symbolic documentary file
+Etapa documentada	Documented phase
 Tahoe Space — Exploración espacial	Tahoe Space — Space exploration
 Tahoe Space, inicio	Tahoe Space home
 Investigación	Research
@@ -116,7 +152,7 @@ Tu nota	Your note
 Guardar observación	Save observation
 Exportar cuaderno	Export notebook
 TAHOE SPACE · INVESTIGACIÓN INDEPENDIENTE	TAHOE SPACE · INDEPENDENT RESEARCH
-Sin sistemas operacionales · v0.4	No operational systems · v0.4
+Sin sistemas operacionales · v0.5	No operational systems · v0.5
 Exportar CSV	Export CSV
 Glosario de investigación	Research glossary
 Telemetría	Telemetry
