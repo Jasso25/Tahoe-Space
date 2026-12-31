@@ -1,8 +1,9 @@
 import {analyze,evaluate,parseCsv,thermalLab,rankThermalObservation} from './engine.mjs';
-import {createViewer} from './viewer.mjs';
+import {createViewer,anatomyParts} from './viewer.mjs';
 import {sampleState,nearestSample} from './visual-state.mjs';
 const $=id=>document.getElementById(id);
-let mode='real',dataset=null,imported=null,report=null;
+let mode='anatomy',dataset=null,imported=null,report=null;
+let expert=false;
 let active=null,selected=-1,playing=null,chartProjection=null,cursor=null;
 const viewer=createViewer($('spacecraft'));
 const observableColors={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f'};
@@ -30,11 +31,64 @@ function graph(points,{baseline=null,thresholds=[],labels=[],detections=[],compa
  for(const a of detections){const p=points[a.start];if(p&&Number.isFinite(p.value))el('circle',{cx:x(p.sample),cy:y(p.value),r:3.5,fill:'#ff8e98',stroke:'#132b38','stroke-width':1});}
  cursor={line:el('line',{x1:0,y1:T,x2:0,y2:H-B,stroke:'#a9bdde','stroke-dasharray':'3 4','stroke-width':1.5,opacity:0}),dot:el('circle',{cx:0,cy:0,r:5,fill:'#75b6ff',stroke:'#07101d','stroke-width':2,opacity:0})};chartProjection={x,y,L,R,W,minX,maxX};
 }
+function choosePart(id){
+ const part=anatomyParts.find(p=>p.id===id);if(!part)return;
+ document.querySelectorAll('.part-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===id)));
+ set('partTitle',part.title);set('partDescription',part.description);viewer.selectPart(id);
+}
+for(const part of anatomyParts){const b=node('button',part.title,'part-button');b.type='button';b.dataset.part=part.id;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>choosePart(part.id));$('parts').append(b);}
+function lesson(){
+ document.body.dataset.mode=mode;
+ const anatomy=mode==='anatomy',sim=mode==='simulation',real=mode==='real';
+ const heat=$('thermalControl');if(sim&&!expert){$('quickActions').after(heat)}else{$('settingsPanel').querySelector('#thresholdControl').after(heat)}
+ for(const id of ['anatomyInspector'])$(id).hidden=!anatomy;
+ for(const id of ['eventInspector','replay','stats','plotPanel','evidencePanel'])$(id).hidden=anatomy;
+ $('quickActions').hidden=!(real||sim);
+ $('export').hidden=anatomy;
+ $('guide').hidden=mode==='import';
+ $('settingsPanel').hidden=!expert;
+ if(anatomy){
+ set('guideStep','01 / CONOCE');set('guideTitle','¿Cómo funciona un satélite?');set('guideText','Gira el modelo y selecciona sus piezas. Descubre cómo produce electricidad, transmite datos y protege sus equipos.');set('guideNext','Siguiente: datos reales →');
+ }else if(real){
+ set('guideStep','02 / INVESTIGA');set('guideTitle','Encuentra una anomalía en los datos');set('guideText','Compara una muestra anterior, la anomalía marcada por NASA/JPL y una muestra posterior. Una anomalía es un comportamiento fuera de lo esperado, no necesariamente un fallo.');set('guideNext','Siguiente: experimento →');
+ set('plotHelp','La franja naranja es el intervalo de anomalía publicado; los puntos rojos son alertas del detector. Selecciona la línea azul para explorar muestras. El índice no representa tiempo real.');
+ }else if(sim){
+ set('guideStep','03 / EXPERIMENTA');set('guideTitle','¿Qué sucede si añadimos calor?');set('guideText','El bloque representa un cuerpo térmico ideal, no SMAP. Cambia el calor añadido, compara antes y después y mira cómo evoluciona su temperatura.');set('guideNext','Volver a explorar →');
+ set('plotHelp','La línea azul muestra la temperatura calculada en kelvin; la discontinua es el modelo sin calor extra. La franja naranja marca el cambio definido en el ensayo.');
+ }else set('plotHelp','Selecciona un punto de la gráfica para explorar la lectura de tu archivo.');
+}
+function changeMode(next){
+ stopPlayback();mode=next;selected=-1;
+ document.querySelectorAll('.tab').forEach(x=>{const on=x.dataset.mode===mode;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
+ lesson();render();
+}
+function setLevel(on){
+ expert=on;document.body.classList.toggle('expert',on);
+ $('guided').setAttribute('aria-pressed',String(!on));$('advanced').setAttribute('aria-pressed',String(on));
+ set('levelDescription',on?'Método, parámetros, métricas y exportación.':'Explicaciones sencillas; parámetros de referencia.');
+ if(!on){$('threshold').value='4';$('missing').value='0';}if(!on&&mode==='import')changeMode('real');else{lesson();render();}
+}
+$('guided').addEventListener('click',()=>setLevel(false));$('advanced').addEventListener('click',()=>setLevel(true));
+$('guideNext').addEventListener('click',()=>changeMode(mode==='anatomy'?'real':mode==='real'?'simulation':'anatomy'));
+function jumpLesson(which){
+ if(!active?.points.length)return;
+ stopPlayback();const points=active.points;
+ if(mode==='real'){const [start,end]=active.labels[0];selectSample(nearestSample(points,which==='before'?start-50:which==='event'?start:end+50));}
+ if(mode==='simulation'){const t=active.params.faultSeconds;selectSample(nearestSample(points,which==='before'?Math.max(0,t-300):which==='event'?t:points.at(-1).sample));}
+}
+for(const [id,which] of [['beforeEvent','before'],['duringEvent','event'],['afterEvent','after']])$(id).addEventListener('click',()=>jumpLesson(which));
 function render(){
  const pct=Number($('missing').value),threshold=Number($('threshold').value),heat=Number($('heat').value);
  set('thresholdText',threshold.toFixed(1)+' σ robustas');set('missingText',pct+'%');set('heatText',heat+' W');
  $('thresholdControl').hidden=mode==='simulation';$('thermalControl').hidden=mode!=='simulation';$('importControl').hidden=mode!=='import';
  $('export').disabled=true;report=null;set('status','');$('chart').replaceChildren();$('results').replaceChildren();links([]);chartProjection=null;cursor=null;active=null;
+ if(mode==='anatomy'){
+  set('viewerTitle','Satélite civil / Anatomía');set('viewNotice','MODELO GENÉRICO');set('sceneType','TAHOE · EXPLORACIÓN');
+  set('viewerDisclaimer','Modelo 3D conceptual inspirado en las referencias visuales. Las piezas ilustran funciones generales; no reproducen un vehículo real ni sus dimensiones.');
+  $('spacecraft').setAttribute('aria-label','Satélite educativo ilustrado con paneles solares, antena, estructura, aislamiento, radiador e instrumentos.');
+  for(const id of ['rotateLeft','rotateRight','resetView'])$(id).hidden=false;
+  viewer.update({mode,state:{kind:'normal'},model:null});choosePart(document.querySelector('.part-button[aria-pressed=true]')?.dataset.part||'bus');return;
+ }
  if(mode==='simulation'){
   const event=thermalLab({extraWatts:heat}),normal=thermalLab({extraWatts:0}),obs=mask(event.data,pct),rank=rankThermalObservation(obs.map(x=>x.value),normal.data.map(x=>x.value),event.data.map(x=>x.value));
   set('caseTitle','Calorímetro pasivo');set('caseBadge','SIMULACIÓN EDUCATIVA');set('caseDescription','Modelo de un cuerpo térmico homogéneo en vacío, con aporte térmico y radiación. No representa un vehículo específico.');
@@ -47,7 +101,7 @@ function render(){
  }else{
   const real=mode==='real',source=real?dataset:imported;
   set('caseTitle',real?'SMAP · canal P-1':'Telemetría propia');set('caseBadge',real?'DATOS REALES ANONIMIZADOS':'ARCHIVO LOCAL');
-  set('caseDescription',real?'Mediciones de un canal relacionado con potencia publicado por JPL. El instrumento exacto, unidades originales y tiempos absolutos fueron anonimizados.':'Importa registros de dos columnas para un análisis exploratorio sin subirlos a un servidor.');
+  set('caseDescription',real?'SMAP estudia la humedad del suelo terrestre. Aquí exploramos un registro real y anonimizado de un canal de potencia de la misión, sin unidades originales ni hora conocida.':'Importa registros de dos columnas para un análisis exploratorio sin subirlos a un servidor.');
   if(real)links([['Dataset original · Telemanom','https://github.com/khundman/telemanom'],['Publicación científica · 2018','https://arxiv.org/abs/1802.04431'],['Copia de datos utilizada','https://huggingface.co/datasets/appleparan/telemanom'],['Observatorio SMAP · JPL','https://smap.jpl.nasa.gov/observatory/specifications/']]);
   set('stat3Label','INTERVALOS DETECTADOS');set('chartTitle',real?'P-1 · ventana de muestras 1800–2599':'Valores importados');set('axisUnit',real?'NORMALIZADO · índice':'UNIDAD NO ESPECIFICADA');set('evidenceTitle','Evidencia, no causalidad');
   if(!source){set('count','—');set('missingCount','—');set('stat3','—');set('status',real?'No se pudo cargar la muestra. Verifica el servidor local.':'Selecciona un CSV con encabezado sample,value.');$('legend').replaceChildren();refreshViewer();return;}
@@ -66,7 +120,7 @@ function render(){
  }
  $('export').disabled=false;refreshViewer();
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{stopPlayback();mode=b.dataset.mode;selected=-1;document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});render();}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>changeMode(b.dataset.mode)));
 for(const id of ['threshold','heat','missing'])$(id).addEventListener('input',()=>{stopPlayback();render();});
 $('csv').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw new Error('Archivo demasiado grande (5 MB).');imported={points:parseCsv(await file.text()),name:file.name};selected=-1;stopPlayback();render();}catch(err){imported=null;render();set('status',err.message);}});
 $('export').addEventListener('click',()=>{if(!report)return;const blob=new Blob([JSON.stringify({...report,selectedSample:active?.points[selected]??null,visualization:'Illustrative; does not indicate actual position, attitude, or fault location.'},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='tahoe-analysis-'+mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);});
@@ -79,11 +133,12 @@ function refreshViewer(){
  $('spacecraft').setAttribute('aria-label',real?'Dibujo tridimensional esquemático del observatorio SMAP, con anillo de estado no localizado':sim?'Dibujo conceptual de cuerpo térmico con temperatura calculada':'Representación abstracta de una señal sin modelo de vehículo');
  set('viewerDisclaimer',real?'Geometría original ilustrativa inspirada en el observatorio SMAP de JPL. El anillo representa el estado de la muestra, no una ubicación de fallo, posición o actitud reales.':sim?'El color representa de forma ilustrativa la temperatura calculada por el propio modelo. No es una imagen térmica ni una simulación de una misión real.':'Sin datos geométricos: esta representación abstracta no corresponde a un satélite ni a un componente.');
  for(const id of ['rotateLeft','rotateRight','resetView'])$(id).hidden=mode==='import';
- const count=active?.points.length??0;for(const id of ['play','timeline'])$(id).disabled=count===0;
+ const count=active?.points.length??0;
+ for(const id of ['beforeEvent','duringEvent','afterEvent'])$(id).disabled=!count;for(const id of ['play','timeline'])$(id).disabled=count===0;
  $('timeline').max=String(Math.max(0,count-1));$('jumpEvent').disabled=!count||active.jump<0;
  $('jumpEvent').textContent=sim?'Ir al cambio térmico':real?'Ir a etiqueta publicada':'Ir a la primera alerta';
  if(!count){selected=-1;selectSample(-1);return;}
- if(selected<0)selected=real&&active.jump>=0?active.jump:0;
+ if(selected<0)selected=0;
  selectSample(Math.min(count-1,selected));
 }
 function selectSample(i){
@@ -93,6 +148,9 @@ function selectSample(i){
  const state=sampleState({mode,point:p,labels:ctx?.labels,z,threshold:ctx?.threshold,model,normal,params:ctx?.params});
  $('sampleStatus').dataset.state=state.kind;set('sampleStatus',state.title);set('sampleHeading',sim?'Temperatura calculada':'Valor observado');set('sampleValue',fmt(p?.value??null,sim?2:4));set('sampleUnit',sim?'K · kelvin':real?'valor normalizado · sin unidad':'unidad no especificada');
  set('sampleIndexLabel',sim?'Tiempo simulado (s)':'Índice de muestra');set('sampleIndex',p?String(p.sample):'—');set('scoreLabel',sim?'Diferencia vs. modelo base (K)':'Desviación robusta');set('sampleScore',sim?fmt(state.delta,3):fmt(z,2));set('detectorLabel',sim?'Modelo':'Detector');set('sampleDetector',state.detection);set('referenceLabel',sim?'Escenario':'Etiqueta publicada');set('sampleReference',state.reference);set('sampleExplanation',state.explanation);
+ if(!expert&&real&&p&&Number.isFinite(p.value)){
+  set('sampleExplanation',state.reference==='Sí'?(state.detection==='Alerta'?'El registro publicado marca una anomalía y el detector también genera una alerta. No sabemos qué parte falló.':'El registro publicado marca una anomalía, pero nuestro detector no la reconoce. Un detector puede pasar por alto un evento; no sabemos qué pieza falló.'):(state.detection==='Alerta'?'El detector advierte un valor inusual, pero no hay una etiqueta publicada en esta muestra. Una alerta no confirma un fallo.':state.explanation));
+ }
  $('timeline').value=String(Math.max(0,selected));set('timelinePosition',p?(sim?p.sample+' s':String(p.sample)):'—');
  if(cursor&&chartProjection&&p){const x=chartProjection.x(p.sample);cursor.line.setAttribute('x1',x);cursor.line.setAttribute('x2',x);cursor.line.setAttribute('opacity',1);cursor.dot.setAttribute('cx',x);cursor.dot.setAttribute('fill',observableColors[state.kind]);cursor.dot.setAttribute('opacity',Number.isFinite(p.value)?1:0);if(Number.isFinite(p.value))cursor.dot.setAttribute('cy',chartProjection.y(p.value));}
  viewer.update({mode,state,model});
@@ -103,4 +161,5 @@ $('play').addEventListener('click',()=>{if(playing!==null){stopPlayback();return
 $('chart').addEventListener('pointerdown',e=>{if(!active?.points.length||!chartProjection)return;const matrix=$('chart').getScreenCTM();if(!matrix)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());const q=chartProjection;const sample=q.minX+(pt.x-q.L)/(q.W-q.L-q.R)*(q.maxX-q.minX);stopPlayback();selectSample(nearestSample(active.points,sample));});
 $('rotateLeft').addEventListener('click',()=>viewer.rotate(-.25));$('rotateRight').addEventListener('click',()=>viewer.rotate(.25));$('resetView').addEventListener('click',()=>viewer.reset());
 
+lesson();
 try{const resp=await fetch('./smap-p1.json');if(!resp.ok)throw Error('dataset');dataset=await resp.json();if(dataset.points.length!==800||dataset.training.length!==300)throw Error('sample length');}catch(e){console.error(e)}render();

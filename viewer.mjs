@@ -11,15 +11,15 @@ function box(center,dimensions,base){const [x,y,z]=dimensions.map(n=>n/2);const 
 function buildSatellite(){const faces=[],lines=[];
  const quad=(v,fill,stroke='#466b9c',sw=.5)=>faces.push({v,fill,stroke,sw});
  const line=(a,b,stroke='#9db7df',sw=1,opacity=.8)=>lines.push({a,b,stroke,sw,opacity});
- faces.push(...box([-.6,-.45,0],[1.5,1.1,1.25],'a2afc1'));
- faces.push(...box([-.6,.27,-.05],[1.25,.4,1.1],'adbcca'));
+ faces.push(...box([-.6,-.45,0],[1.5,1.1,1.25],'cfad59'));
+ faces.push(...box([-.6,.27,-.05],[1.25,.4,1.1],'b9c7d5'));
  // Dark thermal blankets and equipment panels on the visible side. No internal layout claims.
  for(let j=0;j<4;j++)quad([[ -1.23+j*.32,-.91,.633],[-.94+j*.32,-.91,.633],[-.94+j*.32,-.13,.633],[-1.23+j*.32,-.13,.633]],j%2?'#32445c':'#4c607b','#9bb2d0',.5);
  for(const x of [-1.23,.02])line([x,-.3,-.62],[x,-.3,.62],'#d0e1f4',1.4);
  // Three illustrative rectangular solar-panel sections.
  for(let k=0;k<3;k++) {const x=-2.25+k*1.15; const panel=(u,v)=>point(x+u,-1.05-v*.62,.25+v*.74);const w=1.08,h=1.0;
   quad([panel(0,0),panel(w,0),panel(w,h),panel(0,h)],'#122b5d','#a5bad6',1.1);
-  for(let i=0;i<5;i++)for(let j=0;j<4;j++){const u=.025+i*w/5,v=.025+j*h/4;quad([panel(u,v),panel(u+w/5-.05,v),panel(u+w/5-.05,v+h/4-.05),panel(u,v+h/4-.05)],(i+j)%3===0?'#244d8b':'#173c72','#6e9ad3',.43);}
+  for(let i=0;i<9;i++)for(let j=0;j<7;j++){const u=.025+i*w/9,v=.025+j*h/7;quad([panel(u,v),panel(u+w/9-.04,v),panel(u+w/9-.04,v+h/7-.04),panel(u,v+h/7-.04)],(i+j)%3===0?'#244d8b':'#173c72','#6e9ad3',.43);}
  }
  // Large mesh reflector: schematic parabolic surface, not measured engineering geometry.
  const dishCenter=[.75,1.18,.12],r=2.1,N=44;
@@ -33,10 +33,52 @@ function buildSatellite(){const faces=[],lines=[];
  return {faces,lines};
 }
 const satellite=buildSatellite();
+
+// Generic civilian educational satellite, independent of the SMAP data case.
+// Shapes inspired by the user's references; not CAD or engineering dimensions.
+export const anatomyParts=[
+ {id:'bus',title:'Cuerpo del satélite',description:'Es la estructura principal. Protege y sostiene los equipos electrónicos y los instrumentos.',anchor:[0,.7,.9]},
+ {id:'solar',title:'Paneles solares',description:'Convierten la luz solar en electricidad para alimentar los equipos. Las celdas visibles son ilustrativas.',anchor:[2.65,.05,.18]},
+ {id:'antenna',title:'Antena parabólica',description:'Permite intercambiar información con estaciones terrestres. No todas las misiones usan este diseño.',anchor:[0,1.05,1.55]},
+ {id:'blanket',title:'Aislamiento térmico',description:'Las mantas multicapa reducen el intercambio de calor por radiación y ayudan a proteger los equipos.',anchor:[-.55,-.45,.88]},
+ {id:'radiator',title:'Radiador',description:'Emite calor al espacio para ayudar a mantener la temperatura de los equipos. Su ubicación y tamaño dependen de la misión.',anchor:[.82,.0,0]},
+ {id:'instrument',title:'Instrumentos',description:'Recogen las mediciones de la misión, por ejemplo imágenes o datos del ambiente. El bloque mostrado es una representación genérica.',anchor:[0,-.81,.94]}
+];
+function buildAnatomy(){
+ const faces=[],lines=[];
+ const addBox=(center,dims,base,part)=>faces.push(...box(center,dims,base).map(f=>({...f,part})));
+ const quad=(v,fill,part,stroke='#829db5',sw=.5)=>faces.push({v,fill,stroke,sw,part});
+ const line=(a,b,stroke='#a8bdd5',sw=1.5,part)=>lines.push({a,b,stroke,sw,opacity:.95,part});
+ addBox([0,0,0],[1.65,1.65,1.65],'b5c3d1','bus');
+ // Multilayer insulation drawn as irregular gold facets on two visible surfaces.
+ for(let i=0;i<7;i++)for(let j=0;j<7;j++){const x=-.80+i*.23,y=-.80+j*.23,z=.837;const c=['#998047','#bd9a50','#d7b45e','#e9ca78','#ae8b3f'][(i*13+j*7)%5];quad([[x,y,z],[x+.225,y,z],[x+.225,y+.225,z],[x,y+.225,z]],c,'blanket','#8b7139',.32);}
+ addBox([.84,0,0],[.045,1.28,1.25],'647b91','radiator');
+ for(let j=0;j<12;j++)line([.868,-.59+j*.105,-.59],[.868,-.59+j*.105,.59],'#c7d5de',1,'radiator');
+ // Two symmetric solar wings, detail in cell subdivisions and framing.
+ for(const side of [-1,1]){
+  line([side*.82,.05,.02],[side*1.36,.05,.02],'#d1dce8',5,'solar');
+  for(let k=0;k<2;k++){
+   const x=side*(1.35+k*1.42),P=(a,b,z=.05)=>[x+side*a,b,z];
+   quad([P(0,-.90,0),P(1.37,-.90,0),P(1.37,.90,0),P(0,.90,0)],'#a8b9c8','solar','#e1eaf4',1.3);
+   quad([P(.035,-.865),P(1.335,-.865),P(1.335,.865),P(.035,.865)],'#0d2443','solar','#537ca8',.7);
+   for(let i=0;i<8;i++)for(let j=0;j<10;j++){let a=.055+i*.16,b=-.84+j*.169;quad([P(a,b,.07),P(a+.147,b,.07),P(a+.147,b+.155,.07),P(a,b+.155,.07)],['#174478','#1b528d','#25629c'][(i+2*j)%3],'solar','#7da9d9',.36);}
+  }
+ }
+ // Parabolic antenna, concentric facets plus a support and feed. Illustrative only.
+ const center=[0,.91,1.05],r=.96,N=36,D=(q,a)=>[center[0]+q*Math.cos(a),center[1]+q*Math.sin(a)*.75,center[2]+q*q*.40];
+ for(let i=0;i<N;i++)for(let k=0;k<5;k++){const a=i*2*Math.PI/N,b=(i+1)*2*Math.PI/N,q=k*r/5,t=(k+1)*r/5;quad([D(q,a),D(t,a),D(t,b),D(q,b)],['#8e9fb8','#a6b6cb','#c2cddd','#dce4ed'][Math.floor(i/9)],'antenna','#a5b7cb',.25);}
+ for(let i=0;i<N;i++)line(D(r,i*2*Math.PI/N),D(r,(i+1)*2*Math.PI/N),'#d7e3f0',1.6,'antenna');
+ for(const a of [0,Math.PI*2/3,Math.PI*4/3])line(D(r,a),[0,.91,1.85],'#a7b8c9',1.6,'antenna');
+ addBox([0,.91,1.85],[.24,.24,.24],'859ab3','antenna');line([0,.3,.82],center,'#bac7da',4,'antenna');
+ addBox([0,-.82,.80],[.72,.35,.38],'6b8199','instrument');addBox([0,-.82,1.03],[.43,.25,.10],'253c56','instrument');
+ return {faces,lines};
+}
+const anatomyModel=buildAnatomy();
+
 function lab(k){const base=heatColor(k??265);const faces=box([0,0,0],[2.15,1.65,1.4],base.slice(1));const lines=[];for(const x of [-1.08,-.54,0,.54,1.08])lines.push({a:[x,-.82,.705],b:[x,.82,.705],stroke:'#e4edf7',sw:.5,opacity:.4});for(const y of [-.82,-.41,0,.41,.82])lines.push({a:[-1.08,y,.705],b:[1.08,y,.705],stroke:'#e4edf7',sw:.5,opacity:.4});return{faces,lines};}
 const palette={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f'};
-export function createViewer(svg){let yaw=-.46,pitch=.26,mode='real',state={kind:'normal'},value=null,drag=null;
- const projection=([x,y,z],zoom=1)=>{const xx=x*Math.cos(yaw)+z*Math.sin(yaw),zz=-x*Math.sin(yaw)+z*Math.cos(yaw),yy=y*Math.cos(pitch)-zz*Math.sin(pitch),depth=y*Math.sin(pitch)+zz*Math.cos(pitch);const perspective=1+depth*.032;const scale=(mode==='simulation'?104:67)*zoom;return[340+xx*scale*perspective,226-yy*scale*perspective,depth];};
+export function createViewer(svg){let yaw=-.46,pitch=.26,mode='real',state={kind:'normal'},value=null,drag=null,selectedPart='bus';
+ const projection=([x,y,z],zoom=1)=>{const xx=x*Math.cos(yaw)+z*Math.sin(yaw),zz=-x*Math.sin(yaw)+z*Math.cos(yaw),yy=y*Math.cos(pitch)-zz*Math.sin(pitch),depth=y*Math.sin(pitch)+zz*Math.cos(pitch);const perspective=1+depth*.032;const scale=(mode==='simulation'?104:mode==='anatomy'?77:67)*zoom;return[340+xx*scale*perspective,226-yy*scale*perspective,depth];};
  const pathPoints=v=>v.map(p=>p.slice(0,2).map(n=>n.toFixed(1)).join(',')).join(' ');
  function draw(){svg.replaceChildren();const accent=palette[state.kind]||palette.normal;
   const defs=tag('defs');const glow=tag('radialGradient',{id:'sceneGlow'});glow.append(tag('stop',{offset:'0%', 'stop-color':accent,'stop-opacity':.15}),tag('stop',{offset:'100%','stop-color':accent,'stop-opacity':0}));defs.append(glow);svg.append(defs);
@@ -45,9 +87,10 @@ export function createViewer(svg){let yaw=-.46,pitch=.26,mode='real',state={kind
   // A status ring surrounds the whole schematic, deliberately not localized to equipment.
   const ring=tag('g',{opacity:state.kind==='normal'?.35:.95});ring.append(tag('ellipse',{cx:340,cy:233,rx:257,ry:155,fill:'none',stroke:accent,'stroke-width':1.8,'stroke-dasharray':'47 18 6 18'}));svg.append(ring);
   if(mode==='import'){svg.append(tag('path',{d:'M94 223 L146 223 L173 188 L197 257 L234 156 L257 288 L283 223 L331 223 L344 203 L365 238 L385 223 L586 223',stroke:accent,fill:'none','stroke-width':2.6,'stroke-linejoin':'round'}));svg.append(tag('text',{x:340,y:308,fill:'#aebed5','font-size':15,'text-anchor':'middle'},'Archivo local · sin geometría de vehículo'));return;}
-  const mesh=mode==='real'?satellite:lab(value);
+  const mesh=mode==='real'?satellite:mode==='anatomy'?anatomyModel:lab(value);
   const g=tag('g');const parts=[...mesh.faces.map(f=>({kind:'face',f,xyz:f.v.map(p=>projection(p)),depth:f.v.map(p=>projection(p)[2]).reduce((a,b)=>a+b,0)/f.v.length})),...mesh.lines.map(f=>{const xyz=[projection(f.a),projection(f.b)];return {kind:'line',f,xyz,depth:(xyz[0][2]+xyz[1][2])/2};})].sort((a,b)=>a.depth-b.depth);
-  for(const part of parts){const f=part.f;if(part.kind==='face')g.append(tag('polygon',{points:pathPoints(part.xyz),fill:f.fill,stroke:f.stroke,'stroke-width':f.sw||.6,'stroke-linejoin':'round'}));else g.append(tag('line',{x1:part.xyz[0][0],y1:part.xyz[0][1],x2:part.xyz[1][0],y2:part.xyz[1][1],stroke:f.stroke,'stroke-width':f.sw,opacity:f.opacity,'stroke-linecap':'round'}));}svg.append(g);
+  for(const part of parts){const f=part.f;if(part.kind==='face')g.append(tag('polygon',{points:pathPoints(part.xyz),fill:f.fill,stroke:mode==='anatomy'&&f.part===selectedPart?'#a7d6ff':f.stroke,'stroke-width':mode==='anatomy'&&f.part===selectedPart?Math.max(f.sw||.6,.9):f.sw||.6,'stroke-linejoin':'round'}));else g.append(tag('line',{x1:part.xyz[0][0],y1:part.xyz[0][1],x2:part.xyz[1][0],y2:part.xyz[1][1],stroke:f.stroke,'stroke-width':f.sw,opacity:f.opacity,'stroke-linecap':'round'}));}svg.append(g);
+  if(mode==='anatomy'){const part=anatomyParts.find(x=>x.id===selectedPart);if(part){const [x,y]=projection(part.anchor);svg.append(tag('circle',{cx:x,cy:y,r:12,stroke:'#b5ddff','stroke-width':2,fill:'#1a4c78',opacity:.96}),tag('circle',{cx:x,cy:y,r:4,fill:'#f0f8ff'}));const tx=Math.max(115,Math.min(565,x));svg.append(tag('line',{x1:x,y1:y-12,x2:tx,y2:y-36,stroke:'#b5ddff','stroke-width':1.2}),tag('rect',{x:tx-100,y:y-59,width:200,height:23,rx:5,fill:'#0b1727',stroke:'#5b91c2'}),tag('text',{x:tx,y:y-43,'text-anchor':'middle',fill:'#d9eeff','font-size':11},part.title));}return;}
   if(state.kind!=='normal'){svg.append(tag('rect',{x:206,y:365,width:268,height:27,rx:5,fill:'#060d19',stroke:accent,opacity:.9}));svg.append(tag('text',{x:340,y:383,fill:accent,'text-anchor':'middle','font-size':11,'font-family':'system-ui'},mode==='real'?'EVENTO DE DATOS · UBICACIÓN NO CONOCIDA':state.kind==='missing'?'MEDICIÓN OCULTA · MODELO ILUSTRADO':'CAMBIO TÉRMICO · MODELO SINTÉTICO'));}
  }
  function rotate(d){yaw+=d;draw();}
@@ -55,5 +98,5 @@ export function createViewer(svg){let yaw=-.46,pitch=.26,mode='real',state={kind
  svg.addEventListener('pointerdown',e=>{if(mode==='import')return;drag={x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);});
  svg.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};draw();});
  for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,()=>{drag=null;});
- return{draw,rotate,reset,update(next){mode=next.mode;state=next.state;value=next.model;draw();}};
+ return{draw,rotate,reset,selectPart(id){if(anatomyParts.some(p=>p.id===id)){selectedPart=id;draw();}},update(next){mode=next.mode;state=next.state;value=next.model;draw();}};
 }

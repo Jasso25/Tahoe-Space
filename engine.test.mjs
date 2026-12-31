@@ -41,3 +41,9 @@ assert.equal(nearestSample([{sample:1},{sample:5},{sample:10}],7),1);
 assert.equal(nearestSample([{sample:1},{sample:5},{sample:10}],11),2);
 assert.equal(nearestSample([],10),-1);
 console.log('PASS: visual classification distinguishes observation, missing data, detector signal, reference label and synthetic change.');
+
+import {anatomyParts} from './viewer.mjs';
+assert.equal(anatomyParts.length,6);
+assert.equal(new Set(anatomyParts.map(p=>p.id)).size,6);
+assert.ok(anatomyParts.every(p=>p.title&&p.description&&p.anchor.length===3&&p.anchor.every(Number.isFinite)));
+console.log('PASS: six distinct educational component descriptions and marker coordinates.');
