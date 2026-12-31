@@ -91,3 +91,9 @@ Use `node engine.test.mjs` to run the model and research-desk tests. Use `node b
 An original, thin geometric vector wordmark replaces the generic headline, using two widely spaced rows with no trailing lines. The rest of the interface retains the bundled D-DIN family at regular weight and uses a quieter black/blue editorial palette, full-width vector space artwork and outlined actions. One persistent navigation exposes Home, Satellites, Missions, Labs, Research Desk and Notebook. Labs has an accessible disclosure with all four research/education views, including CSV import (which enables the research experience automatically); the compact navigation remains usable on phones. All v0.7 data, models, safety limits, local collections and notes are preserved.
 
 Build the offline edition with `node build-offline.mjs Tahoe-Space-v0.8.html`.
+
+## v0.9 — Search and ambient motion
+
+The search icon sits before Home on desktop and stays available beside the mobile menu. Its accessible dialog searches navigation destinations, the 68 documentary mission dossiers, and the separate Chihuahua company directory locally in Spanish and English. The original planet drifts slowly and its decorative surface rotates with CSS; users can pause or resume the motion, and reduced-motion preferences disable it automatically. The motion is decorative, not a simulated spacecraft trajectory. The scientific model and records remain unchanged.
+
+Build the standalone version with `node build-offline.mjs Tahoe-Space-v0.9.html`.

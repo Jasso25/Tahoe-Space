@@ -1,4 +1,18 @@
 const translations=new Map(`
+Buscar en Tahoe Space	Search Tahoe Space
+Cerrar búsqueda	Close search
+Buscar secciones, misiones o empresas	Search sections, missions or companies
+Secciones	Sections
+Empresas en Chihuahua	Companies in Chihuahua
+Más resultados	More results
+Ver todo en el archivo	View all in the archive
+expedientes encontrados	dossiers found
+empresas encontradas	companies found
+Escribe el nombre de una misión, empresa o tema.	Enter a mission, company or topic.
+Selecciona un resultado para abrirlo.	Choose a result to open it.
+No se encontraron resultados. Prueba otro término.	No results. Try another term.
+Pausar movimiento	Pause motion
+Reanudar movimiento	Resume motion
 Navegación principal	Main navigation
 Menú	Menu
 Satélites	Satellites

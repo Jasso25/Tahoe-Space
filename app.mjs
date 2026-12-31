@@ -1,5 +1,5 @@
 import {t,getLanguage,setLanguage,translateStatic,localize} from './i18n.mjs';
-import {archiveCases,searchArchive,pageArchive,archivePageSize} from './archive.mjs';
+import {archiveCases,searchArchive,pageArchive,archivePageSize,normalizeArchiveText} from './archive.mjs';
 import {createResearchDesk,orderedArchive,detectorThresholdReview} from './research-desk.mjs';
 import {renderSatelliteAcademy,satelliteGuideSections,satelliteGuideModels} from './satellite-guide.mjs';
 import {analyze,evaluate,parseCsv,thermalLab,rankThermalObservation,sensorLab} from './engine.mjs';
@@ -44,7 +44,7 @@ function setupLanguage(){
  $('settingsToggle').addEventListener('click',()=>{const show=$('settingsDropdown').hidden;$('settingsDropdown').hidden=!show;$('settingsToggle').setAttribute('aria-expanded',String(show));if(show)$('language').focus();});
  document.addEventListener('click',e=>{if(!e.target.closest('.settings-menu')){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDropdown').hidden){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();}});
- $('language').addEventListener('change',()=>{stopPlayback();setLanguage($('language').value);translateStatic(document);$('language').value=getLanguage();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();set('levelDescription',expert?'Método, parámetros, métricas y exportación.':'Explicaciones sencillas; parámetros de referencia.');for(const part of anatomyParts){const b=document.querySelector('.part-button[data-part="'+part.id+'"]');if(b)b.textContent=t(part.title);}lesson();render();renderNotes();set('noteStatus','');});
+ $('language').addEventListener('change',()=>{stopPlayback();setLanguage($('language').value);translateStatic(document);$('language').value=getLanguage();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();set('levelDescription',expert?'Método, parámetros, métricas y exportación.':'Explicaciones sencillas; parámetros de referencia.');for(const part of anatomyParts){const b=document.querySelector('.part-button[data-part="'+part.id+'"]');if(b)b.textContent=t(part.title);}lesson();render();renderNotes();updateMotionControl();set('noteStatus','');});
 }
 const incidentLabels={normal:'Etapa documentada',incident:'Incidente documentado',partial:'Capacidad parcial',recovered:'Ciencia recuperada',ended:'Misión finalizada'};
 function currentMission(){return archiveCases.find(m=>m.id===missionId)||null;}
@@ -270,6 +270,51 @@ document.querySelectorAll('[data-launch-mode]').forEach(b=>b.addEventListener('c
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();launchMode('home');});
 function openNotebook(){closeNavigation();$('notebook').scrollIntoView({block:'start',behavior:'smooth'});$('noteInput').focus({preventScroll:true});}
 $('navNotebook').addEventListener('click',openNotebook);$('homeOpenNotebook').addEventListener('click',openNotebook);
+// Global search stays entirely local and reuses the documentary archive filters.
+const globalSearchSections=[
+ ['home','Inicio','Centro de exploración','home dashboard inicio tahoe'],
+ ['anatomy','Satélites','Aula espacial','satellite satellites modelos partes orbita orbit model anatomy aprender'],
+ ['missions','Misiones reales','Archivo de misiones','missions archive misiones historias fallas incidentes empresas'],
+ ['real','Telemetría SMAP','Datos reales de NASA/JPL','telemetry datos real smap nasa jpl'],
+ ['simulation','Laboratorio térmico','Simulación de temperatura','thermal heat calor temperatura simulation'],
+ ['sensor','Laboratorio de señales','Errores de medición','signal sensor señales mediciones noise'],
+ ['import','Importar CSV','Investiga tus propios datos','import export csv file datos archivo'],
+ ['compare','Mesa de investigación','Compara expedientes','research comparison comparar guardados favoritos'],
+ ['notebook','Cuaderno','Observaciones personales','notebook notes notas observaciones']
+];
+function openFilteredArchive(query,companies=false){
+ missionId='smap';missionStep=0;archiveGroup='all';archivePage=0;$('missionSearch').value=query;$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';launchMode('missions');
+ if(companies)document.querySelector('.local-directory')?.scrollIntoView({block:'start',behavior:'smooth'});else $('missionBrowser').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function appendSearchGroup(title,items){
+ if(!items.length)return;const group=node('section',undefined,'search-result-group');group.append(node('h3',title));for(const item of items){const button=node('button',undefined,'search-result');button.type='button';button.append(node('strong',item.title),node('small',item.detail));button.addEventListener('click',()=>{$('globalSearchDialog').close();item.open();});group.append(button);}$('globalSearchResults').append(group);
+}
+function renderGlobalSearch(){
+ const query=$('globalSearchInput').value.trim(),normalized=normalizeArchiveText(query),tokens=normalized.split(/\s+/).filter(Boolean);
+ $('globalSearchResults').replaceChildren();
+ const sections=globalSearchSections.filter(([,title,detail,aliases])=>{const hay=normalizeArchiveText([title,detail,t(title),t(detail),aliases].join(' '));return tokens.every(word=>hay.includes(word));}).map(([id,title,detail])=>({title,detail,open:()=>id==='notebook'?openNotebook():launchMode(id)}));
+ appendSearchGroup('Secciones',sections);
+ if(!tokens.length){set('globalSearchStatus','Escribe el nombre de una misión, empresa o tema.');return;}
+ const results=searchArchive({query});
+ appendSearchGroup('Misiones reales',results.cases.slice(0,6).map(c=>({title:c.name,detail:c.agency+' · '+c.incidentDate,open:()=>openArchiveCase(c.id)})));
+ appendSearchGroup('Empresas en Chihuahua',results.companies.slice(0,4).map(c=>({title:c.name,detail:localize(c.location),open:()=>openFilteredArchive(c.name,true)})));
+ if(results.cases.length>6||results.companies.length>4)appendSearchGroup('Más resultados',[{title:'Ver todo en el archivo',detail:results.cases.length+' '+t('expedientes encontrados')+' · '+results.companies.length+' '+t('empresas encontradas'),open:()=>openFilteredArchive(query)}]);
+ set('globalSearchStatus',sections.length||results.cases.length||results.companies.length?'Selecciona un resultado para abrirlo.':'No se encontraron resultados. Prueba otro término.');
+}
+function openGlobalSearch(){closeNavigation();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('globalSearchInput').value='';renderGlobalSearch();$('globalSearchDialog').showModal();$('globalSearchInput').focus();}
+$('globalSearchTrigger').addEventListener('click',openGlobalSearch);
+$('closeGlobalSearch').addEventListener('click',()=>$('globalSearchDialog').close());
+$('globalSearchInput').addEventListener('input',renderGlobalSearch);
+$('globalSearchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){const first=$('globalSearchResults').querySelector('.search-result');if(first){e.preventDefault();first.click();}}});
+$('globalSearchDialog').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('globalSearchDialog').close();}});
+$('globalSearchDialog').addEventListener('click',e=>{if(e.target===$('globalSearchDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
+
+// Decorative motion can be paused; reduced-motion preferences take precedence.
+const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+let motionPaused=false;try{motionPaused=localStorage.getItem('tahoe-motion-paused')==='true';}catch{}
+function updateMotionControl(){const label=motionPaused?'Reanudar movimiento':'Pausar movimiento';$('homeHero').classList.toggle('motion-paused',motionPaused);$('motionToggle').setAttribute('aria-pressed',String(motionPaused));$('motionToggle').setAttribute('aria-label',t(label));$('motionToggle').title=t(label);$('motionToggle').hidden=motionPreference.matches;set('motionLabel',label);}
+$('motionToggle').addEventListener('click',()=>{motionPaused=!motionPaused;try{localStorage.setItem('tahoe-motion-paused',String(motionPaused));}catch{}updateMotionControl();});
+motionPreference.addEventListener('change',updateMotionControl);
 for(const id of ['threshold','heat','missing','capacity','emissivity','scenario','magnitude','noise'])$(id).addEventListener('input',()=>{stopPlayback();render();});
 $('csv').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw new Error('Archivo demasiado grande (5 MB).');imported={points:parseCsv(await file.text()),name:file.name};selected=-1;stopPlayback();render();}catch(err){imported=null;render();set('status',err.message);}});
 $('export').addEventListener('click',()=>{if(!report)return;const blob=new Blob([JSON.stringify({...report,selectedSample:active?.points[selected]??null,visualization:'Illustrative; does not indicate actual position, attitude, or fault location.'},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='tahoe-analysis-'+mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);});
@@ -325,5 +370,5 @@ $('play').addEventListener('click',()=>{if(playing!==null){stopPlayback();return
 $('chart').addEventListener('pointerdown',e=>{if(!active?.points.length||!chartProjection)return;const matrix=$('chart').getScreenCTM();if(!matrix)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());const q=chartProjection;const sample=q.minX+(pt.x-q.L)/(q.W-q.L-q.R)*(q.maxX-q.minX);stopPlayback();selectSample(nearestSample(active.points,sample));});
 $('rotateLeft').addEventListener('click',()=>viewer.rotate(-.25));$('rotateRight').addEventListener('click',()=>viewer.rotate(.25));$('resetView').addEventListener('click',()=>viewer.reset());
 
-setupLanguage();lesson();renderNotes();
+setupLanguage();updateMotionControl();lesson();renderNotes();
 try{const resp=await fetch('./smap-p1.json');if(!resp.ok)throw Error('dataset');dataset=await resp.json();if(dataset.points.length!==800||dataset.training.length!==300)throw Error('sample length');}catch(e){console.error(e)}render();
