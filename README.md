@@ -76,3 +76,12 @@ The satellite overview now begins with a plain-language description and replaces
 Typography now uses the publicly licensed **D-DIN regular and bold** family, in the industrial DIN visual style used by SpaceX, rather than SF Pro. The unmodified font files originate from Datto's D-DIN open-font distribution as archived at https://github.com/amcchord/datto-d-din (OFL 1.1, copyright 2017 Datto Inc.). The copyright/license and FONTLOG accompany the font files in `fonts/`. The server serves only the bundled local font files; the portable HTML embeds the same files as base64 plus the complete license and FONTLOG. No SpaceX brand asset or proprietary font was copied from the SpaceX website.
 
 Run `node engine.test.mjs` and `node build-offline.mjs Tahoe-Space-v0.6.html`. The 68-case mission archive, Chihuahua directory, educational labs and local notebook are preserved.
+
+
+## v0.7 — Mission-control dashboard and documentary research desk
+
+A new home dashboard groups learning, documentary research and educational experiments; persistent navigation keeps each section available without repeatedly returning to the hero. The archive adds alphabetical/chronological sorting and a browser-local saved-case filter. The research desk compares two distinct public documentary records side by side, keeps their source links and uncertainties, and exports a JSON comparison. Saved cases and notes stay in browser storage and are not sent to a server; if storage is unavailable, saved cases remain available for the current session. No company or mission safety scoring is performed.
+
+In research mode the SMAP and synthetic signal exercises add sample-level matching alerts, unlabelled alerts, missed labels and neither-alert-nor-label counts, plus a fixed threshold comparison on the same observations. These results describe the exploratory detector on the included labelled samples only; they neither establish causes nor recommend operating thresholds, and are included in JSON output. The real data, historical archive, six visual mission models, seven educational 2D diagrams, original passive thermal model, CSV import, notebook and D-DIN font license are preserved. The experience stays dependency-free and bilingual.
+
+Use `node engine.test.mjs` to run the model and research-desk tests. Use `node build-offline.mjs Tahoe-Space-v0.7.html` to create the same application as a self-contained HTML file.

@@ -1,4 +1,99 @@
 const translations=new Map(`
+SPACE SCIENCE / CHIHUAHUA, MÉXICO	SPACE SCIENCE / CHIHUAHUA, MEXICO
+Explora.	Explore.
+Investiga.	Investigate.
+Comprende	Understand
+Un espacio para aprender sobre satélites, estudiar misiones reales y experimentar con evidencia reproducible.	A place to learn about satellites, study real missions, and experiment with reproducible evidence.
+Explorar misiones	Explore missions
+Aprender sobre satélites	Learn about satellites
+Misiones	Missions
+Mesa de investigación	Research desk
+Inicio	Home
+Tu espacio	Your workspace
+Compara expedientes	Compare dossiers
+TAHOE / CENTRO DE INVESTIGACIÓN	TAHOE / RESEARCH CENTER
+Elige cómo empezar.	Choose how to begin.
+PROTOTIPO EDUCATIVO	EDUCATIONAL PROTOTYPE
+ARCHIVO REAL	REAL ARCHIVE
+Expedientes con fuentes	Source-linked dossiers
+AULA ESPACIAL	SPACE CLASSROOM
+Esquemas conceptuales 2D	Conceptual 2D schematics
+TU COLECCIÓN	YOUR COLLECTION
+Expedientes guardados	Saved dossiers
+CUADERNO LOCAL	LOCAL NOTEBOOK
+Observaciones personales	Personal observations
+APRENDE	LEARN
+INVESTIGA	INVESTIGATE
+EXPERIMENTA	EXPERIMENT
+Entiende cómo funciona	Understand how it works
+Explora un modelo interactivo y conoce la anatomía, órbitas y plataformas reales.	Explore an interactive model and learn anatomy, orbits and real platforms.
+Abrir aula espacial	Open space classroom
+La evidencia primero	Evidence first
+Consulta fuentes oficiales, cronologías, hallazgos y límites de misiones documentadas.	Browse official sources, historical timelines, findings and limits of documented missions.
+Abrir archivo	Open archive
+Comparar expedientes	Compare dossiers
+Explora datos y modelos	Explore data and models
+Contrasta telemetría anonimizada con ejercicios sintéticos. Observa qué puede y qué no puede decir un análisis.	Contrast anonymized telemetry with synthetic exercises. See what an analysis can and cannot establish.
+Abrir telemetría SMAP	Open SMAP telemetry
+Laboratorio térmico	Thermal laboratory
+MÉTODO TAHOE	TAHOE METHOD
+La observación no es una causa.	Observation is not a cause.
+Documenta lo que ves, separa lo confirmado de lo hipotético y conserva tus fuentes. Los experimentos son educativos, no sistemas de vuelo ni diagnóstico certificado.	Document what you observe, distinguish confirmed facts from hypotheses, and retain your sources. Experiments are educational, not flight systems or certified diagnosis.
+Abrir cuaderno local	Open local notebook
+Aula espacial	Space classroom
+Archivo de misiones	Mission archive
+Observatorio de datos	Data observatory
+Solo guardados	Saved only
+Ordenar por	Sort by
+Más recientes	Newest first
+Más antiguos	Oldest first
+Nombre A–Z	Name A–Z
+No hay expedientes guardados que coincidan.	No matching saved dossiers.
+Guardado	Saved
+Guardar expediente	Save dossier
+Quitar guardado	Remove saved
+Comparar este caso	Compare this case
+Colección actualizada.	Collection updated.
+Colección actualizada solo durante esta sesión.	Collection updated for this session only.
+TAHOE / MESA DE INVESTIGACIÓN	TAHOE / RESEARCH DESK
+Compara dos misiones.	Compare two missions.
+Distingue evidencia, resultados y límites entre expedientes históricos. Esta comparación no clasifica la seguridad de empresas ni reproduce fallas físicas.	Distinguish evidence, outcomes and limitations across historical dossiers. This comparison does not rate company safety or reconstruct physical faults.
+Volver a misiones	Back to missions
+Expediente A	Dossier A
+Expediente B	Dossier B
+Exportar comparación (JSON)	Export comparison (JSON)
+EVIDENCIA DOCUMENTAL	DOCUMENTARY EVIDENCE
+COLECCIÓN PERSONAL	PERSONAL COLLECTION
+Guardados en este navegador.	Saved in this browser.
+Guardados solo durante esta sesión.	Saved for this session only.
+Aún no has guardado expedientes. Abre una misión real y guarda los casos que quieras estudiar.	You haven't saved any dossiers yet. Open a real mission and save the cases you want to study.
+Abrir expediente	Open dossier
+Selecciona dos expedientes distintos para compararlos.	Select two different dossiers to compare.
+Comparación de expedientes documentales	Documentary dossier comparison
+Criterio	Criterion
+Misión y organización	Mission and organization
+Fecha documentada	Documented date
+Tipo de misión	Mission type
+Objetivo científico o de servicio	Science or service objective
+Incidente documentado	Documented incident
+Sistema o aspecto afectado	Affected system or aspect
+Evidencia disponible	Available evidence
+Límites de la documentación	Documentation limitations
+Pregunta para investigar	Research question
+¿Qué diferencia existe entre el resultado observado y la causa que sería necesario investigar? Compara los límites de ambos expedientes antes de formular una hipótesis.	What is the difference between an observed outcome and a cause that would require investigation? Compare the limitations of both dossiers before formulating an hypothesis.
+Lectura de la clasificación	Reading the classification
+Estos conteos comparan alertas con etiquetas de muestra. No indican causas físicas ni fiabilidad operativa.	These counts compare alerts against sample labels. They do not indicate physical causes or operational reliability.
+Alertas coincidentes	Matching alerts
+Alertas sin etiqueta	Alerts without labels
+Etiquetas no detectadas	Missed labels
+Sin alerta ni etiqueta	Neither alert nor label
+Muestras excluidas por ausencia de evaluación	Samples excluded because they were not evaluated
+Umbral	Threshold
+Precisión	Precision
+Sensibilidad	Recall
+Alertas	Alerts
+Comparación de umbrales	Threshold comparison
+La tabla muestra cómo cambian las métricas en este mismo conjunto. No selecciona un umbral óptimo ni valida el detector fuera de estas muestras.	The table shows how metrics change in the same dataset. It neither selects an optimal threshold nor validates the detector beyond these samples.
 Saber más ↗	Learn more ↗
 Cerrar guía ↑	Close guide ↑
 Cerrar guía ✕	Close guide ✕
@@ -167,7 +262,7 @@ Tu nota	Your note
 Guardar observación	Save observation
 Exportar cuaderno	Export notebook
 TAHOE SPACE · INVESTIGACIÓN INDEPENDIENTE	TAHOE SPACE · INDEPENDENT RESEARCH
-Sin sistemas operacionales · v0.6	No operational systems · v0.6
+Sin sistemas operacionales · v0.7	No operational systems · v0.7
 Exportar CSV	Export CSV
 Glosario de investigación	Research glossary
 Telemetría	Telemetry

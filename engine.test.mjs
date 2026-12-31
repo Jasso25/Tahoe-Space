@@ -135,3 +135,18 @@ assert.ok(readFileSync(new URL('./fonts/OFL-1.1.txt',import.meta.url),'utf8').in
 assert.equal(setLanguage('en'),'en');assert.equal(t('Saber más ↗'),'Learn more ↗');
 assert.equal(localize(satelliteGuideModels[0].category),'Compact platform');setLanguage('es');
 console.log('PASS: seven bilingual satellite exemplars, diagrams metadata, seven subsystem definitions, D-DIN font files and license.');
+
+import {normalizeSavedCases,orderedArchive,compareDocumentaryCases,detectorThresholdReview} from './research-desk.mjs';
+assert.deepEqual(normalizeSavedCases('["hubble","smap","hubble","unknown"]',archiveCases),['hubble','smap']);
+assert.deepEqual(normalizeSavedCases('invalid',archiveCases),[]);
+assert.deepEqual(normalizeSavedCases({},archiveCases),[]);
+assert.deepEqual(orderedArchive(archiveCases,{savedOnly:true,saved:['hubble','smap'],sort:'name'}).map(c=>c.id),['hubble','smap']);
+assert.equal(orderedArchive(archiveCases,{sort:'oldest'}).length,68);
+assert.equal(orderedArchive(archiveCases,{sort:'oldest'})[0].incidentDate,'1958-10-11');
+const compared=compareDocumentaryCases(archiveCases,'hubble','smap');
+assert.equal(compared.cases.length,2);assert.equal(compared.cases[0].id,'hubble');assert.ok(compared.cases[1].sources.length>0);assert.equal(compareDocumentaryCases(archiveCases,'smap','smap'),null);assert.equal(compareDocumentaryCases(archiveCases,'unknown','hubble'),null);
+const testReview=detectorThresholdReview([{i:0,z:null},{i:1,z:3},{i:2,z:5},{i:3,z:-1}],[[2,2]],4);
+assert.equal(testReview.rows.find(r=>r.threshold===4).tp,1);assert.equal(testReview.rows.find(r=>r.threshold===2).fp,1);assert.equal(testReview.rows.find(r=>r.threshold===4).unknown,1);assert.ok(testReview.rows.every(r=>r.tp+r.fp+r.fn+r.tn+r.unknown===4));
+assert.equal(detectorThresholdReview([{i:0,z:null}],[[0,0]],4),null);assert.equal(detectorThresholdReview([{i:0,z:3}],[],4),null);assert.equal(detectorThresholdReview([],[[0,0]],4),null);
+setLanguage('en');assert.equal(t('Mesa de investigación'),'Research desk');assert.equal(t('Solo guardados'),'Saved only');setLanguage('es');
+console.log('PASS: local collection sanitization, alphabetical/chronological sorting, documentary comparison, threshold review counts and bilingual labels.');
