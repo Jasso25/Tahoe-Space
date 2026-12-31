@@ -1,4 +1,19 @@
 const translations=new Map(`
+Saber más ↗	Learn more ↗
+Cerrar guía ↑	Close guide ↑
+Cerrar guía ✕	Close guide ✕
+Cerrar guía de satélites	Close satellite guide
+TAHOE / AULA ESPACIAL	TAHOE / SPACE CLASSROOM
+Anatomía de un satélite	Satellite anatomy
+Del principio de la órbita a las plataformas y los observatorios más conocidos.	From orbital principles to well-known spacecraft platforms and observatories.
+Contenido de la guía	Guide content
+Órbita y misión	Orbit and mission
+Sistemas	Systems
+Modelos 2D	2D models
+Material educativo basado en fuentes públicas. Las ilustraciones son originales, conceptuales y no están a escala.	Educational material based on public sources. The illustrations are original, conceptual and not to scale.
+Un satélite artificial gira alrededor de un cuerpo celeste. Usa energía para alimentar sus instrumentos, registrar información y comunicarse con la Tierra.	An artificial satellite orbits a celestial body. It uses energy to power its instruments, record information and communicate with Earth.
+Un satélite artificial se mantiene en órbita alrededor de un cuerpo celeste. Usa energía para alimentar sus instrumentos, registrar información y comunicarse con la Tierra. Gira el modelo para explorar sus partes.	An artificial satellite remains in orbit around a celestial body. It uses energy to power its instruments, record information and communicate with Earth. Rotate the model to explore its parts.
+empresa del directorio	directory company
 Archivo de incidentes civiles	Civilian incident archive
 ↑ Volver al archivo	↑ Back to archive
 Investiga misiones reales	Investigate real missions
@@ -152,7 +167,7 @@ Tu nota	Your note
 Guardar observación	Save observation
 Exportar cuaderno	Export notebook
 TAHOE SPACE · INVESTIGACIÓN INDEPENDIENTE	TAHOE SPACE · INDEPENDENT RESEARCH
-Sin sistemas operacionales · v0.5	No operational systems · v0.5
+Sin sistemas operacionales · v0.6	No operational systems · v0.6
 Exportar CSV	Export CSV
 Glosario de investigación	Research glossary
 Telemetría	Telemetry
@@ -174,7 +189,7 @@ Diferencia final RK4 (K)	RK4 final difference (K)
 ¿Cómo funciona un satélite?	How does a satellite work?
 Gira el modelo y selecciona sus piezas. Descubre cómo produce electricidad, transmite datos y protege sus equipos.	Rotate the model and select parts. Discover how it produces electricity, transmits data and protects equipment.
 ¿Qué ocurrió en estas misiones?	What happened on these missions?
-Selecciona un observatorio, recorre la cronología y compara lo documentado con lo que aún no sabemos.	Choose an observatory, explore the timeline, and compare documented facts with remaining unknowns.
+Selecciona una misión, recorre la cronología y compara lo documentado con lo que aún no sabemos.	Choose a mission, explore the timeline, and compare documented facts with remaining unknowns.
 Encuentra una anomalía en los datos	Find an anomaly in real data
 Compara una muestra anterior, la anomalía marcada por NASA/JPL y una muestra posterior. Una anomalía es un comportamiento fuera de lo esperado, no necesariamente un fallo.	Compare a sample before, during and after NASA/JPL's annotated anomaly. An anomaly is unexpected behavior, not necessarily a failure.
 La franja naranja es el intervalo de anomalía publicado; los puntos rojos son alertas del detector. Selecciona la línea azul para explorar muestras. El índice no representa tiempo real.	The orange band is the published anomaly interval; red points are detector alerts. Select the blue trace to explore samples. The index is not real time.

@@ -1,5 +1,6 @@
 import {t,getLanguage,setLanguage,translateStatic,localize} from './i18n.mjs';
 import {archiveCases,searchArchive,pageArchive} from './archive.mjs';
+import {renderSatelliteAcademy,satelliteGuideSections} from './satellite-guide.mjs';
 import {analyze,evaluate,parseCsv,thermalLab,rankThermalObservation,sensorLab} from './engine.mjs';
 import {createViewer,anatomyParts} from './viewer.mjs';
 import {sampleState,nearestSample} from './visual-state.mjs';
@@ -9,6 +10,7 @@ let expert=false;
 let active=null,selected=-1,playing=null,chartProjection=null,cursor=null;
 const viewer=createViewer($('spacecraft'));
 let missionId='smap',missionStep=0,archiveGroup='all',archivePage=0;
+let academyOpen=false,academySection='principles';
 const observableColors={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f',sensor:'#d7a6ff'};
 const fmt=(v,n=2)=>v===null||!Number.isFinite(v)?'—':v.toFixed(n);
 const mask=(points,pct)=>points.map((p,i)=>({...p,value:(i*73%100)<pct?null:p.value}));
@@ -65,7 +67,7 @@ function renderMissions(){
  document.querySelectorAll('.filter-chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===archiveGroup)));
  $('missionCards').replaceChildren(...page.items.map(item=>{const b=node('button',undefined,'mission-card');b.type='button';b.dataset.mission=item.id;b.dataset.outcome=item.severity;b.setAttribute('aria-pressed',String(item.id===missionId));b.append(missionCardIcon(item.id),node('span',item.agency+' · '+item.incidentDate,'mission-year'),node('strong',item.name),node('small',localize(item.incident)),node('span',t(outcomes[item.severity]||'Incidente documentado'),'mission-outcome'));b.addEventListener('click',()=>{missionId=item.id;missionStep=0;viewer.reset();render();$('archiveWorkspace').scrollIntoView({block:'start',behavior:'smooth'});});return b;}));
  set('missionCount',String(archiveCases.length)+' '+t('expedientes'));
- set('archiveResults',String(page.total)+' '+t('de')+' '+archiveCases.length+' '+t('expedientes coincidentes')+(query.trim()||archiveGroup==='chihuahua'?' · '+results.companies.length+' '+t('empresas del directorio'):''));
+ set('archiveResults',String(page.total)+' '+t('de')+' '+archiveCases.length+' '+t('expedientes coincidentes')+(query.trim()||archiveGroup==='chihuahua'?' · '+results.companies.length+' '+t(results.companies.length===1?'empresa del directorio':'empresas del directorio'):''));
  $('archiveEmpty').hidden=page.total>0;
  $('archivePages').hidden=page.pages<2;$('archivePrev').disabled=page.page===0;$('archiveNext').disabled=page.page>=page.pages-1;set('archivePageLabel',t('Página')+' '+(page.page+1)+' '+t('de')+' '+page.pages);
  const showDirectory=archiveGroup==='chihuahua'||(query.trim()&&results.companies.length);
@@ -101,6 +103,24 @@ function choosePart(id){
  set('partTitle',part.title);set('partDescription',part.description);viewer.selectPart(id);
 }
 for(const part of anatomyParts){const b=node('button',part.title,'part-button');b.type='button';b.dataset.part=part.id;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>choosePart(part.id));$('parts').append(b);}
+function updateAcademy(){
+ const animation=mode==='anatomy'&&academyOpen;
+ $('satelliteAcademy').hidden=!animation;
+ if(mode==='anatomy'){
+  set('guideNext',academyOpen?'Cerrar guía ↑':'Saber más ↗');
+  $('guideNext').setAttribute('aria-controls','satelliteAcademy');$('guideNext').setAttribute('aria-expanded',String(academyOpen));
+ }else{$('guideNext').removeAttribute('aria-expanded');$('guideNext').removeAttribute('aria-controls');}
+ if(!animation)return;
+ document.querySelectorAll('.academy-tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.academy===academySection)));
+ renderSatelliteAcademy($('academyContent'),academySection);
+}
+function toggleAcademy(open){
+ academyOpen=open&&mode==='anatomy';updateAcademy();
+ if(academyOpen){$('academyTitle').focus({preventScroll:true});$('satelliteAcademy').scrollIntoView({behavior:'smooth',block:'start'});}
+ else $('guideNext').focus({preventScroll:true});
+}
+$('academyClose').addEventListener('click',()=>toggleAcademy(false));
+document.querySelectorAll('.academy-tab').forEach(b=>b.addEventListener('click',()=>{if(satelliteGuideSections.includes(b.dataset.academy)){academySection=b.dataset.academy;updateAcademy();}}));
 function lesson(){
  document.body.dataset.mode=mode;$('archiveWorkspace').hidden=false;set('sceneCaption','VISUALIZACIÓN CONCEPTUAL');$('dragHint').hidden=false;
  const anatomy=mode==='anatomy',sim=mode==='simulation',real=mode==='real',archive=mode==='missions',sensor=mode==='sensor';
@@ -114,9 +134,9 @@ function lesson(){
  $('guide').hidden=mode==='import';
  $('settingsPanel').hidden=!expert||archive||anatomy;
  if(anatomy){
- set('guideStep','01 / CONOCE');set('guideTitle','¿Cómo funciona un satélite?');set('guideText','Gira el modelo y selecciona sus piezas. Descubre cómo produce electricidad, transmite datos y protege sus equipos.');set('guideNext','Siguiente: misiones reales →');
+ set('guideStep','01 / CONOCE');set('guideTitle','¿Cómo funciona un satélite?');set('guideText','Un satélite artificial se mantiene en órbita alrededor de un cuerpo celeste. Usa energía para alimentar sus instrumentos, registrar información y comunicarse con la Tierra. Gira el modelo para explorar sus partes.');
  }else if(archive){
- set('guideStep','02 / DESCUBRE');set('guideTitle','¿Qué ocurrió en estas misiones?');set('guideText','Selecciona un observatorio, recorre la cronología y compara lo documentado con lo que aún no sabemos.');set('guideNext','Siguiente: datos reales →');
+ set('guideStep','02 / DESCUBRE');set('guideTitle','¿Qué ocurrió en estas misiones?');set('guideText','Selecciona una misión, recorre la cronología y compara lo documentado con lo que aún no sabemos.');set('guideNext','Siguiente: datos reales →');
  }else if(real){
  set('guideStep','03 / INVESTIGA');set('guideTitle','Encuentra una anomalía en los datos');set('guideText','Compara una muestra anterior, la anomalía marcada por NASA/JPL y una muestra posterior. Una anomalía es un comportamiento fuera de lo esperado, no necesariamente un fallo.');set('guideNext','Siguiente: experimento →');
  set('plotHelp','La franja naranja es el intervalo de anomalía publicado; los puntos rojos son alertas del detector. Selecciona la línea azul para explorar muestras. El índice no representa tiempo real.');
@@ -126,9 +146,10 @@ function lesson(){
  }else if(sensor){
  set('guideStep','05 / EXPERIMENTA');set('guideTitle','¿Un dato anómalo siempre significa una falla?');set('guideText','Cambia el tipo de error de una señal ficticia, su magnitud y el ruido. Compara el error definido con lo que detecta el método.');set('guideNext','Volver a explorar →');set('plotHelp','La línea discontinua representa la referencia ideal conocida del ejercicio. La línea azul contiene las mediciones artificiales; las alertas no son fallas reales.');
  }else set('plotHelp','Selecciona un punto de la gráfica para explorar la lectura de tu archivo.');
+ updateAcademy();
 }
 function changeMode(next){
- stopPlayback();mode=next;selected=-1;
+ stopPlayback();if(next!=='anatomy')academyOpen=false;mode=next;selected=-1;
  document.querySelectorAll('.tab').forEach(x=>{const on=x.dataset.mode===mode;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
  lesson();render();
 }
@@ -139,7 +160,7 @@ function setLevel(on){
  if(!on){$('threshold').value='4';$('missing').value='0';$('capacity').value='300';$('emissivity').value='.85';}if(!on&&mode==='import')changeMode('real');else{lesson();render();}
 }
 $('guided').addEventListener('click',()=>setLevel(false));$('advanced').addEventListener('click',()=>setLevel(true));
-$('guideNext').addEventListener('click',()=>changeMode(mode==='anatomy'?'missions':mode==='missions'?'real':mode==='real'?'simulation':mode==='simulation'?'sensor':'anatomy'));
+$('guideNext').addEventListener('click',()=>{if(mode==='anatomy'){toggleAcademy(!academyOpen);return;}changeMode(mode==='missions'?'real':mode==='real'?'simulation':mode==='simulation'?'sensor':'anatomy');});
 function jumpLesson(which){
  if(!active?.points.length)return;
  stopPlayback();const points=active.points;

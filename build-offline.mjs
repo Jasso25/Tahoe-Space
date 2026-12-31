@@ -2,10 +2,15 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 const read=name=>readFile(new URL('./'+name,import.meta.url),'utf8');
-const [html,css,language,missions,incidentCases,companies,archive,engine,state,viewer,app,raw]=await Promise.all(['index.html','style.css','i18n.mjs','missions.mjs','incident-cases.mjs','chihuahua-companies.mjs','archive.mjs','engine.mjs','visual-state.mjs','viewer.mjs','app.mjs','smap-p1.json'].map(read));
+const [html,css,language,missions,incidentCases,companies,archive,academy,engine,state,viewer,app,raw]=await Promise.all(['index.html','style.css','i18n.mjs','missions.mjs','incident-cases.mjs','chihuahua-companies.mjs','archive.mjs','satellite-guide.mjs','engine.mjs','visual-state.mjs','viewer.mjs','app.mjs','smap-p1.json'].map(read));
 const dataset=JSON.parse(raw);
 const strip=code=>code.replace(/^import .*?;\s*$/gm,'').replace(/^export /gm,'');
-const scripts=[strip(language),strip(missions),strip(incidentCases),strip(companies),strip(archive),strip(engine),strip(state),strip(viewer),strip(app).replace(/try\{const resp=await fetch\('\.\/smap-p1\.json'\);.*?\}catch\(e\)\{console.error\(e\)\}render\(\);/s,'dataset=JSON.parse(document.getElementById("embedded-dataset").textContent);render();')].join('\n');
+const scripts=[strip(language),strip(missions),strip(incidentCases),strip(companies),strip(archive),strip(academy),strip(engine),strip(state),strip(viewer),strip(app).replace(/try\{const resp=await fetch\('\.\/smap-p1\.json'\);.*?\}catch\(e\)\{console.error\(e\)\}render\(\);/s,'dataset=JSON.parse(document.getElementById("embedded-dataset").textContent);render();')].join('\n');
 if(scripts.includes("fetch('./smap-p1.json')"))throw Error('Offline dataset injection failed');
-const portable=html.replace('<link rel="stylesheet" href="./style.css">','<style>'+css+'</style>').replace('<script type="module" src="./app.mjs"></script>','<script type="application/json" id="embedded-dataset">'+JSON.stringify(dataset).replaceAll('<','\\u003c')+'</script><script type="module">'+scripts.replaceAll('</script','<\\/script')+'</script>');
+const regularFont=await readFile(new URL('./fonts/D-DIN.woff2',import.meta.url));
+const boldFont=await readFile(new URL('./fonts/D-DIN-Bold.woff2',import.meta.url));
+const fontLicense=await read('fonts/OFL-1.1.txt');
+const fontLog=await read('fonts/FONTLOG.txt');
+const embeddedCss=css.replaceAll('./fonts/D-DIN.woff2','data:font/woff2;base64,'+regularFont.toString('base64')).replaceAll('./fonts/D-DIN-Bold.woff2','data:font/woff2;base64,'+boldFont.toString('base64'));
+const portable=html.replace('<link rel="stylesheet" href="./style.css">','<style>'+embeddedCss+'</style><script type="text/plain" id="ddin-font-license">'+fontLicense.replaceAll('</script','<\\/script')+'</script><script type="text/plain" id="ddin-fontlog">'+fontLog.replaceAll('</script','<\\/script')+'</script>').replace('<script type="module" src="./app.mjs"></script>','<script type="application/json" id="embedded-dataset">'+JSON.stringify(dataset).replaceAll('<','\\u003c')+'</script><script type="module">'+scripts.replaceAll('</script','<\\/script')+'</script>');
 const out=resolve(process.argv[2]||'Tahoe-Space-offline.html');await writeFile(out,portable);console.log(out);

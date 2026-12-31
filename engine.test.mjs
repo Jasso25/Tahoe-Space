@@ -115,3 +115,23 @@ assert.deepEqual(paged.map(c=>c.id),all.map(c=>c.id));
 assert.equal(pageArchive([],99).page,0);assert.equal(pageArchive(all,99).items.length,5);
 setLanguage('en');assert.equal(t('Buscar misión o empresa'),'Search mission or company');assert.equal(t('↑ Volver al archivo'),'↑ Back to archive');setLanguage('es');
 console.log('PASS: 68 documentary cases, 9 separate company entries, bilingual data, source URLs, accent and alias search, outcome filters, overlap and pagination.');
+
+import {satelliteGuideModels,satelliteGuideSystems,satelliteGuideSections} from './satellite-guide.mjs';
+assert.equal(satelliteGuideModels.length,7);
+assert.equal(new Set(satelliteGuideModels.map(m=>m.id)).size,7);
+assert.deepEqual(satelliteGuideSections,['principles','systems','models']);
+assert.equal(satelliteGuideSystems.length,7);
+for(const m of satelliteGuideModels){
+ for(const value of [m.category,m.orbit,m.purpose,m.detail,...m.labels])assert.ok(value.es&&value.en);
+ assert.ok(m.source[1].startsWith('https://'));
+ assert.equal(m.labels.length,2);
+}
+for(const system of satelliteGuideSystems)assert.ok(system.name.es&&system.name.en&&system.desc.es&&system.desc.en);
+for(const f of ['D-DIN.woff2','D-DIN-Bold.woff2']){
+ const bytes=readFileSync(new URL('./fonts/'+f,import.meta.url));
+ assert.equal(bytes.subarray(0,4).toString(),'wOF2');assert.equal(bytes.readUInt32BE(8),bytes.length);
+}
+assert.ok(readFileSync(new URL('./fonts/OFL-1.1.txt',import.meta.url),'utf8').includes('Copyright (C) 2017 Datto Inc.'));
+assert.equal(setLanguage('en'),'en');assert.equal(t('Saber más ↗'),'Learn more ↗');
+assert.equal(localize(satelliteGuideModels[0].category),'Compact platform');setLanguage('es');
+console.log('PASS: seven bilingual satellite exemplars, diagrams metadata, seven subsystem definitions, D-DIN font files and license.');
