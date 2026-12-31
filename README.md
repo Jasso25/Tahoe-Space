@@ -3,6 +3,12 @@
 
 Independent research prototype for exploratory anomaly investigation in civilian spacecraft telemetry. Tahoe Space (formerly ECHO) is not a flight-certified product, an official UACH project, or a NASA/JPL endorsement.
 
+## Project governance / Comunidad
+
+**[Official website](https://jasso25.github.io/Tahoe-Space/) · [Community and credits](https://jasso25.github.io/Tahoe-Space/community.html)**
+
+Tahoe Space is a free, noncommercial educational initiative led by Diego Jasso, independent of Jassos Estudios. The original platform is source-visible under a limited permission notice, not an OSI-approved open-source license. Review [LICENSE](LICENSE) for study, private testing and contribution permissions; third-party rights remain unchanged. Submit documented improvements using [CONTRIBUTING.md](CONTRIBUTING.md). See [CONTRIBUTORS.md](CONTRIBUTORS.md) for credits. The maintained source contribution target is `research/community`; the publication branch `gh-pages` is for the official website. No separate core has been released under MIT.
+
 ## Start
 - Node.js 18+; no third-party runtime dependencies.
 - Run `node server.mjs` and open the printed local URL.
