@@ -1,4 +1,10 @@
 const translations=new Map(`
+Sin sistemas operacionales · v0.17	No operational systems · v0.17
+MÉXICO / INDUSTRIA AEROESPACIAL	MEXICO / AEROSPACE INDUSTRY
+Conoce las empresas, los programas civiles y la cadena industrial que conecta Chihuahua con la aviación mundial.	Discover the companies, civilian programs and industrial supply chain connecting Chihuahua to global aviation.
+Explorar Chihuahua ↗	Explore Chihuahua ↗
+Industria aeroespacial local	Local aerospace industry
+
 Aprende a tu ritmo.	Learn at your own pace.
 Una idea a la vez. Sin cronómetro ni calificaciones; vuelve, practica o profundiza cuando quieras.	One idea at a time. No timer or grades; return, practice or explore deeper whenever you like.
 Comienza cuando quieras	Start whenever you are ready
