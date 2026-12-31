@@ -1,0 +1,59 @@
+// Original schematic geometry for visual education, based on public SMAP features.
+// Arbitrary drawing coordinates. Camera angles affect only display, never flight/attitude models.
+const NS='http://www.w3.org/2000/svg';
+function tag(name,attributes={},text){const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attributes))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
+const rgb=(hex)=>hex.match(/\w\w/g).map(x=>parseInt(x,16));
+const color=(base,amount)=>{const c=rgb(base);return 'rgb('+c.map(v=>Math.round(Math.min(255,Math.max(0,v*amount)))).join(',')+')'};
+const point=(x,y,z)=>[x,y,z];
+const add=(a,b)=>a.map((v,i)=>v+b[i]);
+function heatColor(K){const t=Math.min(1,Math.max(0,(K-235)/70));const a=[28,80,154],b=[240,125,70];return '#'+a.map((n,i)=>Math.round(n+(b[i]-n)*t).toString(16).padStart(2,'0')).join('');}
+function box(center,dimensions,base){const [x,y,z]=dimensions.map(n=>n/2);const vertices=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]].map(i=>add(center,i));const faces=[[0,1,2,3],[4,5,6,7],[0,4,7,3],[1,5,6,2],[3,2,6,7],[0,1,5,4]];return faces.map((f,i)=>({v:f.map(j=>vertices[j]),fill:color(base,[.54,1,.83,.65,1.24,.42][i]),stroke:'#8ba2bf',sw:.7}));}
+function buildSatellite(){const faces=[],lines=[];
+ const quad=(v,fill,stroke='#466b9c',sw=.5)=>faces.push({v,fill,stroke,sw});
+ const line=(a,b,stroke='#9db7df',sw=1,opacity=.8)=>lines.push({a,b,stroke,sw,opacity});
+ faces.push(...box([-.6,-.45,0],[1.5,1.1,1.25],'a2afc1'));
+ faces.push(...box([-.6,.27,-.05],[1.25,.4,1.1],'adbcca'));
+ // Dark thermal blankets and equipment panels on the visible side. No internal layout claims.
+ for(let j=0;j<4;j++)quad([[ -1.23+j*.32,-.91,.633],[-.94+j*.32,-.91,.633],[-.94+j*.32,-.13,.633],[-1.23+j*.32,-.13,.633]],j%2?'#32445c':'#4c607b','#9bb2d0',.5);
+ for(const x of [-1.23,.02])line([x,-.3,-.62],[x,-.3,.62],'#d0e1f4',1.4);
+ // Three illustrative rectangular solar-panel sections.
+ for(let k=0;k<3;k++) {const x=-2.25+k*1.15; const panel=(u,v)=>point(x+u,-1.05-v*.62,.25+v*.74);const w=1.08,h=1.0;
+  quad([panel(0,0),panel(w,0),panel(w,h),panel(0,h)],'#122b5d','#a5bad6',1.1);
+  for(let i=0;i<5;i++)for(let j=0;j<4;j++){const u=.025+i*w/5,v=.025+j*h/4;quad([panel(u,v),panel(u+w/5-.05,v),panel(u+w/5-.05,v+h/4-.05),panel(u,v+h/4-.05)],(i+j)%3===0?'#244d8b':'#173c72','#6e9ad3',.43);}
+ }
+ // Large mesh reflector: schematic parabolic surface, not measured engineering geometry.
+ const dishCenter=[.75,1.18,.12],r=2.1,N=44;
+ const dish=(radius,a)=>add(dishCenter,[radius*Math.cos(a),radius*Math.sin(a)*.78,radius*.15*Math.sin(a)+radius*radius*.11]);
+ for(let ring=0;ring<7;ring++)for(let i=0;i<N;i++){const a=i*2*Math.PI/N,b=(i+1)*2*Math.PI/N,r0=r*ring/7,r1=r*(ring+1)/7;quad([dish(r0,a),dish(r1,a),dish(r1,b),dish(r0,b)],'rgba(91,126,168,.12)','#8ca9c8',.53);}
+ for(let i=0;i<N;i++){const a=i*2*Math.PI/N,b=(i+1)*2*Math.PI/N;line(dish(r,a),dish(r,b),'#d1e6ff',2.0,.95);}
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;line(dish(0,a),dish(r,a),'#c8ddff',1.05,.85);}
+ // Support boom (visual support lines only).
+ for(const q of [[-.9,.44,.20],[-.25,.44,.20],[-.9,.44,-.25]])line(q,dishCenter,'#a5b8d3',2.7,.95);
+ const feed=[-.26,.69,.62];line([-.6,.39,.47],feed,'#bcc8dc',3,.95);faces.push(...box(feed,[.27,.26,.22],'b6c5d1'));
+ return {faces,lines};
+}
+const satellite=buildSatellite();
+function lab(k){const base=heatColor(k??265);const faces=box([0,0,0],[2.15,1.65,1.4],base.slice(1));const lines=[];for(const x of [-1.08,-.54,0,.54,1.08])lines.push({a:[x,-.82,.705],b:[x,.82,.705],stroke:'#e4edf7',sw:.5,opacity:.4});for(const y of [-.82,-.41,0,.41,.82])lines.push({a:[-1.08,y,.705],b:[1.08,y,.705],stroke:'#e4edf7',sw:.5,opacity:.4});return{faces,lines};}
+const palette={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f'};
+export function createViewer(svg){let yaw=-.46,pitch=.26,mode='real',state={kind:'normal'},value=null,drag=null;
+ const projection=([x,y,z],zoom=1)=>{const xx=x*Math.cos(yaw)+z*Math.sin(yaw),zz=-x*Math.sin(yaw)+z*Math.cos(yaw),yy=y*Math.cos(pitch)-zz*Math.sin(pitch),depth=y*Math.sin(pitch)+zz*Math.cos(pitch);const perspective=1+depth*.032;const scale=(mode==='simulation'?104:67)*zoom;return[340+xx*scale*perspective,226-yy*scale*perspective,depth];};
+ const pathPoints=v=>v.map(p=>p.slice(0,2).map(n=>n.toFixed(1)).join(',')).join(' ');
+ function draw(){svg.replaceChildren();const accent=palette[state.kind]||palette.normal;
+  const defs=tag('defs');const glow=tag('radialGradient',{id:'sceneGlow'});glow.append(tag('stop',{offset:'0%', 'stop-color':accent,'stop-opacity':.15}),tag('stop',{offset:'100%','stop-color':accent,'stop-opacity':0}));defs.append(glow);svg.append(defs);
+  svg.append(tag('ellipse',{cx:340,cy:224,rx:245,ry:155,fill:'url(#sceneGlow)'}));
+  svg.append(tag('ellipse',{cx:340,cy:233,rx:250,ry:148,fill:'none',stroke:'#49678b','stroke-dasharray':'3 7','stroke-width':.9,opacity:.5}),tag('ellipse',{cx:340,cy:233,rx:218,ry:123,fill:'none',stroke:'#3f6390','stroke-width':.6,opacity:.38}));
+  // A status ring surrounds the whole schematic, deliberately not localized to equipment.
+  const ring=tag('g',{opacity:state.kind==='normal'?.35:.95});ring.append(tag('ellipse',{cx:340,cy:233,rx:257,ry:155,fill:'none',stroke:accent,'stroke-width':1.8,'stroke-dasharray':'47 18 6 18'}));svg.append(ring);
+  if(mode==='import'){svg.append(tag('path',{d:'M94 223 L146 223 L173 188 L197 257 L234 156 L257 288 L283 223 L331 223 L344 203 L365 238 L385 223 L586 223',stroke:accent,fill:'none','stroke-width':2.6,'stroke-linejoin':'round'}));svg.append(tag('text',{x:340,y:308,fill:'#aebed5','font-size':15,'text-anchor':'middle'},'Archivo local · sin geometría de vehículo'));return;}
+  const mesh=mode==='real'?satellite:lab(value);
+  const g=tag('g');const parts=[...mesh.faces.map(f=>({kind:'face',f,xyz:f.v.map(p=>projection(p)),depth:f.v.map(p=>projection(p)[2]).reduce((a,b)=>a+b,0)/f.v.length})),...mesh.lines.map(f=>{const xyz=[projection(f.a),projection(f.b)];return {kind:'line',f,xyz,depth:(xyz[0][2]+xyz[1][2])/2};})].sort((a,b)=>a.depth-b.depth);
+  for(const part of parts){const f=part.f;if(part.kind==='face')g.append(tag('polygon',{points:pathPoints(part.xyz),fill:f.fill,stroke:f.stroke,'stroke-width':f.sw||.6,'stroke-linejoin':'round'}));else g.append(tag('line',{x1:part.xyz[0][0],y1:part.xyz[0][1],x2:part.xyz[1][0],y2:part.xyz[1][1],stroke:f.stroke,'stroke-width':f.sw,opacity:f.opacity,'stroke-linecap':'round'}));}svg.append(g);
+  if(state.kind!=='normal'){svg.append(tag('rect',{x:206,y:365,width:268,height:27,rx:5,fill:'#060d19',stroke:accent,opacity:.9}));svg.append(tag('text',{x:340,y:383,fill:accent,'text-anchor':'middle','font-size':11,'font-family':'system-ui'},mode==='real'?'EVENTO DE DATOS · UBICACIÓN NO CONOCIDA':state.kind==='missing'?'MEDICIÓN OCULTA · MODELO ILUSTRADO':'CAMBIO TÉRMICO · MODELO SINTÉTICO'));}
+ }
+ function rotate(d){yaw+=d;draw();}
+ function reset(){yaw=-.46;pitch=.26;draw();}
+ svg.addEventListener('pointerdown',e=>{if(mode==='import')return;drag={x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);});
+ svg.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};draw();});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,()=>{drag=null;});
+ return{draw,rotate,reset,update(next){mode=next.mode;state=next.state;value=next.model;draw();}};
+}

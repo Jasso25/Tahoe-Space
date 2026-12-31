@@ -32,3 +32,10 @@ The bundled tests cover estimator behavior, flags, gaps, invalid input, exact eq
 
 ## Roadmap
 Add independent civilian telemetry sources with explicit data licenses, mission-independent validation with pre-registered metrics and held-out cases, calibrated measurement uncertainty, transparent causal hypothesis models and reproducible audit reports. The interface uses original low-poly space illustrations; no Astroneer assets.
+
+## v0.2 — Interactive mission visualization
+The original browser-only viewport includes an illustrative SMAP spacecraft schematic with a circular mesh reflector and solar-array sections, informed by [NASA/JPL's public observatory overview](https://smap.jpl.nasa.gov/observatory/specifications/) and [NASA's mission brochure](https://science.gsfc.nasa.gov/content/uploadFiles/highlight_files/SMAP_Mission_Brochure_508.pdf). Drawing coordinates, lighting, viewpoint, and status ring are artistic (not an engineering CAD model, reconstructed orbit or attitude). The ring highlights the selected sample's evidence state, **never a physical fault location**. The accessible replay, slider, chart cursor and list of flagged intervals all select the same sample. The archive has anonymized sample indices; playback speed has no physical time interpretation.
+
+The synthetic thermal-lab viewport maps computed temperature to an illustrative color; it is not a thermal camera image. Missing observed samples are explicitly marked, and published reference intervals remain distinguished from detector alerts. Import mode displays an abstract signal rather than inventing a spacecraft geometry. Native system fonts provide SF Pro on compatible Apple environments and a platform-appropriate sans serif elsewhere; no Apple font is redistributed. Visual-state classification and nearest-sample navigation have unit tests.
+
+Optional portable demo: `node build-offline.mjs Tahoe-Space-offline.html` creates a self-contained HTML with the public SMAP snapshot embedded. Open it in a modern browser; no server or account needed. The GitHub source remains modular.

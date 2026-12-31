@@ -26,3 +26,18 @@ const realRun=analyze(real.points.map(x=>x.value),{baseline:real.training,thresh
 const measured=evaluate(realRun.points,real.labels.map(([a,b])=>[a-1800,b-1800]));
 assert.equal(measured.tp+measured.fp+measured.fn+measured.tn+measured.unknown,800);
 console.log('Real P-1 benchmark (selected window, exploratory only):',JSON.stringify(measured));
+
+import {sampleState,nearestSample} from './visual-state.mjs';
+const reference=sampleState({mode:'real',point:{sample:2149,value:.3},labels:[[2149,2349]],z:1,threshold:4});
+assert.equal(reference.kind,'reference');assert.equal(reference.detection,'Sin alerta');assert.equal(reference.reference,'Sí');
+const alert=sampleState({mode:'real',point:{sample:100,value:2},labels:[[2149,2349]],z:5,threshold:4});
+assert.equal(alert.kind,'detected');assert.equal(alert.reference,'No');
+const gap=sampleState({mode:'real',point:{sample:2149,value:null},labels:[[2149,2349]],z:null});
+assert.equal(gap.kind,'missing');assert.equal(gap.reference,'Sí');assert.equal(gap.detection,'No evaluado');
+const thermal=sampleState({mode:'simulation',point:{sample:2400,value:280},model:280,normal:277,params:{extraWatts:3,faultSeconds:2400}});
+assert.equal(thermal.kind,'thermal');assert.equal(thermal.delta,3);
+assert.equal(sampleState({mode:'simulation',point:{sample:2400,value:280},model:280,normal:280,params:{extraWatts:0,faultSeconds:2400}}).kind,'normal');
+assert.equal(nearestSample([{sample:1},{sample:5},{sample:10}],7),1);
+assert.equal(nearestSample([{sample:1},{sample:5},{sample:10}],11),2);
+assert.equal(nearestSample([],10),-1);
+console.log('PASS: visual classification distinguishes observation, missing data, detector signal, reference label and synthetic change.');

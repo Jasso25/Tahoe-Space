@@ -1,15 +1,49 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#112632"><title>Tahoe Space | Mission Investigation</title><link rel="stylesheet" href="./style.css"></head>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03060c"><title>Tahoe Space — Investigation Console</title>
+<link rel="stylesheet" href="./style.css">
+</head>
 <body>
-<header><div class="brand"><span class="brandmark">✦</span><div>TAHOE<span>SPACE</span><small>MISSION INVESTIGATION LAB</small></div></div><div class="tag"><i></i> RESEARCH BUILD 0.1</div></header>
-<main>
-<section class="hero"><div><p class="eyebrow">CHIHUAHUA · EARTH / SPACE RESEARCH</p><h1>Find the story<br>behind the signal<span>.</span></h1><p>Investiga anomalías en datos de misiones civiles. Separa la evidencia de tus hipótesis.</p><div class="heroTags"><span>▰ Telemetría verificable</span><span>◇ Física reproducible</span><span>⊙ Privacidad local</span></div></div><div class="scene" aria-hidden="true"><svg viewBox="0 0 420 230"><defs><clipPath id="planet"><circle cx="252" cy="114" r="96"/></clipPath></defs><g fill="#a8e1da" opacity=".6"><circle cx="25" cy="30" r="2"/><circle cx="110" cy="88" r="1.6"/><circle cx="346" cy="25" r="2"/><circle cx="385" cy="180" r="2"/><circle cx="82" cy="198" r="1.4"/><circle cx="182" cy="25" r="1.2"/></g><ellipse cx="250" cy="115" rx="161" ry="50" transform="rotate(-24 250 115)" fill="none" stroke="#6baca9" stroke-width="1.5" stroke-dasharray="5 8"/><g clip-path="url(#planet)"><circle cx="252" cy="114" r="96" fill="#3e8c9f"/><path d="M130 42L210 12 265 61 220 104 145 100Z" fill="#a5dbc0"/><path d="M220 104L265 61 317 93 300 151 240 178Z" fill="#68bbaa"/><path d="M145 100L220 104 240 178 170 210 130 158Z" fill="#277e94"/><path d="M265 61L300 20 354 84 317 93Z" fill="#c6e4ce"/><path d="M300 151L317 93 352 84 360 195 270 214Z" fill="#1e677a"/><path d="M240 178L300 151 270 214 170 210Z" fill="#399b9d"/></g><path d="M102 171 L164 139" stroke="#f5ba76" stroke-width="2" stroke-dasharray="3 8"/><g transform="translate(88 155) rotate(-18)"><path d="M-38 -11H-12V11H-38Z M12 -11H38V11H12Z" fill="#72b5df" stroke="#d1f0ed" stroke-width="1.8"/><rect x="-13" y="-19" width="26" height="38" rx="4" fill="#ffcd82"/><path d="M-38 0H-12 M12 0H38 M-25 -11V11 M25 -11V11" stroke="#27536c" stroke-width="1"/><circle cy="-7" r="5" fill="#fff5c6"/></g></svg><div class="sceneMark">T / 001 · CIVIL RESEARCH</div></div></section>
-<div class="sectionhead"><div><p class="eyebrow">INVESTIGATION CONSOLE</p><h2>Laboratorio de señales</h2></div><button id="export">↓ Exportar análisis</button></div>
-<nav aria-label="Fuentes de datos"><button class="tab active" data-mode="real">01 · Misión SMAP</button><button class="tab" data-mode="simulation">02 · Laboratorio térmico</button><button class="tab" data-mode="import">03 · Importar CSV</button></nav>
-<section class="workspace"><aside><div class="panel"><span class="label">ORIGEN</span><h3 id="caseTitle">Cargando…</h3><span class="badge" id="caseBadge">FUENTE PÚBLICA</span><p id="caseDescription"></p><div id="sourceLinks"></div></div>
-<div class="panel"><h3>Ajustes de análisis</h3><div id="thresholdControl"><label for="threshold">Umbral de desviación <b id="thresholdText">4.0 σ robustas</b></label><input id="threshold" type="range" min="2" max="10" value="4" step=".5"></div><div id="thermalControl" hidden><label for="heat">Calor añadido <b id="heatText">3 W</b></label><input id="heat" type="range" min="0" max="8" value="3" step=".5"></div><label for="missing">Ocultar muestras (ensayo) <b id="missingText">0%</b></label><input id="missing" type="range" min="0" max="90" value="0" step="5"><p class="muted">Se enmascaran muestras determinísticamente; no se rellenan valores inventados.</p><div id="importControl" hidden><label for="csv">CSV local · sample,value</label><input type="file" id="csv" accept=".csv,text/csv"><p class="muted">La primera cuarta parte se usa como referencia exploratoria, no validación independiente.</p></div></div>
-<div class="panel note"><span class="label">LIMITACIÓN</span><p>No es un sistema validado para decisiones de vuelo ni diagnóstico certificado. Las etiquetas identifican anomalías, no sus causas físicas.</p></div></aside>
-<div class="mainpanel"><div class="stats"><article><span>MUESTRAS</span><b id="count">—</b></article><article><span>DATOS FALTANTES</span><b id="missingCount">—</b></article><article><span id="stat3Label">INTERVALOS DETECTADOS</span><b id="stat3">—</b></article></div><div class="panel plotPanel"><div class="plotHead"><div><span class="label">TELEMETRY TRACE</span><h3 id="chartTitle">Señal</h3></div><span id="axisUnit" class="badge">—</span></div><div id="status" role="status" class="muted"></div><svg id="chart" viewBox="0 0 800 330" role="img" aria-label="Gráfica de datos con muestras faltantes y anomalías"></svg><div id="legend" class="legend"></div></div>
-<div class="panel evidence"><div><span class="label">EVIDENCE &amp; UNCERTAINTY</span><h3 id="evidenceTitle">Qué podemos afirmar</h3></div><div id="results"></div></div></div></section>
-<footer><span>TAHOE SPACE · PROYECTO INDEPENDIENTE DE INVESTIGACIÓN</span><span>Sin conexión a sistemas operacionales · v0.1</span></footer></main><script type="module" src="./app.mjs"></script></body></html>
+<header class="topbar">
+ <a class="brand" href="#top" aria-label="Tahoe Space, inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30 20 5 36 30M10 30h20M20 17v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="5" r="2.4" fill="#8ec5ff"/></svg><span>TAHOE<span class="brand-space"> SPACE</span><small>MISSION INVESTIGATION LAB</small></span></a>
+ <a href="#investigation" class="navlink">Investigación</a><span class="version"><i></i> RESEARCH BUILD <strong>0.2</strong></span>
+</header>
+<main id="top">
+ <section class="hero">
+  <div class="hero-copy"><p class="eyebrow"><span class="line"></span> Space science · Chihuahua, México</p><h1>Find the story<br>behind the signal<span>.</span></h1><p>Explora la evidencia de una misión, observa las anomalías y compara hipótesis con rigor científico.</p><a class="hero-action" href="#investigation">Abrir laboratorio <span>↗</span></a></div>
+  <div class="hero-orbit" aria-hidden="true"><div class="planet"><i></i></div><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="orbiter"></div><div class="hero-mission"><span>01 / EARTH SCIENCE</span><strong>Observation, not assumption.</strong><small>REAL DATA · REPRODUCIBLE METHODS</small></div></div>
+ </section>
+ <section id="investigation" class="sectionhead"><div><p class="eyebrow"><span class="line"></span> Research console</p><h2>Laboratorio de señales</h2></div><button class="button" id="export">Exportar análisis <span aria-hidden="true">↓</span></button></section>
+ <nav class="modes" aria-label="Fuentes de datos"><button class="tab active" data-mode="real" aria-pressed="true"><span>01</span>Misión SMAP</button><button class="tab" data-mode="simulation" aria-pressed="false"><span>02</span>Laboratorio térmico</button><button class="tab" data-mode="import" aria-pressed="false"><span>03</span>Importar CSV</button></nav>
+ <section class="workspace">
+  <aside class="sidebar"><section class="panel origin"><span class="label">01 / Origen</span><h3 id="caseTitle">Cargando…</h3><span class="badge" id="caseBadge">FUENTE PÚBLICA</span><p id="caseDescription"></p><div id="sourceLinks"></div></section>
+   <section class="panel"><span class="label">02 / Parámetros</span><h3>Ajustes de análisis</h3>
+    <div id="thresholdControl"><label for="threshold">Umbral de desviación <b id="thresholdText">4.0 σ robustas</b></label><input id="threshold" type="range" min="2" max="10" value="4" step=".5"></div>
+    <div id="thermalControl" hidden><label for="heat">Calor añadido <b id="heatText">3 W</b></label><input id="heat" type="range" min="0" max="8" value="3" step=".5"></div>
+    <label for="missing">Ocultar muestras (ensayo) <b id="missingText">0%</b></label><input id="missing" type="range" min="0" max="90" value="0" step="5"><p class="muted">Enmascarado determinista, sin rellenar valores inventados.</p>
+    <div id="importControl" hidden><label for="csv">CSV local · sample,value</label><input type="file" id="csv" accept=".csv,text/csv"><p class="muted">El primer cuarto se usa como referencia exploratoria.</p></div>
+   </section>
+   <section class="panel note"><span class="label">03 / Alcance del análisis</span><p>Investigación educativa. Las etiquetas identifican anomalías, no causas físicas. No usar para decisiones de vuelo ni diagnóstico certificado.</p></section>
+  </aside>
+  <div class="mainpanel">
+   <section class="panel visual-panel" aria-label="Visor interactivo de misión">
+    <div class="visual-head"><div><span class="label">Mission visualization</span><h3 id="viewerTitle">SMAP / Observatorio</h3></div><span id="viewNotice" class="badge">MODELO ESQUEMÁTICO</span></div>
+    <div class="visual-layout"><div class="scene" id="scene">
+      <div class="scene-overlay"><span id="sceneType">NASA · SMAP</span><small>VISUALIZACIÓN CONCEPTUAL</small></div>
+      <svg id="spacecraft" role="img" aria-label="Modelo esquemático tridimensional del observatorio civil SMAP" viewBox="0 0 680 420"></svg>
+      <div class="scene-controls"><button id="rotateLeft" aria-label="Girar modelo a la izquierda">↶</button><button id="rotateRight" aria-label="Girar modelo a la derecha">↷</button><button id="resetView">Restablecer</button></div><span class="drag-hint">Arrastra para girar · vista ilustrativa, no actitud real</span>
+     </div><div class="event-inspector"><span class="label">Evidencia seleccionada</span><div id="sampleStatus" class="state-pill" role="status">Cargando…</div><span id="sampleHeading" class="sample-label">Muestra</span><strong id="sampleValue" class="reading">—</strong><small id="sampleUnit">—</small><div class="evidence-rows"><div><span id="sampleIndexLabel">Índice</span><b id="sampleIndex">—</b></div><div><span id="scoreLabel">Desviación robusta</span><b id="sampleScore">—</b></div><div><span id="detectorLabel">Detector</span><b id="sampleDetector">—</b></div><div><span id="referenceLabel">Etiqueta publicada</span><b id="sampleReference">—</b></div></div><p id="sampleExplanation" class="sample-explanation">Cargando la fuente de datos.</p></div>
+    </div>
+    <div class="replay"><button class="button primary" id="play" aria-label="Reproducir datos" disabled>▶ Reproducir</button><button class="button" id="jumpEvent" disabled>Ir a la anomalía <span>↗</span></button><div class="range-wrap"><label for="timeline">Explorar secuencia <b id="timelinePosition">—</b></label><input id="timeline" type="range" min="0" max="0" value="0" step="1" disabled></div></div>
+    <p id="viewerDisclaimer" class="viewer-disclaimer">Geometría ilustrativa inspirada en las especificaciones públicas de la misión SMAP. No es un modelo de ingeniería ni permite localizar el origen del fallo.</p>
+   </section>
+   <div class="stats"><article><span>MUESTRAS</span><b id="count">—</b></article><article><span>DATOS FALTANTES</span><b id="missingCount">—</b></article><article><span id="stat3Label">INTERVALOS DETECTADOS</span><b id="stat3">—</b></article></div>
+   <section class="panel plotPanel"><div class="plotHead"><div><span class="label">Telemetry trace</span><h3 id="chartTitle">Señal</h3></div><span id="axisUnit" class="badge">—</span></div><div id="status" role="status" class="muted"></div><svg id="chart" viewBox="0 0 800 330" role="img" aria-label="Gráfica interactiva de datos y anomalías. La muestra seleccionada se marca con una línea vertical."></svg><div id="legend" class="legend"></div></section>
+   <section class="panel evidence"><span class="label">Evidence &amp; uncertainty</span><h3 id="evidenceTitle">Qué podemos afirmar</h3><div id="results"></div></section>
+  </div>
+ </section>
+ <footer><span>TAHOE SPACE · INVESTIGACIÓN INDEPENDIENTE</span><span>Sin sistemas operacionales · v0.2</span></footer>
+</main><script type="module" src="./app.mjs"></script>
+</body></html>

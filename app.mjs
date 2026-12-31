@@ -1,6 +1,11 @@
 import {analyze,evaluate,parseCsv,thermalLab,rankThermalObservation} from './engine.mjs';
+import {createViewer} from './viewer.mjs';
+import {sampleState,nearestSample} from './visual-state.mjs';
 const $=id=>document.getElementById(id);
-let mode='real',dataset=null,imported=null,report=null,error='';
+let mode='real',dataset=null,imported=null,report=null;
+let active=null,selected=-1,playing=null,chartProjection=null,cursor=null;
+const viewer=createViewer($('spacecraft'));
+const observableColors={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f'};
 const fmt=(v,n=2)=>v===null||!Number.isFinite(v)?'—':v.toFixed(n);
 const mask=(points,pct)=>points.map((p,i)=>({...p,value:(i*73%100)<pct?null:p.value}));
 const set=(id,s)=>{$(id).textContent=s;};
@@ -10,56 +15,92 @@ function tiles(items){const grid=node('div',undefined,'resultGrid');for(const [l
 function textResult(...items){$('results').replaceChildren(...items);}
 function legend(items){$('legend').replaceChildren(...items.map(([text,color])=>{const el=node('span',text);el.style.setProperty('--swatch',color);return el;}));}
 function graph(points,{baseline=null,thresholds=[],labels=[],detections=[],compare=[]}={}){
- const svg=$('chart');svg.replaceChildren();if(!points.length)return;
+ const svg=$('chart');svg.replaceChildren();chartProjection=null;cursor=null;if(!points.length)return;
  const ns='http://www.w3.org/2000/svg',el=(name,attrs,txt)=>{const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;svg.append(e);return e;};
  const W=800,H=330,L=70,R=18,T=20,B=42,vals=[...points,...compare].map(p=>p.value).concat(thresholds,baseline??[]).filter(Number.isFinite);if(!vals.length)return;
  let lo=Infinity,hi=-Infinity;for(const v of vals){lo=Math.min(lo,v);hi=Math.max(hi,v);}if(hi===lo){lo-=1;hi+=1;}const g=(hi-lo)*.08;lo-=g;hi+=g;
  const minX=points[0].sample,maxX=points.at(-1).sample,x=v=>L+(v-minX)/(maxX-minX||1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
- for(let j=0;j<=5;j++){const val=lo+(hi-lo)*j/5,cy=y(val);el('line',{x1:L,y1:cy,x2:W-R,y2:cy,stroke:'#294958'});el('text',{x:L-9,y:cy+4,fill:'#9fb9bc','text-anchor':'end','font-size':11},fmt(val,2));}
- for(let j=0;j<=4;j++){const val=minX+(maxX-minX)*j/4,cx=x(val);el('text',{x:cx,y:H-15,fill:'#9fb9bc','text-anchor':'middle','font-size':11},fmt(val,0));}
- for(const [a,b] of labels)el('rect',{x:x(a),y:T,width:Math.max(2,x(b)-x(a)),height:H-T-B,fill:'#e8ad66',opacity:'.23'});
- if(baseline!==null)el('line',{x1:L,y1:y(baseline),x2:W-R,y2:y(baseline),stroke:'#a7b8bc','stroke-dasharray':'5 6'});
+ for(let j=0;j<=5;j++){const val=lo+(hi-lo)*j/5,cy=y(val);el('line',{x1:L,y1:cy,x2:W-R,y2:cy,stroke:'#213552'});el('text',{x:L-9,y:cy+4,fill:'#9aafc9','text-anchor':'end','font-size':11},fmt(val,2));}
+ for(let j=0;j<=4;j++){const val=minX+(maxX-minX)*j/4,cx=x(val);el('text',{x:cx,y:H-15,fill:'#9aafc9','text-anchor':'middle','font-size':11},fmt(val,0));}
+ for(const [a,b] of labels)el('rect',{x:x(a),y:T,width:Math.max(2,x(b)-x(a)),height:H-T-B,fill:'#d89143',opacity:'.23'});
+ if(baseline!==null)el('line',{x1:L,y1:y(baseline),x2:W-R,y2:y(baseline),stroke:'#879bb9','stroke-dasharray':'5 6'});
  for(const t of thresholds)if(Number.isFinite(t))el('line',{x1:L,y1:y(t),x2:W-R,y2:y(t),stroke:'#ffca91','stroke-dasharray':'4 5',opacity:'.65'});
  const trace=(data,color,width,dash='')=>{let d='',open=false;for(const p of data){if(!Number.isFinite(p.value)){open=false;continue;}d+=(open?'L':'M')+x(p.sample).toFixed(2)+' '+y(p.value).toFixed(2)+' ';open=true;}el('path',{d,fill:'none',stroke:color,'stroke-width':width,'stroke-dasharray':dash,'stroke-linejoin':'round'});};
- trace(compare,'#8ec3eb',1.8,'5 4');trace(points,'#8be0c6',2);if(points.length<=2000)for(let i=0;i<points.length;i++){const p=points[i];if(Number.isFinite(p.value)&&!Number.isFinite(points[i-1]?.value)&&!Number.isFinite(points[i+1]?.value))el('circle',{cx:x(p.sample),cy:y(p.value),r:1.9,fill:'#8be0c6'});}
- for(const a of detections){const p=points[a.start];if(p&&Number.isFinite(p.value))el('circle',{cx:x(p.sample),cy:y(p.value),r:3.5,fill:'#f5a5a2',stroke:'#132b38','stroke-width':1});}
+ trace(compare,'#668dbd',1.8,'5 4');trace(points,'#79bdff',2);if(points.length<=2000)for(let i=0;i<points.length;i++){const p=points[i];if(Number.isFinite(p.value)&&!Number.isFinite(points[i-1]?.value)&&!Number.isFinite(points[i+1]?.value))el('circle',{cx:x(p.sample),cy:y(p.value),r:1.9,fill:'#79bdff'});}
+ for(const a of detections){const p=points[a.start];if(p&&Number.isFinite(p.value))el('circle',{cx:x(p.sample),cy:y(p.value),r:3.5,fill:'#ff8e98',stroke:'#132b38','stroke-width':1});}
+ cursor={line:el('line',{x1:0,y1:T,x2:0,y2:H-B,stroke:'#a9bdde','stroke-dasharray':'3 4','stroke-width':1.5,opacity:0}),dot:el('circle',{cx:0,cy:0,r:5,fill:'#75b6ff',stroke:'#07101d','stroke-width':2,opacity:0})};chartProjection={x,y,L,R,W,minX,maxX};
 }
 function render(){
  const pct=Number($('missing').value),threshold=Number($('threshold').value),heat=Number($('heat').value);
  set('thresholdText',threshold.toFixed(1)+' σ robustas');set('missingText',pct+'%');set('heatText',heat+' W');
  $('thresholdControl').hidden=mode==='simulation';$('thermalControl').hidden=mode!=='simulation';$('importControl').hidden=mode!=='import';
- $('export').disabled=true;error='';report=null;set('status','');$('chart').replaceChildren();$('results').replaceChildren();links([]);
+ $('export').disabled=true;report=null;set('status','');$('chart').replaceChildren();$('results').replaceChildren();links([]);chartProjection=null;cursor=null;active=null;
  if(mode==='simulation'){
   const event=thermalLab({extraWatts:heat}),normal=thermalLab({extraWatts:0}),obs=mask(event.data,pct),rank=rankThermalObservation(obs.map(x=>x.value),normal.data.map(x=>x.value),event.data.map(x=>x.value));
   set('caseTitle','Calorímetro pasivo');set('caseBadge','SIMULACIÓN EDUCATIVA');set('caseDescription','Modelo de un cuerpo térmico homogéneo en vacío, con aporte térmico y radiación. No representa un vehículo específico.');
   set('count',obs.length);set('missingCount',obs.filter(p=>p.value===null).length);set('stat3Label','EQUILIBRIO FINAL');set('stat3',fmt(event.finalEquilibriumK,1)+' K');
   set('chartTitle','Temperatura vs. tiempo');set('axisUnit','K · segundos');set('evidenceTitle','Comparación de dos hipótesis');
-  graph(obs,{compare:normal.data});legend([['Simulación con calor añadido','#8be0c6'],['Modelo sin cambio','#8ec3eb']]);
+  graph(obs,{compare:normal.data,labels:heat>0?[[event.params.faultSeconds,event.params.seconds]]:[]});legend([['Temperatura calculada','#79bdff'],['Modelo sin cambio','#668dbd'],['Aporte térmico definido','#ffc477']]);
+  active={points:obs,labels:[],model:event.data,normal:normal.data,params:event.params,jump:heat>0?nearestSample(obs,event.params.faultSeconds):-1};
   textResult(tiles([['RMSE sin cambio (K)',fmt(rank.normalRMSE,4)],['RMSE con calor añadido (K)',fmt(rank.eventRMSE,4)]]),node('p',rank.conclusion==='Insufficient evidence'?'Datos insuficientes.':rank.conclusion==='Indistinguishable under this experiment'?'Hipótesis indistinguibles en este ensayo.':rank.conclusion==='Normal model fits better'?'El modelo sin cambio se ajusta mejor.':'El modelo con aporte adicional se ajusta mejor.'),node('p','C·dT/dt = P − εσA(T⁴ − Tfondo⁴). Integración RK4 de 5 s. Los datos se generan con el mismo modelo; esto NO prueba que una causa real sea identificable. Parámetros: C=300 J/K, A=0.025 m², ε=0.85, P inicial=4 W, fondo=3 K, cambio a 2400 s.'));
   report={mode,model:event.params,observations:obs,comparison:rank,limitations:'Synthetic experiment; same-model comparison, not spacecraft validation.'};
  }else{
   const real=mode==='real',source=real?dataset:imported;
   set('caseTitle',real?'SMAP · canal P-1':'Telemetría propia');set('caseBadge',real?'DATOS REALES ANONIMIZADOS':'ARCHIVO LOCAL');
   set('caseDescription',real?'Mediciones de un canal relacionado con potencia publicado por JPL. El instrumento exacto, unidades originales y tiempos absolutos fueron anonimizados.':'Importa registros de dos columnas para un análisis exploratorio sin subirlos a un servidor.');
-  if(real)links([['Dataset original · Telemanom','https://github.com/khundman/telemanom'],['Publicación científica · 2018','https://arxiv.org/abs/1802.04431'],['Copia de datos utilizada','https://huggingface.co/datasets/appleparan/telemanom']]);
+  if(real)links([['Dataset original · Telemanom','https://github.com/khundman/telemanom'],['Publicación científica · 2018','https://arxiv.org/abs/1802.04431'],['Copia de datos utilizada','https://huggingface.co/datasets/appleparan/telemanom'],['Observatorio SMAP · JPL','https://smap.jpl.nasa.gov/observatory/specifications/']]);
   set('stat3Label','INTERVALOS DETECTADOS');set('chartTitle',real?'P-1 · ventana de muestras 1800–2599':'Valores importados');set('axisUnit',real?'NORMALIZADO · índice':'UNIDAD NO ESPECIFICADA');set('evidenceTitle','Evidencia, no causalidad');
-  if(!source){set('count','—');set('missingCount','—');set('stat3','—');set('status',real?'No se pudo cargar la muestra. Verifica el servidor local.':'Selecciona un CSV con encabezado sample,value.');$('legend').replaceChildren();return;}
+  if(!source){set('count','—');set('missingCount','—');set('stat3','—');set('status',real?'No se pudo cargar la muestra. Verifica el servidor local.':'Selecciona un CSV con encabezado sample,value.');$('legend').replaceChildren();refreshViewer();return;}
   const observed=mask(source.points,pct),r=analyze(observed.map(p=>p.value),{baseline:real?source.training:undefined,threshold});
   const labels=real?source.labels:[],base=source.points[0].sample,relative=labels.map(([a,b])=>[a-base,b-base]),metrics=evaluate(r.points,relative,threshold);
   set('count',observed.length);set('missingCount',r.missing);set('stat3',r.usable?r.intervals.length:'—');
   set('status',r.usable?'Umbral |z robusta| ≥ '+threshold+' · intervalos contiguos. '+(real?'Detector basal experimental, no fiable para decisiones.':''):'Referencia insuficiente o dispersión cero: no se emite detección.');
   graph(observed,{baseline:r.center,thresholds:r.usable?[r.center-threshold*r.scale,r.center+threshold*r.scale]:[],labels,detections:r.intervals});
-  legend([['Valor observado','#8be0c6'],['Umbral / etiqueta publicada','#e8ad66'],['Inicio de detección','#f5a5a2']]);
+  legend([['Valor observado','#79bdff'],['Etiqueta publicada / umbral','#ffc477'],['Inicio de detección','#ff8e98'],['Muestra seleccionada','#a9bdde']]);
+  active={points:observed,labels,z:r.points,threshold,jump:real&&labels.length?nearestSample(observed,labels[0][0]):r.intervals[0]?.start??-1};
   const rows=[['Mediana de referencia',fmt(r.center,4)],['MAD × 1.4826',fmt(r.scale,4)],['Muestras de referencia',String(r.baselineCount)]];
   if(metrics)rows.push(['Precisión por muestra',metrics.precision===null?'No definida':fmt(metrics.precision*100,1)+'%'],['Sensibilidad por muestra',metrics.recall===null?'No definida':fmt(metrics.recall*100,1)+'%'],['Muestras sin evaluación',String(metrics.unknown)]);
-  const list=node('div',undefined,'intervals');for(const a of r.intervals){list.append(node('p','▸ '+observed[a.start].sample+' → '+observed[a.end].sample+' · pico |z| '+fmt(a.peak,2)));}
+  const list=node('div',undefined,'intervals');for(const a of r.intervals){const b=node('button',observed[a.start].sample+' → '+observed[a.end].sample+' · |z| '+fmt(a.peak,2));b.type='button';b.addEventListener('click',()=>{stopPlayback();selectSample(a.start);$('investigation').scrollIntoView({block:'start'});});list.append(b);}
   textResult(tiles(rows),list,node('p',real?'El recorte contiene la primera anomalía etiquetada (2149–2349). No es una evaluación independiente del detector ni prueba una causa; sus métricas pueden ser bajas. El modelo es un detector simple de referencia.':'Sin etiquetas externas ni un modelo físico no podemos identificar la causa del cambio.'));
   report={mode,source:real?{mission:source.mission,channel:source.channel,sourceURL:source.sourceURL,mirrorURL:source.mirrorURL,retrievedAt:source.retrievedAt,warning:source.warning}: {name:source.name},threshold,missingPercentage:pct,observations:observed,labels,analysis:r,metrics};
  }
- $('export').disabled=false;
+ $('export').disabled=false;refreshViewer();
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render();}));
-for(const id of ['threshold','heat','missing'])$(id).addEventListener('input',render);
-$('csv').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw new Error('Archivo demasiado grande (5 MB).');imported={points:parseCsv(await file.text()),name:file.name};render();}catch(err){imported=null;render();set('status',err.message);}});
-$('export').addEventListener('click',()=>{if(!report)return;const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='tahoe-analysis-'+mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{stopPlayback();mode=b.dataset.mode;selected=-1;document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});render();}));
+for(const id of ['threshold','heat','missing'])$(id).addEventListener('input',()=>{stopPlayback();render();});
+$('csv').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw new Error('Archivo demasiado grande (5 MB).');imported={points:parseCsv(await file.text()),name:file.name};selected=-1;stopPlayback();render();}catch(err){imported=null;render();set('status',err.message);}});
+$('export').addEventListener('click',()=>{if(!report)return;const blob=new Blob([JSON.stringify({...report,selectedSample:active?.points[selected]??null,visualization:'Illustrative; does not indicate actual position, attitude, or fault location.'},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='tahoe-analysis-'+mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);});
+
+function stopPlayback(){if(playing!==null){clearInterval(playing);playing=null;}$('play').textContent='▶ Reproducir';$('play').setAttribute('aria-label','Reproducir datos');}
+function refreshViewer(){
+ const real=mode==='real',sim=mode==='simulation';
+ set('viewerTitle',real?'SMAP / Observatorio':sim?'Cuerpo térmico / Modelo':'Archivo / Señal');
+ set('viewNotice',real?'MODELO ESQUEMÁTICO':sim?'MODELO SINTÉTICO':'SIN GEOMETRÍA');set('sceneType',real?'NASA · SMAP':sim?'TAHOE · THERMAL LAB':'CSV · SEÑAL LOCAL');
+ $('spacecraft').setAttribute('aria-label',real?'Dibujo tridimensional esquemático del observatorio SMAP, con anillo de estado no localizado':sim?'Dibujo conceptual de cuerpo térmico con temperatura calculada':'Representación abstracta de una señal sin modelo de vehículo');
+ set('viewerDisclaimer',real?'Geometría original ilustrativa inspirada en el observatorio SMAP de JPL. El anillo representa el estado de la muestra, no una ubicación de fallo, posición o actitud reales.':sim?'El color representa de forma ilustrativa la temperatura calculada por el propio modelo. No es una imagen térmica ni una simulación de una misión real.':'Sin datos geométricos: esta representación abstracta no corresponde a un satélite ni a un componente.');
+ for(const id of ['rotateLeft','rotateRight','resetView'])$(id).hidden=mode==='import';
+ const count=active?.points.length??0;for(const id of ['play','timeline'])$(id).disabled=count===0;
+ $('timeline').max=String(Math.max(0,count-1));$('jumpEvent').disabled=!count||active.jump<0;
+ $('jumpEvent').textContent=sim?'Ir al cambio térmico':real?'Ir a etiqueta publicada':'Ir a la primera alerta';
+ if(!count){selected=-1;selectSample(-1);return;}
+ if(selected<0)selected=real&&active.jump>=0?active.jump:0;
+ selectSample(Math.min(count-1,selected));
+}
+function selectSample(i){
+ const ctx=active,real=mode==='real',sim=mode==='simulation';
+ selected=ctx?.points.length?Math.max(0,Math.min(ctx.points.length-1,Math.round(i))):-1;
+ const p=ctx?.points[selected],model=sim?ctx?.model[selected]?.value:null,normal=sim?ctx?.normal[selected]?.value:null,z=ctx?.z?.[selected]?.z??null;
+ const state=sampleState({mode,point:p,labels:ctx?.labels,z,threshold:ctx?.threshold,model,normal,params:ctx?.params});
+ $('sampleStatus').dataset.state=state.kind;set('sampleStatus',state.title);set('sampleHeading',sim?'Temperatura calculada':'Valor observado');set('sampleValue',fmt(p?.value??null,sim?2:4));set('sampleUnit',sim?'K · kelvin':real?'valor normalizado · sin unidad':'unidad no especificada');
+ set('sampleIndexLabel',sim?'Tiempo simulado (s)':'Índice de muestra');set('sampleIndex',p?String(p.sample):'—');set('scoreLabel',sim?'Diferencia vs. modelo base (K)':'Desviación robusta');set('sampleScore',sim?fmt(state.delta,3):fmt(z,2));set('detectorLabel',sim?'Modelo':'Detector');set('sampleDetector',state.detection);set('referenceLabel',sim?'Escenario':'Etiqueta publicada');set('sampleReference',state.reference);set('sampleExplanation',state.explanation);
+ $('timeline').value=String(Math.max(0,selected));set('timelinePosition',p?(sim?p.sample+' s':String(p.sample)):'—');
+ if(cursor&&chartProjection&&p){const x=chartProjection.x(p.sample);cursor.line.setAttribute('x1',x);cursor.line.setAttribute('x2',x);cursor.line.setAttribute('opacity',1);cursor.dot.setAttribute('cx',x);cursor.dot.setAttribute('fill',observableColors[state.kind]);cursor.dot.setAttribute('opacity',Number.isFinite(p.value)?1:0);if(Number.isFinite(p.value))cursor.dot.setAttribute('cy',chartProjection.y(p.value));}
+ viewer.update({mode,state,model});
+}
+$('timeline').addEventListener('input',()=>{stopPlayback();selectSample(Number($('timeline').value));});
+$('jumpEvent').addEventListener('click',()=>{stopPlayback();if(active?.jump>=0)selectSample(active.jump);});
+$('play').addEventListener('click',()=>{if(playing!==null){stopPlayback();return;}if(!active?.points.length)return;if(selected>=active.points.length-1)selectSample(0);$('play').textContent='Ⅱ Pausar';$('play').setAttribute('aria-label','Pausar reproducción');playing=setInterval(()=>{const step=Math.max(1,Math.ceil(active.points.length/160));const next=Math.min(active.points.length-1,selected+step);selectSample(next);if(next===active.points.length-1)stopPlayback();},125);});
+$('chart').addEventListener('pointerdown',e=>{if(!active?.points.length||!chartProjection)return;const matrix=$('chart').getScreenCTM();if(!matrix)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());const q=chartProjection;const sample=q.minX+(pt.x-q.L)/(q.W-q.L-q.R)*(q.maxX-q.minX);stopPlayback();selectSample(nearestSample(active.points,sample));});
+$('rotateLeft').addEventListener('click',()=>viewer.rotate(-.25));$('rotateRight').addEventListener('click',()=>viewer.rotate(.25));$('resetView').addEventListener('click',()=>viewer.reset());
+
 try{const resp=await fetch('./smap-p1.json');if(!resp.ok)throw Error('dataset');dataset=await resp.json();if(dataset.points.length!==800||dataset.training.length!==300)throw Error('sample length');}catch(e){console.error(e)}render();
