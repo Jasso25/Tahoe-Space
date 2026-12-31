@@ -1,4 +1,17 @@
 const translations=new Map(`
+Rusia / URSS	Russia / USSR
+Rusia	Russia
+Europa	Europe
+Asia	Asia
+Empresas internacionales	International companies
+Directorio aeroespacial internacional	International aerospace directory
+Empresas de actividad espacial civil	Companies with civilian space activity
+Explora operadores y compañías con actividad espacial pública documentada. Una ficha del directorio no indica responsabilidad en una falla ni certificación o respaldo.	Explore operators and companies with documented public space activity. A directory entry does not indicate responsibility for a failure, certification or endorsement.
+Región de empresa	Company region
+Organización documentada	Documented organization
+Empresas y operadores	Companies and operators
+Ej. NASA, Roscosmos, JAXA, ISRO, Safran…	E.g. NASA, Roscosmos, JAXA, ISRO, Safran…
+Los logotipos oficiales disponibles se muestran solo como referencia documental; el resto se identifica con texto si existen restricciones de marca o no se verificó el recurso. No implican afiliación ni respaldo. Colección ampliable de incidentes documentados; no es un inventario completo ni una clasificación de seguridad de empresas. Cada expediente distingue resultados, causas e incertidumbre. Fuentes revisadas al 31 de diciembre de 2026.	Available official logos are used solely as documentary references; other organizations use text when brand restrictions apply or an asset could not be verified. No affiliation or endorsement is implied. This growing collection of documented incidents is not a complete inventory or a company safety ranking. Each dossier distinguishes outcomes, causes and uncertainty. Sources reviewed December 31, 2026.
 Sitio oficial	Official website
 Logotipo de la organización	Organization logo
 Abrir enlace de YouTube	Open YouTube link
