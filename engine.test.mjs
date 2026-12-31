@@ -222,3 +222,21 @@ assert.equal(normalizeScienceResume('{"id":"math-units","step":4}'),null);
 assert.equal(normalizeScienceResume('{"id":"math-units","step":"1"}'),null);
 assert.equal(normalizeScienceResume('not-json'),null);
 console.log('PASS: all 28 lessons have bilingual plain-language introductions, three worked steps and distinct hints; resume state is validated.');
+
+// Regional editorial profiles are not counts of distinct active facilities.
+const {valleyCompanies, valleyRegionalSources}=await import('./valley-data.mjs');
+const {findValleyCompanies}=await import('./valley.mjs');
+assert.equal(valleyCompanies.length,20);
+assert.equal(new Set(valleyCompanies.map(c=>c.id)).size,20);
+for(const c of valleyCompanies){
+ for(const field of ['category','status','activity','program','context'])assert(c[field].es&&c[field].en,c.id+' '+field);
+ assert(c.sources.length&&c.sources.every(s=>s.url.startsWith('https://')),c.id);
+ assert(c.related.every(id=>archiveCases.some(m=>m.id===id)),c.id);
+}
+assert.equal(findValleyCompanies('','all','uncertain')[0].id,'bae');
+assert(findValleyCompanies('Figeac Aero').some(c=>c.id==='figeac'));
+assert(findValleyCompanies('King Air').some(c=>c.id==='beechcraft'));
+assert(findValleyCompanies('Embraer').some(c=>c.id==='ezair'));
+assert.equal(findValleyCompanies('no matches').length,0);
+assert(valleyRegionalSources.every(s=>s.url.startsWith('https://')));
+console.log('PASS: 20 bilingual Chihuahua profiles, documentary status distinctions, primary sources, aliases and related mission references.');

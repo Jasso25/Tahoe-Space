@@ -10,6 +10,7 @@ import {createViewer,anatomyParts} from './viewer.mjs';
 import {sampleState,nearestSample} from './visual-state.mjs';
 import {scienceLessons,scienceSubjects} from './science-lessons.mjs';
 import {createScienceClassroom,findScienceLessons} from './science-classroom.mjs';
+import {createValleyWorkspace,findValleyCompanies} from './valley.mjs';
 const $=id=>document.getElementById(id);
 let mode='home',dataset=null,imported=null,report=null;
 let expert=false;
@@ -20,6 +21,7 @@ let archiveLayout='editorial';try{if(localStorage.getItem('tahoe-archive-layout'
 let academyOpen=false,academySection='principles';
 const researchDesk=createResearchDesk(archiveCases,{onOpen:id=>openArchiveCase(id),onChange:()=>render()});
 const scienceClassroom=createScienceClassroom($('scienceClassroom'),{openMission:id=>openArchiveCase(id)});
+const valleyWorkspace=createValleyWorkspace($('valleyWorkspace'),{openMission:id=>openArchiveCase(id)});
 const observableColors={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f',sensor:'#d7a6ff'};
 const fmt=(v,n=2)=>v===null||!Number.isFinite(v)?'—':v.toFixed(n);
 const mask=(points,pct)=>points.map((p,i)=>({...p,value:(i*73%100)<pct?null:p.value}));
@@ -113,6 +115,7 @@ function editorialMissionCard(item,index){
 function renderMissions(){
  const query=$('missionSearch').value,effectiveGroup=['spacex','nasa'].includes(archiveTab)?archiveTab:archiveGroup,results=searchArchive({query,group:effectiveGroup,outcome:$('archiveOutcome').value}),filtered=orderedArchive(results.cases,{savedOnly:$('savedOnly').checked,saved:researchDesk.savedIds(),sort:$('archiveSort').value}),page=pageArchive(filtered,archivePage);archivePage=page.page;
  const isDirectory=['companies','international'].includes(archiveTab),isInternational=archiveTab==='international';
+  $('openValleyDirectory').hidden=archiveTab!=='companies';
  const localResults=searchArchive({query,directory:'chihuahua'}).companies,globalResults=searchArchive({query,directory:'international'}).companies;
  const companyResults=isInternational?searchArchive({query,directory:'international',companyRegion}).companies:localResults;
  const m=currentMission(),detail=missionView==='detail'&&!!m;
@@ -210,19 +213,19 @@ $('academyClose').addEventListener('click',()=>toggleAcademy(false));
 document.querySelectorAll('.academy-tab').forEach(b=>b.addEventListener('click',()=>{if(satelliteGuideSections.includes(b.dataset.academy)){academySection=b.dataset.academy;updateAcademy();}}));
 function lesson(){
  if(mode!=='missions'||missionView!=='detail'){clearMissionMedia();$('scene').hidden=false;}
- document.body.dataset.mode=mode;const home=mode==='home',desk=mode==='compare',science=mode==='science';$('scienceClassroom').hidden=!science;$('homeDashboard').hidden=!home;$('homeHero').hidden=!home;$('researchDesk').hidden=!desk;$('archiveWorkspace').hidden=home||desk||science;$('levelRow').hidden=home||desk;set('sceneCaption','VISUALIZACIÓN CONCEPTUAL');$('dragHint').hidden=false;
- const headings={home:'Centro de exploración',anatomy:'Aula espacial',science:'Ciencias aplicadas',missions:'Misiones reales',real:'Observatorio de datos',simulation:'Laboratorio térmico',sensor:'Laboratorio de señales',import:'Telemetría propia',compare:'Mesa de investigación'};set('workspaceHeading',headings[mode]||headings.home);
+ document.body.dataset.mode=mode;const home=mode==='home',desk=mode==='compare',science=mode==='science',valley=mode==='valley';$('valleyWorkspace').hidden=!valley;$('scienceClassroom').hidden=!science;$('homeDashboard').hidden=!home;$('homeHero').hidden=!home;$('researchDesk').hidden=!desk;$('archiveWorkspace').hidden=home||desk||science||valley;$('levelRow').hidden=home||desk;set('sceneCaption','VISUALIZACIÓN CONCEPTUAL');$('dragHint').hidden=false;
+ const headings={home:'Centro de exploración',anatomy:'Aula espacial',science:'Ciencias aplicadas',valley:'Chihuahua Aerospace Valley',missions:'Misiones reales',real:'Observatorio de datos',simulation:'Laboratorio térmico',sensor:'Laboratorio de señales',import:'Telemetría propia',compare:'Mesa de investigación'};set('workspaceHeading',headings[mode]||headings.home);
  const anatomy=mode==='anatomy',sim=mode==='simulation',real=mode==='real',archive=mode==='missions',sensor=mode==='sensor';
  for(const id of ['missionBrowser','missionInspector','missionTimeline','missionResearch'])$(id).hidden=!archive;
- $('missionDetailHeader').hidden=true;$('levelRow').hidden=home||desk||archive||science;$('notebook').hidden=archive||science;$('glossary').hidden=archive||science;
+ $('missionDetailHeader').hidden=true;$('levelRow').hidden=home||desk||archive||science||valley;$('notebook').hidden=archive||science||valley;$('glossary').hidden=archive||science||valley;
  $('sensorControls').hidden=!sensor;
  const heat=$('thermalControl');if(sim&&!expert){$('quickActions').after(heat)}else{$('settingsPanel').querySelector('#thresholdControl').after(heat)}
  for(const id of ['anatomyInspector'])$(id).hidden=!anatomy;
  for(const id of ['eventInspector','replay','stats','plotPanel','evidencePanel'])$(id).hidden=anatomy||archive;
  $('quickActions').hidden=!(real||sim||sensor);
- $('export').hidden=anatomy||home||desk||archive||science;$('exportCsv').hidden=anatomy||archive||home||desk||science;
- $('guide').hidden=mode==='import'||home||desk||archive||science;$('guideNext').hidden=!anatomy;
- $('settingsPanel').hidden=!expert||archive||anatomy||home||desk||science;
+ $('export').hidden=anatomy||home||desk||archive||science||valley;$('exportCsv').hidden=anatomy||archive||home||desk||science||valley;
+ $('guide').hidden=mode==='import'||home||desk||archive||science||valley;$('guideNext').hidden=!anatomy;
+ $('settingsPanel').hidden=!expert||archive||anatomy||home||desk||science||valley;
  if(anatomy){
  set('guideStep','01 / CONOCE');set('guideTitle','¿Cómo funciona un satélite?');set('guideText','Un satélite artificial se mantiene en órbita alrededor de un cuerpo celeste. Usa energía para alimentar sus instrumentos, registrar información y comunicarse con la Tierra. Gira el modelo para explorar sus partes.');
  }else if(archive){
@@ -239,12 +242,13 @@ function lesson(){
  updateAcademy();
 }
 function changeMode(next){
- if(!['home','anatomy','science','missions','real','simulation','sensor','import','compare'].includes(next))return;
+ if(!['home','anatomy','science','valley','missions','real','simulation','sensor','import','compare'].includes(next))return;
  stopPlayback();if(next!=='anatomy')academyOpen=false;mode=next;selected=-1;
  document.querySelectorAll('.tab').forEach(x=>{const on=x.dataset.mode===mode;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
  updateNavSelection();lesson();render();
 }
 function launchMode(next){closeNavigation();if(next==='missions'){showMissionCatalog('cases');return;}if(next==='import'&&!expert)setLevel(true);changeMode(next);if(next==='home'){document.querySelector('.brand').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});return;}$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
+function openValleyCompany(id){valleyWorkspace.selectCompany(id);launchMode('valley');valleyWorkspace.focusDetail();}
 function openScienceLesson(id){if(!scienceClassroom.selectLesson(id))return;launchMode('science');scienceClassroom.focusLesson();}
 function setLevel(on){
  expert=on;document.body.classList.toggle('expert',on);
@@ -279,6 +283,7 @@ function render(){
  if(mode==='home')return;
  if(mode==='compare'){renderResearchDesk();return;}
  if(mode==='science'){scienceClassroom.render();return;}
+ if(mode==='valley'){valleyWorkspace.render();return;}
  if(mode==='missions'){renderMissions();return;}
  if(mode==='anatomy'){
   set('viewerTitle','Satélite civil / Anatomía');set('viewNotice','MODELO GENÉRICO');set('sceneType','TAHOE · EXPLORACIÓN');
@@ -355,6 +360,7 @@ const globalSearchSections=[
  ['home','Inicio','Centro de exploración','home dashboard inicio tahoe'],
  ['anatomy','Satélites','Aula espacial','satellite satellites modelos partes orbita orbit model anatomy aprender'],
  ['science','Ciencias','Ciencias aplicadas','ciencia science matematicas matemáticas physics fisica física quimica química calculus cálculo calculo temas fundamentos'],
+ ['valley','Chihuahua Aerospace Valley','Industria aeroespacial local','chihuahua aerospace valley empresas industria aviación mexico méxico local manufacturing'],
  ['missions','Misiones reales','Archivo de misiones','missions archive misiones historias fallas incidentes empresas'],
  ['real','Telemetría SMAP','Datos reales de NASA/JPL','telemetry datos real smap nasa jpl'],
  ['simulation','Laboratorio térmico','Simulación de temperatura','thermal heat calor temperatura simulation'],
@@ -375,12 +381,13 @@ function renderGlobalSearch(){
  const sections=globalSearchSections.filter(([,title,detail,aliases])=>{const hay=normalizeArchiveText([title,detail,t(title),t(detail),aliases].join(' '));return tokens.every(word=>hay.includes(word));}).map(([id,title,detail])=>({title,detail,open:()=>id==='notebook'?openNotebook():launchMode(id)}));
  appendSearchGroup('Secciones',sections);
  if(!tokens.length){set('globalSearchStatus','Escribe el nombre de una misión, empresa o tema.');return;}
- const results=searchArchive({query}),scienceResults=findScienceLessons(query);
+ const results=searchArchive({query}),scienceResults=findScienceLessons(query),valleyResults=findValleyCompanies(query);
  appendSearchGroup('Misiones reales',results.cases.slice(0,6).map(c=>({title:c.name,detail:c.agency+' · '+c.incidentDate,open:()=>openArchiveCase(c.id)})));
  appendSearchGroup('Empresas y operadores',results.companies.slice(0,4).map(c=>({title:c.name,detail:localize(c.location),open:()=>openFilteredArchive(c.name,c.region?'international':true)})));
+ appendSearchGroup('Chihuahua Aerospace Valley',valleyResults.slice(0,6).map(c=>({title:c.name,detail:localize(c.category),open:()=>openValleyCompany(c.id)})));
  appendSearchGroup('Temas científicos',scienceResults.slice(0,5).map(l=>({title:localize(l.title),detail:localize(scienceSubjects.find(s=>s.id===l.subject)?.title)+' · '+t(l.level==='basic'?'Básico':'Avanzado'),open:()=>openScienceLesson(l.id)})));
  if(results.cases.length>6||results.companies.length>4)appendSearchGroup('Más resultados',[{title:'Ver todo en el archivo',detail:results.cases.length+' '+t('expedientes encontrados')+' · '+results.companies.length+' '+t('empresas encontradas'),open:()=>openFilteredArchive(query)}]);
- set('globalSearchStatus',sections.length||results.cases.length||results.companies.length||scienceResults.length?'Selecciona un resultado para abrirlo.':'No se encontraron resultados. Prueba otro término.');
+ set('globalSearchStatus',sections.length||results.cases.length||results.companies.length||scienceResults.length||valleyResults.length?'Selecciona un resultado para abrirlo.':'No se encontraron resultados. Prueba otro término.');
 }
 function openGlobalSearch(){closeNavigation();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('globalSearchInput').value='';renderGlobalSearch();$('globalSearchDialog').showModal();$('globalSearchInput').focus();}
 $('globalSearchTrigger').addEventListener('click',openGlobalSearch);
