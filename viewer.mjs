@@ -18,8 +18,8 @@ function buildSatellite(){const faces=[],lines=[];
  for(const x of [-1.23,.02])line([x,-.3,-.62],[x,-.3,.62],'#d0e1f4',1.4);
  // Three illustrative rectangular solar-panel sections.
  for(let k=0;k<3;k++) {const x=-2.25+k*1.15; const panel=(u,v)=>point(x+u,-1.05-v*.62,.25+v*.74);const w=1.08,h=1.0;
-  quad([panel(0,0),panel(w,0),panel(w,h),panel(0,h)],'#122b5d','#a5bad6',1.1);
-  for(let i=0;i<9;i++)for(let j=0;j<7;j++){const u=.025+i*w/9,v=.025+j*h/7;quad([panel(u,v),panel(u+w/9-.04,v),panel(u+w/9-.04,v+h/7-.04),panel(u,v+h/7-.04)],(i+j)%3===0?'#244d8b':'#173c72','#6e9ad3',.43);}
+  for(const [a,b,c,d] of [[0,0,w,.025],[0,h-.025,w,h],[0,.025,.025,h-.025],[w-.025,.025,w,h-.025]])quad([panel(a,b),panel(c,b),panel(c,d),panel(a,d)],'#9faec0','#a5bad6',.7);
+  for(let i=0;i<9;i++)for(let j=0;j<7;j++){const cw=(w-.05)/9,ch=(h-.05)/7,u=.025+i*cw,v=.025+j*ch;quad([panel(u,v),panel(u+cw,v),panel(u+cw,v+ch),panel(u,v+ch)],(i+j)%3===0?'#244d8b':'#173c72','#6e9ad3',.43);}
  }
  // Large mesh reflector: schematic parabolic surface, not measured engineering geometry.
  const dishCenter=[.75,1.18,.12],r=2.1,N=44;
@@ -37,7 +37,7 @@ const satellite=buildSatellite();
 // Generic civilian educational satellite, independent of the SMAP data case.
 // Shapes inspired by the user's references; not CAD or engineering dimensions.
 export const anatomyParts=[
- {id:'bus',title:'Cuerpo del satélite',description:'Es la estructura principal. Protege y sostiene los equipos electrónicos y los instrumentos.',anchor:[0,.7,.9]},
+ {id:'bus',title:'Cuerpo del satélite',description:'Es la estructura principal. Protege y sostiene los equipos electrónicos y los instrumentos.',anchor:[0,-.25,.9]},
  {id:'solar',title:'Paneles solares',description:'Convierten la luz solar en electricidad para alimentar los equipos. Las celdas visibles son ilustrativas.',anchor:[2.65,.05,.18]},
  {id:'antenna',title:'Antena parabólica',description:'Permite intercambiar información con estaciones terrestres. No todas las misiones usan este diseño.',anchor:[0,1.05,1.55]},
  {id:'blanket',title:'Aislamiento térmico',description:'Las mantas multicapa reducen el intercambio de calor por radiación y ayudan a proteger los equipos.',anchor:[-.55,-.45,.88]},
@@ -46,12 +46,12 @@ export const anatomyParts=[
 ];
 function buildAnatomy(){
  const faces=[],lines=[];
- const addBox=(center,dims,base,part)=>faces.push(...box(center,dims,base).map(f=>({...f,part})));
+ const addBox=(center,dims,base,part)=>faces.push(...box(center,dims,base).filter((f,i)=>part!=='bus'||i!==1).map(f=>({...f,part})));
  const quad=(v,fill,part,stroke='#829db5',sw=.5)=>faces.push({v,fill,stroke,sw,part});
  const line=(a,b,stroke='#a8bdd5',sw=1.5,part)=>lines.push({a,b,stroke,sw,opacity:.95,part});
  addBox([0,0,0],[1.65,1.65,1.65],'b5c3d1','bus');
  // Multilayer insulation drawn as irregular gold facets on two visible surfaces.
- for(let i=0;i<7;i++)for(let j=0;j<7;j++){const x=-.80+i*.23,y=-.80+j*.23,z=.837;const c=['#998047','#bd9a50','#d7b45e','#e9ca78','#ae8b3f'][(i*13+j*7)%5];quad([[x,y,z],[x+.225,y,z],[x+.225,y+.225,z],[x,y+.225,z]],c,'blanket','#8b7139',.32);}
+ for(let i=0;i<7;i++)for(let j=0;j<7;j++){const x=-.825+i*1.65/7,y=-.825+j*1.65/7,z=.837;const c=['#998047','#bd9a50','#d7b45e','#e9ca78','#ae8b3f'][(i*13+j*7)%5];quad([[x,y,z],[x+1.65/7,y,z],[x+1.65/7,y+1.65/7,z],[x,y+1.65/7,z]],c,'blanket','#8b7139',.32);}
  addBox([.84,0,0],[.045,1.28,1.25],'647b91','radiator');
  for(let j=0;j<12;j++)line([.868,-.59+j*.105,-.59],[.868,-.59+j*.105,.59],'#c7d5de',1,'radiator');
  // Two symmetric solar wings, detail in cell subdivisions and framing.
@@ -59,14 +59,14 @@ function buildAnatomy(){
   line([side*.82,.05,.02],[side*1.36,.05,.02],'#d1dce8',5,'solar');
   for(let k=0;k<2;k++){
    const x=side*(1.35+k*1.42),P=(a,b,z=.05)=>[x+side*a,b,z];
-   quad([P(0,-.90,0),P(1.37,-.90,0),P(1.37,.90,0),P(0,.90,0)],'#a8b9c8','solar','#e1eaf4',1.3);
-   quad([P(.035,-.865),P(1.335,-.865),P(1.335,.865),P(.035,.865)],'#0d2443','solar','#537ca8',.7);
-   for(let i=0;i<8;i++)for(let j=0;j<10;j++){let a=.055+i*.16,b=-.84+j*.169;quad([P(a,b,.07),P(a+.147,b,.07),P(a+.147,b+.155,.07),P(a,b+.155,.07)],['#174478','#1b528d','#25629c'][(i+2*j)%3],'solar','#7da9d9',.36);}
+   for(const [a,b,c,d] of [[0,-.90,1.37,-.865],[0,.865,1.37,.90],[0,-.865,.035,.865],[1.335,-.865,1.37,.865]])quad([P(a,b),P(c,b),P(c,d),P(a,d)],'#a8b9c8','solar','#e1eaf4',.8);
+   // Individual tiles avoid large painter-sorted polygons occluding the cell surface.
+   for(let i=0;i<8;i++)for(let j=0;j<10;j++){let a=.035+i*.1625,b=-.865+j*.173;quad([P(a,b,.055),P(a+.1625,b,.055),P(a+.1625,b+.173,.055),P(a,b+.173,.055)],['#174478','#1b528d','#25629c'][(i+2*j)%3],'solar','#7da9d9',.36);}
   }
  }
  // Parabolic antenna, concentric facets plus a support and feed. Illustrative only.
  const center=[0,.91,1.05],r=.96,N=36,D=(q,a)=>[center[0]+q*Math.cos(a),center[1]+q*Math.sin(a)*.75,center[2]+q*q*.40];
- for(let i=0;i<N;i++)for(let k=0;k<5;k++){const a=i*2*Math.PI/N,b=(i+1)*2*Math.PI/N,q=k*r/5,t=(k+1)*r/5;quad([D(q,a),D(t,a),D(t,b),D(q,b)],['#8e9fb8','#a6b6cb','#c2cddd','#dce4ed'][Math.floor(i/9)],'antenna','#a5b7cb',.25);}
+ for(let i=0;i<N;i++)for(let k=0;k<5;k++){const a=i*2*Math.PI/N,b=(i+1)*2*Math.PI/N,q=k*r/5,t=(k+1)*r/5;quad([D(q,a),D(t,a),D(t,b),D(q,b)],color('c0cfdf',.9+.15*Math.cos(a-.8)),'antenna','#a5b7cb',.25);}
  for(let i=0;i<N;i++)line(D(r,i*2*Math.PI/N),D(r,(i+1)*2*Math.PI/N),'#d7e3f0',1.6,'antenna');
  for(const a of [0,Math.PI*2/3,Math.PI*4/3])line(D(r,a),[0,.91,1.85],'#a7b8c9',1.6,'antenna');
  addBox([0,.91,1.85],[.24,.24,.24],'859ab3','antenna');line([0,.3,.82],center,'#bac7da',4,'antenna');

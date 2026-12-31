@@ -108,7 +108,7 @@ function render(){
   const observed=mask(source.points,pct),r=analyze(observed.map(p=>p.value),{baseline:real?source.training:undefined,threshold});
   const labels=real?source.labels:[],base=source.points[0].sample,relative=labels.map(([a,b])=>[a-base,b-base]),metrics=evaluate(r.points,relative,threshold);
   set('count',observed.length);set('missingCount',r.missing);set('stat3',r.usable?r.intervals.length:'—');
-  set('status',r.usable?'Umbral |z robusta| ≥ '+threshold+' · intervalos contiguos. '+(real?'Detector basal experimental, no fiable para decisiones.':''):'Referencia insuficiente o dispersión cero: no se emite detección.');
+  set('status',!expert?(r.usable?'Explora los valores observados y compara las alertas con la referencia publicada.':'No hay suficientes datos de referencia para evaluar la señal.'):r.usable?'Umbral |z robusta| ≥ '+threshold+' · intervalos contiguos. '+(real?'Detector basal experimental, no fiable para decisiones.':''):'Referencia insuficiente o dispersión cero: no se emite detección.');
   graph(observed,{baseline:r.center,thresholds:r.usable?[r.center-threshold*r.scale,r.center+threshold*r.scale]:[],labels,detections:r.intervals});
   legend([['Valor observado','#79bdff'],['Etiqueta publicada / umbral','#ffc477'],['Inicio de detección','#ff8e98'],['Muestra seleccionada','#a9bdde']]);
   active={points:observed,labels,z:r.points,threshold,jump:real&&labels.length?nearestSample(observed,labels[0][0]):r.intervals[0]?.start??-1};
