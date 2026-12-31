@@ -82,7 +82,7 @@ console.log('PASS: six bilingual documentary cases, deterministic synthetic exer
 
 import {archiveCases,searchArchive,pageArchive,archiveGroups,archiveOutcomes,normalizeArchiveText} from './archive.mjs';
 import {chihuahuaCompanies} from './chihuahua-companies.mjs';
-assert.equal(archiveCases.length,68);
+assert.equal(archiveCases.length,91);
 assert.equal(new Set(archiveCases.map(c=>c.id)).size,archiveCases.length);
 assert.equal(chihuahuaCompanies.length,9);
 for(const c of archiveCases){
@@ -109,12 +109,12 @@ assert.equal(searchArchive({group:'chihuahua'}).companies.length,9);
 assert.equal(searchArchive({query:'Safran'}).cases.length,3);
 assert.equal(searchArchive({query:'unrelated-nonexistent-xyz'}).cases.length,0);
 assert.equal(searchArchive({group:'spacex',outcome:'ended'}).cases.every(c=>c.organization==='spacex'&&c.severity==='ended'),true);
-const all=searchArchive().cases;assert.equal(all.length,68);
+const all=searchArchive().cases;assert.equal(all.length,91);
 const paged=Array.from({length:pageArchive(all).pages},(_,i)=>pageArchive(all,i).items).flat();
 assert.deepEqual(paged.map(c=>c.id),all.map(c=>c.id));
-assert.equal(pageArchive([],99).page,0);assert.equal(pageArchive(all,99).items.length,8);
+assert.equal(pageArchive([],99).page,0);assert.equal(pageArchive(all,99).items.length,1);
 setLanguage('en');assert.equal(t('Buscar misión o empresa'),'Search mission or company');assert.equal(t('↑ Volver al archivo'),'↑ Back to archive');setLanguage('es');
-console.log('PASS: 68 documentary cases, 9 separate company entries, bilingual data, source URLs, accent and alias search, outcome filters, overlap and pagination.');
+console.log('PASS: 91 documentary cases, 9 Chihuahua company entries, bilingual data, source URLs, accent and alias search, outcome filters, overlap and pagination.');
 
 import {satelliteGuideModels,satelliteGuideSystems,satelliteGuideSections} from './satellite-guide.mjs';
 assert.equal(satelliteGuideModels.length,7);
@@ -141,7 +141,7 @@ assert.deepEqual(normalizeSavedCases('["hubble","smap","hubble","unknown"]',arch
 assert.deepEqual(normalizeSavedCases('invalid',archiveCases),[]);
 assert.deepEqual(normalizeSavedCases({},archiveCases),[]);
 assert.deepEqual(orderedArchive(archiveCases,{savedOnly:true,saved:['hubble','smap'],sort:'name'}).map(c=>c.id),['hubble','smap']);
-assert.equal(orderedArchive(archiveCases,{sort:'oldest'}).length,68);
+assert.equal(orderedArchive(archiveCases,{sort:'oldest'}).length,91);
 assert.equal(orderedArchive(archiveCases,{sort:'oldest'})[0].incidentDate,'1958-10-11');
 const compared=compareDocumentaryCases(archiveCases,'hubble','smap');
 assert.equal(compared.cases.length,2);assert.equal(compared.cases[0].id,'hubble');assert.ok(compared.cases[1].sources.length>0);assert.equal(compareDocumentaryCases(archiveCases,'smap','smap'),null);assert.equal(compareDocumentaryCases(archiveCases,'unknown','hubble'),null);
@@ -152,12 +152,33 @@ setLanguage('en');assert.equal(t('Mesa de investigación'),'Research desk');asse
 console.log('PASS: local collection sanitization, alphabetical/chronological sorting, documentary comparison, threshold review counts and bilingual labels.');
 
 import {officialMissionMedia,missionStudyBranches} from './mission-study.mjs';
-assert.equal(pageArchive(archiveCases).items.length,15);assert.equal(pageArchive(archiveCases).pages,5);
+assert.equal(pageArchive(archiveCases).items.length,15);assert.equal(pageArchive(archiveCases).pages,7);
 for(const m of archiveCases){assert.equal(missionStudyBranches(m).length,3);assert(m.events.length>=3);for(const e of m.events)if(e.source)assert(m.sources.some(s=>s[1]===e.source));}
 assert.equal(archiveCases.find(m=>m.id==='starship-flight-14').events.length,4);assert(archiveCases.find(m=>m.id==='starliner-cft').events.length>=6);
 for(const [id,items] of Object.entries(officialMissionMedia)){assert(archiveCases.some(m=>m.id===id));for(const media of items){assert(media.url.startsWith('https://'));if(media.asset)assert(media.asset.startsWith('https://assets.science.nasa.gov/'));}}
-console.log('PASS: 15 dossiers per page, 68 three-branch studies, primary-source timeline additions and official audiovisual metadata.');
+console.log('PASS: 15 dossiers per page, 91 three-branch studies, primary-source timeline additions and official audiovisual metadata.');
 
 import {youtubeVideoId,youtubeEmbedURL} from './mission-study.mjs';
 assert.equal(youtubeVideoId('https://youtu.be/SqAVWvOT-1c?t=9'),'SqAVWvOT-1c');assert.equal(youtubeVideoId('https://www.youtube.com/watch?v=KXysNxbGdCg'),'KXysNxbGdCg');assert.equal(youtubeVideoId('https://www.youtube.com.evil.example/watch?v=KXysNxbGdCg'),null);assert.equal(youtubeVideoId('javascript:alert(1)'),null);assert.equal(youtubeVideoId('https://youtube.com/watch?v=bad'),null);assert(youtubeEmbedURL('https://youtu.be/SqAVWvOT-1c','http://localhost:8080').startsWith('https://www.youtube-nocookie.com/embed/SqAVWvOT-1c?'));
 console.log('PASS: validated YouTube URLs, privacy-enhanced embedded player and hostile host rejection.');
+
+import {internationalCases,internationalCompanies} from './global-space.mjs';
+import {missionOrganizationId,missionOrganizationMarks,internationalLogos} from './global-logos.mjs';
+assert.equal(internationalCases.length,23);assert.equal(internationalCompanies.length,15);
+assert.equal(searchArchive({directory:'international'}).companies.length,15);
+assert.equal(searchArchive({directory:'chihuahua'}).companies.length,9);
+assert.equal(searchArchive().companies.length,24);
+assert.deepEqual(['europe','russia','asia'].map(companyRegion=>searchArchive({directory:'international',companyRegion}).companies.length),[5,2,8]);
+for(const g of ['europe','russia','asia'])assert(searchArchive({group:g}).cases.every(m=>m.regions.includes(g)));
+assert(searchArchive({group:'russia',query:'Yinghuo-1'}).cases.some(c=>c.id==='phobos-grunt-yinghuo'));
+assert(searchArchive({group:'asia',query:'Yinghuo-1'}).cases.some(c=>c.id==='phobos-grunt-yinghuo'));
+assert.equal(searchArchive({query:'Yinghuo-1'}).cases.length,1);
+assert(searchArchive({query:'Japón'}).cases.some(c=>c.id==='hitomi'));
+assert(searchArchive({query:'AsiaSat'}).companies.some(c=>c.name==='AsiaSat'));
+for(const c of internationalCompanies)assert(c.location.es&&c.location.en&&c.sources.every(s=>s[1].startsWith('https://')));
+assert(missionOrganizationMarks.SpaceX.image.startsWith('data:image/png;base64,'));
+assert.equal(missionOrganizationId(archiveCases.find(c=>c.id==='ispace-m1')),'ispace');
+assert.equal(missionOrganizationId(archiveCases.find(c=>c.id==='hubble')),'NASA');
+assert.ok(!missionOrganizationMarks.NASA&&!missionOrganizationMarks.ESA&&!missionOrganizationMarks['Blue Origin']);
+for(const mark of Object.values({...missionOrganizationMarks,...internationalLogos}))assert(mark.source.startsWith('https://')&&mark.asset.startsWith('https://')&&mark.image.startsWith('data:image/'));
+console.log('PASS: 23 international records, 15 additional international companies, separate directory regions, bilingual search and single shared Russia-China dossier, verified official mark mapping and restricted-brand fallback.');

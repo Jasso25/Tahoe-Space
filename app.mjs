@@ -1,5 +1,6 @@
 import {t,getLanguage,setLanguage,translateStatic,localize} from './i18n.mjs';
 import {companyLogos} from './company-logos.mjs';
+import {internationalLogos,missionOrganizationMarks,missionOrganizationId} from './global-logos.mjs';
 import {officialMissionMedia,missionStudyBranches,youtubeVideoId,youtubeEmbedURL} from './mission-study.mjs';
 import {archiveCases,searchArchive,pageArchive,archivePageSize,normalizeArchiveText} from './archive.mjs';
 import {createResearchDesk,orderedArchive,detectorThresholdReview} from './research-desk.mjs';
@@ -12,7 +13,7 @@ let mode='home',dataset=null,imported=null,report=null;
 let expert=false;
 let active=null,selected=-1,playing=null,chartProjection=null,cursor=null;
 const viewer=createViewer($('spacecraft'));
-let missionId='smap',missionStep=0,archiveGroup='all',archivePage=0,missionView='catalog',archiveTab='cases',visualRevealed=false,mediaRenderKey='';
+let missionId='smap',missionStep=0,archiveGroup='all',archivePage=0,missionView='catalog',archiveTab='cases',companyRegion='all',visualRevealed=false,mediaRenderKey='';
 let academyOpen=false,academySection='principles';
 const researchDesk=createResearchDesk(archiveCases,{onOpen:id=>openArchiveCase(id),onChange:()=>render()});
 const observableColors={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f',sensor:'#d7a6ff'};
@@ -50,9 +51,13 @@ function setupLanguage(){
 }
 const incidentLabels={normal:'Etapa documentada',incident:'Incidente documentado',partial:'Capacidad parcial',recovered:'Ciencia recuperada',ended:'Misión finalizada'};
 function currentMission(){return missionView==='detail'?archiveCases.find(m=>m.id===missionId)||null:null;}
-function missionCardIcon(id){
- const icons={smap:'<ellipse cx="52" cy="22" rx="22" ry="15"/><rect x="13" y="29" width="15" height="14"/><path d="M27 29 40 20M30 36H7v8h23"/>',hubble:'<rect x="31" y="10" width="18" height="35" rx="6"/><path d="M31 25H8v15h23m18-15h23v15H49M10 30h19M51 30h19"/>',kepler:'<path d="M24 12h27l8 32H17z"/><ellipse cx="37" cy="12" rx="13" ry="5"/><path d="M25 17h24M27 26h24"/>',webb:'<path d="M40 6 47 10v8l-7 4-7-4v-8zM26 14 33 18v8l-7 4-7-4v-8zM54 14 61 18v8l-7 4-7-4v-8zM40 25 47 29v8l-7 4-7-4v-8zM5 43 30 37 75 43 43 52z"/>',intelsat:'<rect x="31" y="14" width="18" height="28"/><path d="M31 25H5v15h26m18-15h26v15H49"/><ellipse cx="40" cy="10" rx="13" ry="6"/>',sentinel:'<rect x="31" y="11" width="18" height="30"/><path d="M31 23H6v13h25m18-13h25v13H49M15 23v13M23 23v13M57 23v13M65 23v13"/>'};
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 80 56');svg.setAttribute('class','mission-icon');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.4');svg.innerHTML=icons[id]||'<rect x="20" y="7" width="40" height="43" rx="4"/><path d="M29 17h22M29 26h22M29 35h16M29 43h10"/><circle cx="55" cy="43" r="8" fill="#102033"/><path d="m52 43 2 2 4-5"/>';return svg;
+function missionCardIcon(item){
+ const label=missionOrganizationId(item),mark=missionOrganizationMarks[label];
+ const wrap=node('span',undefined,'mission-icon mission-org-mark');wrap.setAttribute('aria-hidden','true');
+ const fallback=node('span',label,'mission-org-text');wrap.title=t('Organización documentada')+' · '+label;
+ if(mark){wrap.classList.add(mark.background==='dark'?'mark-dark':'mark-light');const img=document.createElement('img');img.src=mark.image;img.alt='';img.decoding='async';img.addEventListener('error',()=>{wrap.classList.remove('mark-dark','mark-light');wrap.replaceChildren(fallback);});wrap.append(img);}
+ else wrap.append(fallback);
+ return wrap;
 }
 function sourceAnchor(title,url){const a=node('a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function updateDashboard(){set('homeCaseCount',archiveCases.length);set('homeModelCount',satelliteGuideModels.length);set('homeSavedCount',researchDesk.savedIds().length);set('homeNoteCount',notes.length);}
@@ -63,9 +68,11 @@ function updateArchiveFilters(resetPage=true){if(resetPage)archivePage=0;render(
 $('missionSearch').addEventListener('input',()=>updateArchiveFilters());
 $('archiveOutcome').addEventListener('change',()=>updateArchiveFilters());
 $('savedOnly').addEventListener('change',()=>updateArchiveFilters());$('archiveSort').addEventListener('change',()=>updateArchiveFilters());
-$('archiveClear').addEventListener('click',()=>{$('missionSearch').value='';$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';archiveGroup='all';updateArchiveFilters();$('missionSearch').focus();});
-document.querySelectorAll('.filter-chip').forEach(b=>b.addEventListener('click',()=>{archiveGroup=b.dataset.group;updateArchiveFilters();}));
-for(const [id,tab] of [['catalogCases','cases'],['catalogSpaceX','spacex'],['catalogNASA','nasa'],['catalogCompanies','companies'],['directoryShortcut','companies']])$(id).addEventListener('click',()=>{archiveTab=tab;archiveGroup='all';archivePage=0;render();if(id==='directoryShortcut')$('catalogCompanies').focus({preventScroll:true});});
+$('archiveClear').addEventListener('click',()=>{$('missionSearch').value='';$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';archiveGroup='all';companyRegion='all';updateArchiveFilters();$('missionSearch').focus();});
+document.querySelectorAll('.filter-chip[data-group]').forEach(b=>b.addEventListener('click',()=>{archiveGroup=b.dataset.group;updateArchiveFilters();}));
+for(const [id,tab] of [['catalogCases','cases'],['catalogSpaceX','spacex'],['catalogNASA','nasa'],['catalogCompanies','companies'],['catalogInternational','international']])$(id).addEventListener('click',()=>{archiveTab=tab;archiveGroup='all';companyRegion='all';archivePage=0;render();});
+$('directoryShortcut').addEventListener('click',()=>{const q=$('missionSearch').value;showMissionCatalog(searchArchive({query:q,directory:'international'}).companies.length?'international':'companies');});
+document.querySelectorAll('.company-region-filter').forEach(b=>b.addEventListener('click',()=>{companyRegion=b.dataset.region;render();}));
 $('backToArchive').addEventListener('click',()=>showMissionCatalog(archiveTab));
 $('archivePrev').addEventListener('click',()=>{archivePage--;updateArchiveFilters(false);$('archiveResults').scrollIntoView({block:'start',behavior:'smooth'});});
 $('archiveNext').addEventListener('click',()=>{archivePage++;updateArchiveFilters(false);$('archiveResults').scrollIntoView({block:'start',behavior:'smooth'});});
@@ -77,21 +84,23 @@ $('deskArchive').addEventListener('click',()=>showMissionCatalog('cases'));
 const outcomes={partial:'Objetivos parciales',recovered:'Capacidad recuperada',ended:'Pérdida o cancelación',anomaly:'Objetivo principal logrado con anomalía'};
 function renderMissions(){
  const query=$('missionSearch').value,effectiveGroup=['spacex','nasa'].includes(archiveTab)?archiveTab:archiveGroup,results=searchArchive({query,group:effectiveGroup,outcome:$('archiveOutcome').value}),filtered=orderedArchive(results.cases,{savedOnly:$('savedOnly').checked,saved:researchDesk.savedIds(),sort:$('archiveSort').value}),page=pageArchive(filtered,archivePage);archivePage=page.page;
- const companyResults=searchArchive({query}).companies;
+ const isDirectory=['companies','international'].includes(archiveTab),isInternational=archiveTab==='international';
+ const localResults=searchArchive({query,directory:'chihuahua'}).companies,globalResults=searchArchive({query,directory:'international'}).companies;
+ const companyResults=isInternational?searchArchive({query,directory:'international',companyRegion}).companies:localResults;
  const m=currentMission(),detail=missionView==='detail'&&!!m;
  $('missionBrowser').hidden=detail;$('missionDetailHeader').hidden=!detail;
- $('caseCatalog').hidden=archiveTab==='companies';$('localDirectory').hidden=archiveTab!=='companies';$('archiveFilters').hidden=archiveTab!=='cases';for(const [id,tab] of [['catalogCases','cases'],['catalogSpaceX','spacex'],['catalogNASA','nasa'],['catalogCompanies','companies']])$(id).setAttribute('aria-pressed',String(archiveTab===tab));
- const countFor=group=>orderedArchive(searchArchive({query,group,outcome:$('archiveOutcome').value}).cases,{savedOnly:$('savedOnly').checked,saved:researchDesk.savedIds()}).length;set('catalogCaseTotal',String(countFor('all')));set('catalogSpaceXTotal',String(countFor('spacex')));set('catalogNASATotal',String(countFor('nasa')));set('catalogCompanyTotal',String(companyResults.length));
+ $('caseCatalog').hidden=isDirectory;$('localDirectory').hidden=!isDirectory;$('archiveFilters').hidden=archiveTab!=='cases';for(const [id,tab] of [['catalogCases','cases'],['catalogSpaceX','spacex'],['catalogNASA','nasa'],['catalogCompanies','companies'],['catalogInternational','international']])$(id).setAttribute('aria-pressed',String(archiveTab===tab));
+ const countFor=group=>orderedArchive(searchArchive({query,group,outcome:$('archiveOutcome').value}).cases,{savedOnly:$('savedOnly').checked,saved:researchDesk.savedIds()}).length;set('catalogCaseTotal',String(countFor('all')));set('catalogSpaceXTotal',String(countFor('spacex')));set('catalogNASATotal',String(countFor('nasa')));set('catalogCompanyTotal',String(localResults.length));set('catalogInternationalTotal',String(globalResults.length));
  const extraFilters=Number($('archiveOutcome').value!=='all')+Number($('archiveSort').value!=='recent')+Number($('savedOnly').checked);
  $('activeFilterCount').hidden=!extraFilters;set('activeFilterCount',String(extraFilters));
- document.querySelectorAll('.filter-chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===archiveGroup)));
- $('missionCards').replaceChildren(...page.items.map(item=>{const b=node('button',undefined,'mission-card');b.type='button';b.dataset.mission=item.id;b.dataset.outcome=item.severity;b.dataset.saved=String(researchDesk.has(item.id));b.append(missionCardIcon(item.id),node('span',item.agency+' · '+item.incidentDate,'mission-year'),node('strong',item.name),node('small',localize(item.incident)),node('span',t(outcomes[item.severity]||'Incidente documentado'),'mission-outcome'));if(researchDesk.has(item.id))b.append(node('span','Guardado','saved-indicator'));b.append(node('span','Abrir expediente','mission-open-label'));b.addEventListener('click',()=>showCaseDetail(item.id));return b;}));
+ document.querySelectorAll('.filter-chip[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===archiveGroup)));
+ $('missionCards').replaceChildren(...page.items.map(item=>{const b=node('button',undefined,'mission-card');b.type='button';b.dataset.mission=item.id;b.dataset.outcome=item.severity;b.dataset.saved=String(researchDesk.has(item.id));b.append(missionCardIcon(item),node('span',item.agency+' · '+item.incidentDate,'mission-year'),node('strong',item.name),node('small',localize(item.incident)),node('span',t(outcomes[item.severity]||'Incidente documentado'),'mission-outcome'));if(researchDesk.has(item.id))b.append(node('span','Guardado','saved-indicator'));b.append(node('span','Abrir expediente','mission-open-label'));b.addEventListener('click',()=>showCaseDetail(item.id));return b;}));
  set('missionCount',String(archiveCases.length)+' '+t('expedientes'));
  set('archiveResults',String(page.total)+' '+t('de')+' '+searchArchive({group:effectiveGroup}).cases.length+' '+t('expedientes coincidentes'));
  $('archiveEmpty').hidden=page.total>0;set('archiveEmpty',$('savedOnly').checked?'No hay expedientes guardados que coincidan.':'No se encontraron incidentes con esos filtros. Prueba otro nombre o limpia la búsqueda.');
- $('directoryShortcut').hidden=!(page.total===0&&companyResults.length>0&&query.trim());
+ $('directoryShortcut').hidden=!(page.total===0&&(localResults.length+globalResults.length)>0&&query.trim());
  $('archivePages').hidden=page.pages<2;$('archivePrev').disabled=page.page===0;$('archiveNext').disabled=page.page>=page.pages-1;set('archivePageLabel',t('Página')+' '+(page.page+1)+' '+t('de')+' '+page.pages);
- set('localCount',String(companyResults.length));$('localCards').replaceChildren(...companyResults.map(c=>{const d=node('article',undefined,'local-card');const head=node('div',undefined,'company-card-head'),identity=node('div',undefined,'company-card-identity'),mark=node('div',undefined,'company-logo');const logo=companyLogos[c.name];const fallback=node('span',c.name.split(/[ /]+/).slice(0,2).map(w=>w[0]).join(''),'company-initials');if(logo){const a=sourceAnchor('',logo.source);a.setAttribute('aria-label',t('Sitio oficial')+' · '+c.name);a.title=t('Logotipo de la organización')+' · '+c.name;const img=document.createElement('img');img.src=logo.image;img.alt='';img.decoding='async';img.addEventListener('error',()=>{a.replaceChildren(fallback);});a.append(img);mark.append(a);}else mark.append(fallback);identity.append(node('h4',c.name),node('small',localize(c.location)));head.append(mark,identity);d.append(head,node('p',localize(c.summary)),node('small',localize(c.status)));for(const [label,url] of c.sources)d.append(sourceAnchor(label,url));return d;}));
+ set('directoryLabel',isInternational?'Directorio aeroespacial internacional':'Chihuahua · directorio aeroespacial');set('directoryTitle',isInternational?'Empresas de actividad espacial civil':'Empresas con presencia verificada');set('directoryIntro',isInternational?'Explora operadores y compañías con actividad espacial pública documentada. Una ficha del directorio no indica responsabilidad en una falla ni certificación o respaldo.':'La presencia local o la relación con un programa espacial no vincula una planta con un incidente. Las siguientes fichas incluyen las fuentes de la presencia en Chihuahua.');$('companyRegionFilters').hidden=!isInternational;document.querySelectorAll('.company-region-filter').forEach(b=>b.setAttribute('aria-pressed',String(companyRegion===b.dataset.region)));set('localCount',String(companyResults.length));$('localCards').replaceChildren(...companyResults.map(c=>{const d=node('article',undefined,'local-card');const head=node('div',undefined,'company-card-head'),identity=node('div',undefined,'company-card-identity'),mark=node('div',undefined,'company-logo');const logo=companyLogos[c.name]||internationalLogos[c.name];const fallback=node('span',c.name.split(/[ /]+/).slice(0,2).map(w=>w[0]).join(''),'company-initials');if(logo){if(logo.background==='dark')mark.classList.add('company-logo-dark');const a=sourceAnchor('',logo.source);a.setAttribute('aria-label',t('Sitio oficial')+' · '+c.name);a.title=t('Logotipo de la organización')+' · '+c.name;const img=document.createElement('img');img.src=logo.image;img.alt='';img.decoding='async';img.addEventListener('error',()=>{a.replaceChildren(fallback);});a.append(img);mark.append(a);}else mark.append(fallback);identity.append(node('h4',c.name),node('small',localize(c.location)));head.append(mark,identity);d.append(head,node('p',localize(c.summary)),node('small',localize(c.status)));for(const [label,url] of c.sources)d.append(sourceAnchor(label,url));return d;}));
  if(!companyResults.length)$('localCards').append(node('p','No hay empresas del directorio que coincidan.'));
  $('archiveWorkspace').hidden=!detail;
  if(!detail){$('export').disabled=true;report=null;return;}
@@ -323,7 +332,7 @@ const globalSearchSections=[
  ['notebook','Cuaderno','Observaciones personales','notebook notes notas observaciones']
 ];
 function openFilteredArchive(query,companies=false){
- missionId='smap';missionStep=0;archiveGroup='all';archivePage=0;$('missionSearch').value=query;$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';showMissionCatalog(companies?'companies':'cases');
+ missionId='smap';missionStep=0;archiveGroup='all';archivePage=0;$('missionSearch').value=query;$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';companyRegion='all';showMissionCatalog(companies==='international'?'international':companies?'companies':'cases');
 }
 function appendSearchGroup(title,items){
  if(!items.length)return;const group=node('section',undefined,'search-result-group');group.append(node('h3',title));for(const item of items){const button=node('button',undefined,'search-result');button.type='button';button.append(node('strong',item.title),node('small',item.detail));button.addEventListener('click',()=>{$('globalSearchDialog').close();item.open();});group.append(button);}$('globalSearchResults').append(group);
@@ -336,7 +345,7 @@ function renderGlobalSearch(){
  if(!tokens.length){set('globalSearchStatus','Escribe el nombre de una misión, empresa o tema.');return;}
  const results=searchArchive({query});
  appendSearchGroup('Misiones reales',results.cases.slice(0,6).map(c=>({title:c.name,detail:c.agency+' · '+c.incidentDate,open:()=>openArchiveCase(c.id)})));
- appendSearchGroup('Empresas en Chihuahua',results.companies.slice(0,4).map(c=>({title:c.name,detail:localize(c.location),open:()=>openFilteredArchive(c.name,true)})));
+ appendSearchGroup('Empresas y operadores',results.companies.slice(0,4).map(c=>({title:c.name,detail:localize(c.location),open:()=>openFilteredArchive(c.name,c.region?'international':true)})));
  if(results.cases.length>6||results.companies.length>4)appendSearchGroup('Más resultados',[{title:'Ver todo en el archivo',detail:results.cases.length+' '+t('expedientes encontrados')+' · '+results.companies.length+' '+t('empresas encontradas'),open:()=>openFilteredArchive(query)}]);
  set('globalSearchStatus',sections.length||results.cases.length||results.companies.length?'Selecciona un resultado para abrirlo.':'No se encontraron resultados. Prueba otro término.');
 }

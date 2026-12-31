@@ -125,3 +125,16 @@ Build with `node build-offline.mjs Tahoe-Space-v0.12.html`.
 Company directory cards display the source-verified corporate marks for identification, with links to the respective official websites (not an assertion of endorsement or local incident attribution). The downloadable visual assets retain their original proportions and artwork. The separate company presence and incident records remain unchanged.
 
 For a portable browser preview with YouTube's required HTTP referrer, keep the generated HTML, `preview-local.cjs`, and `ABRIR_TAHOE.cmd` in one directory. Double-click the Windows launcher (Node.js must be installed). It serves only that HTML on a random loopback port and opens the default browser. Close the server window when finished.
+
+
+## v0.13 — International civilian mission archive and organization identity
+
+Added 23 documentary dossiers from European, Russian, historical Soviet, Japanese, Indian, Chinese and South Korean civil space programs, including shared Phobos-Grunt / Yinghuo-1 counted as one event with two region tags. 91 dossiers in total, each with bilingual objective, outcome, chronology, public source links and a study takeaway. Historic Soviet and contemporary Russian operators are distinguished; mission operator and corroborating archival source are not conflated. Spacecraft are not reconstructed from documentary descriptions. A partial or unexpectedly ended mission is not automatically described as a complete failure.
+
+The new international company directory adds 15 documented organizations (five Europe, two Russia, eight Asia) alongside the existing nine Chihuahua entries, with public-source site links and geographic filtering. Directory presence cannot establish an incident connection. Search prioritizes public mission and company identities; outcomes and sources are kept independent of geography or nationality.
+
+The mission-card document pictogram is replaced by an organization identity slot. The original SpaceX and ispace marks from official sites are used as small noncommercial editorial identifiers; the international directory adds official ispace, Hispasat and Pixxel media-kit marks with provenance in global-logos.mjs. No marks are redrawn or represented as Tahoe's brand. Plain-text identities replace logos when a source or suitable use has not been confirmed; NASA, ESA, Blue Origin, ISRO, CNSA, KARI, Arianespace, and SES have separate trademark/usage restrictions or authorization requirements. All marks remain the property of their owners, do not imply affiliation or endorsement, and are excluded from the project's limited permission notice. No separate authorization by those entities is claimed. The community page and contribution rules are unchanged.
+
+Brand references: https://www.spacex.com/trademark ; https://www.nasa.gov/nasa-brand-center/brand-guidelines/ ; https://www.esa.int/articles/about-us/esa-partnerships-and-brand-licensing/frequently-asked-questions ; https://www.blueorigin.com/terms-of-use ; https://global.jaxa.jp/policy.html . Official mark sources and assets are listed in global-logos.mjs.
+
+Run `node engine.test.mjs` and `node build-offline.mjs Tahoe-Space-v0.13.html`. The public web remains free and independent, with no operational use or safety certification.
