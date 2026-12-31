@@ -1,4 +1,79 @@
 const translations=new Map(`
+Ciencias	Science
+Ciencias aplicadas	Applied sciences
+TAHOE / AULA DE CIENCIAS	TAHOE / SCIENCE CLASSROOM
+De los fundamentos a la investigación.	From fundamentals to research.
+Cuatro disciplinas para comprender los fenómenos, las mediciones y la evidencia espacial. Estudia a tu ritmo: conceptos, ejemplos resueltos, práctica y referencias científicas.	Four disciplines to understand phenomena, measurements and space evidence. Study at your own pace: concepts, worked examples, practice and scientific references.
+TU PROGRESO	YOUR PROGRESS
+0 / 28 temas completados	0 / 28 topics completed
+Progreso de aprendizaje	Learning progress
+Progreso local · sin cuenta	Local progress · no account
+Progreso válido solo durante esta sesión	Progress is kept for this session only
+temas completados	topics completed
+en esta materia	in this subject
+Disciplinas científicas	Science subjects
+Matemáticas	Mathematics
+Física	Physics
+Química	Chemistry
+Cálculo	Calculus
+Medir e interpretar datos	Measure and interpret data
+Energía, calor y medición	Energy, heat and measurement
+Materia y transformaciones	Matter and transformations
+Cambio y acumulación	Change and accumulation
+Índice de temas	Topic index
+Temario	Syllabus
+Nivel de estudio	Study level
+Todos	All
+Básico	Basic
+Avanzado	Advanced
+Buscar en esta materia	Search this subject
+Buscar tema	Search topic
+Limpiar búsqueda	Clear search
+temas	topics
+Lección seleccionada	Selected lesson
+Minilaboratorio didáctico	Educational mini-lab
+Contenido educativo con ejemplos idealizados. Los resultados no son datos de vuelo, diagnósticos certificados ni especificaciones de vehículos. Consulta las fuentes y conserva el contexto de cada resultado.	Educational material with idealized examples. Results are not flight data, certified diagnostics or vehicle specifications. Consult the sources and preserve the context of each result.
+No hay temas con esa búsqueda.	No topics match this search.
+Elige otro tema o cambia los filtros.	Choose another topic or change the filters.
+Completado	Completed
+Tema completado	Topic completed
+Concepto	Concept
+Relación matemática	Mathematical relationship
+EJEMPLO RESUELTO	WORKED EXAMPLE
+Aplica la idea	Apply the idea
+Valores idealizados de aula. No son telemetría ni especificaciones reales.	Idealized classroom values. Not real telemetry or specifications.
+PRACTICA	PRACTICE
+Opciones de respuesta	Answer choices
+Selecciona una respuesta.	Select an answer.
+Correcto.	Correct.
+Aún no. Revisa la relación y el ejemplo; puedes intentarlo de nuevo.	Not quite. Review the relationship and the example; you can try again.
+CONEXIÓN ESPACIAL	SPACE CONNECTION
+Consultar expediente relacionado ↗	Open related dossier ↗
+Fuentes para profundizar	Sources for further study
+MINILABORATORIO · MODELO DIDÁCTICO	MINI-LAB · EDUCATIONAL MODEL
+Conversor de unidades	Unit converter
+Cambia una longitud ficticia y observa la misma cantidad en centímetros y metros.	Change a fictional length and observe the same quantity in centimeters and meters.
+Longitud (cm)	Length (cm)
+Longitud (m)	Length (m)
+Energía de una lámpara ideal	Energy of an ideal lamp
+Explora la relación entre potencia constante, tiempo y energía; cantidades ficticias de aula.	Explore the relationship between constant power, time and energy using fictional classroom quantities.
+Potencia (W)	Power (W)
+Duración (s)	Duration (s)
+Energía (J)	Energy (J)
+Concentración ideal	Ideal concentration
+Observa cómo cambia la concentración al modificar dos cantidades abstractas; no es una instrucción de laboratorio.	Observe concentration changes as two abstract quantities vary; this is not a laboratory instruction.
+Cantidad de soluto (mol)	Amount of solute (mol)
+Volumen final (L)	Final volume (L)
+Concentración	Concentration
+Mueve el punto a sobre la curva f(x) = x². Compara la pendiente local y el área bajo la curva.	Move point a along f(x) = x². Compare the local slope and area under the curve.
+Punto a	Point a
+Valor de f(a)	Value of f(a)
+Pendiente local	Local slope
+Área acumulada	Accumulated area
+Esquema conceptual, no a escala.	Conceptual diagram, not to scale.
+Ejercicio matemático idealizado, no representa un equipo real ni una operación de vuelo.	Idealized mathematical exercise; does not represent real equipment or flight operations.
+Fundamentos relacionados	Related fundamentals
+Temas científicos	Science topics
 ARCHIVO INTERNACIONAL / TAHOE	INTERNATIONAL ARCHIVE / TAHOE
 Vista del catálogo	Catalog view
 Vista editorial	Editorial view

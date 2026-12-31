@@ -182,3 +182,31 @@ assert.equal(missionOrganizationId(archiveCases.find(c=>c.id==='hubble')),'NASA'
 assert.ok(!missionOrganizationMarks.NASA&&!missionOrganizationMarks.ESA&&!missionOrganizationMarks['Blue Origin']);
 for(const mark of Object.values({...missionOrganizationMarks,...internationalLogos}))assert(mark.source.startsWith('https://')&&mark.asset.startsWith('https://')&&mark.image.startsWith('data:image/'));
 console.log('PASS: 23 international records, 15 additional international companies, separate directory regions, bilingual search and single shared Russia-China dossier, verified official mark mapping and restricted-brand fallback.');
+
+import {scienceLessons,scienceSubjects} from './science-lessons.mjs';
+import {findScienceLessons,normalizeScienceProgress,evaluateScienceLab} from './science-classroom.mjs';
+assert.equal(scienceSubjects.length,4);assert.equal(scienceLessons.length,28);
+assert.equal(new Set(scienceLessons.map(l=>l.id)).size,28);
+for(const subject of scienceSubjects){
+ assert(findScienceLessons('',subject.id,'basic').length>=3);
+ assert(findScienceLessons('',subject.id,'advanced').length>=3);
+}
+for(const l of scienceLessons){
+ for(const v of [l.title,l.objective,l.explanation,l.variables,l.example,l.question,l.feedback,l.connection,...l.options])assert(v.es&&v.en);
+ assert(l.formula&&l.sources.length&&l.sources.every(([label,url])=>label&&url.startsWith('https://')));
+ assert.equal(l.options.length,3);assert(l.answer>=0&&l.answer<3&&Number.isInteger(l.answer));
+ assert.equal(new Set(l.options.map(o=>o.es)).size,3);assert.equal(new Set(l.options.map(o=>o.en)).size,3);
+ if(l.missionId)assert(archiveCases.some(m=>m.id===l.missionId));
+}
+assert(findScienceLessons('unidades').some(l=>l.id==='math-units'));assert(findScienceLessons('differential equations').some(l=>l.id==='calc-ode'));
+assert(findScienceLessons('','chemistry','advanced').every(l=>l.subject==='chemistry'&&l.level==='advanced'));
+assert.deepEqual(normalizeScienceProgress('["math-units","bogus","math-units","calc-ode"]'),['math-units','calc-ode']);assert.deepEqual(normalizeScienceProgress('{}'),[]);assert.deepEqual(normalizeScienceProgress('invalid'),[]);
+assert.deepEqual(evaluateScienceLab('math',{cm:375}),{meters:3.75});
+assert.deepEqual(evaluateScienceLab('physics',{power:12,time:8}),{energy:96});
+assert(Math.abs(evaluateScienceLab('chemistry',{moles:.15,volume:.75}).concentration-.2)<1e-12);
+assert.deepEqual(evaluateScienceLab('calculus',{a:3}),{value:9,slope:6,area:9});
+assert.throws(()=>evaluateScienceLab('chemistry',{moles:1,volume:0}),RangeError);
+assert.throws(()=>evaluateScienceLab('math',{cm:Infinity}),RangeError);
+assert.throws(()=>evaluateScienceLab('calculus',{a:5}),RangeError);
+assert.throws(()=>evaluateScienceLab('no-such',{a:1}));
+console.log('PASS: bilingual 28-topic syllabus integrity, progression sanitation, search and filters, valid documentary cross-links, four deterministic classroom calculations and input bounds.');

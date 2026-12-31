@@ -2,10 +2,10 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 const read=name=>readFile(new URL('./'+name,import.meta.url),'utf8');
-const [html,css,language,missions,incidentCases,companies,globalSpace,companyMarks,globalMarks,study,archive,academy,desk,engine,state,viewer,app,raw]=await Promise.all(['index.html','style.css','i18n.mjs','missions.mjs','incident-cases.mjs','chihuahua-companies.mjs','global-space.mjs','company-logos.mjs','global-logos.mjs','mission-study.mjs','archive.mjs','satellite-guide.mjs','research-desk.mjs','engine.mjs','visual-state.mjs','viewer.mjs','app.mjs','smap-p1.json'].map(read));
+const [html,css,language,missions,incidentCases,companies,globalSpace,companyMarks,globalMarks,study,archive,academy,scienceContent,scienceUI,desk,engine,state,viewer,app,raw]=await Promise.all(['index.html','style.css','i18n.mjs','missions.mjs','incident-cases.mjs','chihuahua-companies.mjs','global-space.mjs','company-logos.mjs','global-logos.mjs','mission-study.mjs','archive.mjs','satellite-guide.mjs','science-lessons.mjs','science-classroom.mjs','research-desk.mjs','engine.mjs','visual-state.mjs','viewer.mjs','app.mjs','smap-p1.json'].map(read));
 const dataset=JSON.parse(raw);
 const strip=code=>code.replace(/^import .*?;\s*$/gm,'').replace(/^export /gm,'');
-const scripts=[strip(language),strip(missions),strip(incidentCases),strip(companies),strip(globalSpace),strip(companyMarks),strip(globalMarks),strip(study),strip(archive),strip(academy),strip(desk),strip(engine),strip(state),strip(viewer),strip(app).replace(/try\{const resp=await fetch\('\.\/smap-p1\.json'\);.*?\}catch\(e\)\{console.error\(e\)\}render\(\);/s,'dataset=JSON.parse(document.getElementById("embedded-dataset").textContent);render();')].join('\n');
+const scripts=[strip(language),strip(missions),strip(incidentCases),strip(companies),strip(globalSpace),strip(companyMarks),strip(globalMarks),strip(study),strip(archive),strip(academy),strip(scienceContent),strip(scienceUI),strip(desk),strip(engine),strip(state),strip(viewer),strip(app).replace(/try\{const resp=await fetch\('\.\/smap-p1\.json'\);.*?\}catch\(e\)\{console.error\(e\)\}render\(\);/s,'dataset=JSON.parse(document.getElementById("embedded-dataset").textContent);render();')].join('\n');
 if(scripts.includes("fetch('./smap-p1.json')"))throw Error('Offline dataset injection failed');
 const regularFont=await readFile(new URL('./fonts/D-DIN.woff2',import.meta.url));
 const boldFont=await readFile(new URL('./fonts/D-DIN-Bold.woff2',import.meta.url));
