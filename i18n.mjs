@@ -1,0 +1,363 @@
+const translations=new Map(`
+Tahoe Space — Exploración espacial	Tahoe Space — Space exploration
+Tahoe Space, inicio	Tahoe Space home
+Investigación	Research
+⚙ Ajustes	⚙ Settings
+Idioma	Language
+El espacio,	Space,
+más cerca	closer
+Aprende cómo funciona un satélite, explora datos reales y experimenta con modelos científicos.	Learn how satellites work, explore real data, and experiment with scientific models.
+Comenzar a explorar	Start exploring
+Explora · aprende · investiga	Explore · learn · investigate
+Centro de exploración	Exploration center
+Exportar análisis	Export analysis
+Experiencia	Experience
+Nivel de detalle	Level of detail
+Guiada	Guided
+Explicaciones sencillas; parámetros de referencia.	Plain-language explanations; default parameters.
+Elige un laboratorio	Choose a laboratory
+Explora un satélite	Explore a satellite
+Conoce sus partes	Learn its components
+Misiones reales	Real missions
+Casos históricos	Historical cases
+Investiga SMAP	Investigate SMAP
+Registro real de NASA/JPL	Real NASA/JPL records
+Experimenta	Experiment
+Simulación térmica	Thermal simulation
+Laboratorio de señales	Signal laboratory
+Errores de medición	Measurement errors
+Importa CSV	Import CSV
+Analiza tus datos	Analyze your data
+01 / EXPLORACIÓN	01 / EXPLORATION
+Un satélite, por dentro y por fuera	A satellite, inside and out
+Gira el modelo y selecciona una parte para descubrir qué función cumple.	Rotate the model and select a component to learn what it does.
+Siguiente: datos reales →	Next: real data →
+Siguiente: misiones reales →	Next: real missions →
+Siguiente: experimento →	Next: experiment →
+Siguiente: señales →	Next: signals →
+Volver a explorar →	Back to exploration →
+Archivo de casos	Case archive
+Elige una misión	Choose a mission
+01 / Origen	01 / Source
+Cargando…	Loading…
+FUENTE PÚBLICA	PUBLIC SOURCE
+02 / Parámetros	02 / Parameters
+Ajustes de análisis	Analysis settings
+Umbral de desviación	Deviation threshold
+4.0 σ robustas	4.0 robust σ
+σ robustas	robust σ
+Calor añadido	Added heat
+Capacidad térmica	Heat capacity
+Emisividad	Emissivity
+Solo cuerpo homogéneo ideal; no dimensiones de un satélite real.	Ideal homogeneous body only; no real satellite dimensions.
+Ocultar muestras (ensayo)	Hide samples (test)
+Enmascarado determinista, sin rellenar valores inventados.	Deterministic masking, no fabricated fill values.
+CSV local · sample,value	Local CSV · sample,value
+El primer cuarto se usa como referencia exploratoria.	The first quarter is used as an exploratory baseline.
+03 / Alcance del análisis	03 / Analysis scope
+Investigación educativa. Las etiquetas identifican anomalías, no causas físicas. No usar para decisiones de vuelo ni diagnóstico certificado.	Educational research. Labels identify anomalies, not physical causes. Not for flight decisions or certified diagnosis.
+Visor interactivo de misión	Interactive mission viewer
+Visor interactivo	Interactive viewer
+SMAP / Observatorio	SMAP / Observatory
+MODELO ILUSTRATIVO	ILLUSTRATIVE MODEL
+VISUALIZACIÓN CONCEPTUAL	CONCEPTUAL VISUALIZATION
+Modelo esquemático tridimensional del observatorio civil SMAP	Schematic 3D model of the civilian SMAP observatory
+Girar modelo a la izquierda	Rotate model left
+Girar modelo a la derecha	Rotate model right
+Restablecer	Reset
+Arrastra para girar o usa las flechas	Drag to rotate or use the arrows
+Selecciona una pieza	Select a component
+Partes del satélite	Satellite components
+Modelo genérico educativo. No representa una misión específica.	Generic educational model. It does not represent a specific mission.
+Sistema afectado	Affected system
+Qué ocurrió	What happened
+Resultado documentado	Documented outcome
+Evidencia seleccionada	Selected evidence
+Muestra	Sample
+Índice	Index
+Desviación robusta	Robust deviation
+Etiqueta publicada	Published label
+Cargando la fuente de datos.	Loading the data source.
+Cronología histórica	Historical timeline
+Tipo de error simulado	Simulated error type
+Desplazamiento de lectura	Reading offset
+Deriva gradual	Gradual drift
+Pérdida de datos	Data loss
+Sin cambio	No change
+Magnitud	Magnitude
+Ruido de medición	Measurement noise
+Reproducir datos	Play data
+▶ Reproducir	▶ Play
+Ⅱ Pausar	Ⅱ Pause
+Ir a la anomalía	Jump to anomaly
+Explorar secuencia	Explore sequence
+Antes del evento	Before event
+Ver evento	View event
+Después del evento	After event
+Geometría ilustrativa inspirada en las especificaciones públicas de la misión SMAP. No es un modelo de ingeniería ni permite localizar el origen del fallo.	Illustrative geometry inspired by the public SMAP specifications. Not an engineering model or means of locating a fault.
+Investiga el caso	Investigate the case
+Lo que sabemos y lo que falta	What we know and what is missing
+Ver una respuesta razonada	Reveal a reasoned answer
+Fuentes oficiales	Official sources
+MUESTRAS	SAMPLES
+DATOS FALTANTES	MISSING DATA
+INTERVALOS DETECTADOS	FLAGGED INTERVALS
+Gráfica de datos	Data chart
+Señal	Signal
+Gráfica interactiva de datos y anomalías. La muestra seleccionada se marca con una línea vertical.	Interactive data and anomaly chart. A vertical line marks the selected sample.
+Selecciona un punto de la gráfica para verlo en el visor. El eje horizontal es el índice de muestra, no el tiempo real.	Select a chart point to see it in the viewer. The horizontal axis is sample index, not real time.
+Método y límites	Method and limitations
+Qué podemos afirmar	What we can conclude
+Cuaderno local	Local notebook
+Guarda tu investigación	Save your research
+Escribe una observación o hipótesis propia y guarda el contexto actual. Tus notas quedan en este navegador; no se envían a servidores. Exporta para conservar una copia.	Write an observation or hypothesis and save the current context. Notes stay in this browser, not on a server. Export to keep a copy.
+Tu nota	Your note
+¿Qué observaste? ¿Qué evidencia necesitarías?	What did you observe? What evidence would you need?
+Guardar observación	Save observation
+Exportar cuaderno	Export notebook
+TAHOE SPACE · INVESTIGACIÓN INDEPENDIENTE	TAHOE SPACE · INDEPENDENT RESEARCH
+Sin sistemas operacionales · v0.4	No operational systems · v0.4
+Exportar CSV	Export CSV
+Glosario de investigación	Research glossary
+Telemetría	Telemetry
+Mediciones que un equipo transmite o registra para conocer su comportamiento.	Measurements a device transmits or records to understand its behavior.
+Anomalía	Anomaly
+Un comportamiento inesperado. Puede deberse a condiciones normales, ruido, un error de medición o una falla.	Unexpected behavior. It may result from normal conditions, noise, measurement error or failure.
+Referencia	Baseline
+Conjunto de mediciones o modelo con el que comparamos datos nuevos.	A set of measurements or a model against which we compare new data.
+Simulación	Simulation
+Resultado calculado con hipótesis explícitas. Debe distinguirse de una medición real.	A calculated result with explicit assumptions. It must be distinguished from a real measurement.
+Precisión y sensibilidad	Precision and recall
+Precisión: proporción de alertas que coinciden con la referencia. Sensibilidad: proporción de muestras etiquetadas que el detector reconoce.	Precision: the proportion of alerts matching the reference. Recall: the proportion of labeled samples recognized by the detector.
+Diferencia final RK4 (K)	RK4 final difference (K)
+01 / CONOCE	01 / LEARN
+02 / DESCUBRE	02 / DISCOVER
+03 / INVESTIGA	03 / INVESTIGATE
+04 / EXPERIMENTA	04 / EXPERIMENT
+05 / EXPERIMENTA	05 / EXPERIMENT
+¿Cómo funciona un satélite?	How does a satellite work?
+Gira el modelo y selecciona sus piezas. Descubre cómo produce electricidad, transmite datos y protege sus equipos.	Rotate the model and select parts. Discover how it produces electricity, transmits data and protects equipment.
+¿Qué ocurrió en estas misiones?	What happened on these missions?
+Selecciona un observatorio, recorre la cronología y compara lo documentado con lo que aún no sabemos.	Choose an observatory, explore the timeline, and compare documented facts with remaining unknowns.
+Encuentra una anomalía en los datos	Find an anomaly in real data
+Compara una muestra anterior, la anomalía marcada por NASA/JPL y una muestra posterior. Una anomalía es un comportamiento fuera de lo esperado, no necesariamente un fallo.	Compare a sample before, during and after NASA/JPL's annotated anomaly. An anomaly is unexpected behavior, not necessarily a failure.
+La franja naranja es el intervalo de anomalía publicado; los puntos rojos son alertas del detector. Selecciona la línea azul para explorar muestras. El índice no representa tiempo real.	The orange band is the published anomaly interval; red points are detector alerts. Select the blue trace to explore samples. The index is not real time.
+¿Qué sucede si añadimos calor?	What happens if we add heat?
+El bloque representa un cuerpo térmico ideal, no SMAP. Cambia el calor añadido, compara antes y después y mira cómo evoluciona su temperatura.	The block represents an ideal thermal body, not SMAP. Change the added heat, compare before and after, and observe its temperature.
+La línea azul muestra la temperatura calculada en kelvin; la discontinua es el modelo sin calor extra. La franja naranja marca el cambio definido en el ensayo.	The blue line shows calculated temperature in kelvin; the dashed line is the model without extra heat. The orange band marks the defined change.
+¿Un dato anómalo siempre significa una falla?	Does an unusual reading always signify a failure?
+Cambia el tipo de error de una señal ficticia, su magnitud y el ruido. Compara el error definido con lo que detecta el método.	Change a fictional signal’s error type, magnitude and noise. Compare the defined error to what the method detects.
+La línea discontinua representa la referencia ideal conocida del ejercicio. La línea azul contiene las mediciones artificiales; las alertas no son fallas reales.	The dashed line represents the known ideal reference. The blue line contains artificial measurements; alerts are not real failures.
+Selecciona un punto de la gráfica para explorar la lectura de tu archivo.	Select a chart point to explore a reading from your file.
+Método, parámetros, métricas y exportación.	Method, parameters, metrics and export.
+Operación científica	Science operations
+Incidente documentado	Documented incident
+Capacidad parcial	Partial capability
+Ciencia recuperada	Science restored
+Misión finalizada	Mission ended
+Expediente histórico	Historical dossier
+Modelo visual ilustrativo	Illustrative visual model
+Cronología documental y modelo artístico. No es una reconstrucción del fallo ni contiene telemetría interna de este incidente.	Documentary timeline and artistic model. Not a failure reconstruction; no internal incident telemetry.
+Satélite civil / Anatomía	Civilian satellite / Anatomy
+MODELO GENÉRICO	GENERIC MODEL
+TAHOE · EXPLORACIÓN	TAHOE · EXPLORATION
+Modelo 3D conceptual inspirado en las referencias visuales. Las piezas ilustran funciones generales; no reproducen un vehículo real ni sus dimensiones.	Conceptual 3D model inspired by visual references. Components illustrate general functions, not a real spacecraft or its dimensions.
+Satélite educativo ilustrado con paneles solares, antena, estructura, aislamiento, radiador e instrumentos.	Educational satellite with solar panels, antenna, structure, insulation, radiator and instruments.
+Cuerpo del satélite	Satellite body
+Es la estructura principal. Protege y sostiene los equipos electrónicos y los instrumentos.	The main structure supports and protects electronics and instruments.
+Paneles solares	Solar panels
+Convierten la luz solar en electricidad para alimentar los equipos. Las celdas visibles son ilustrativas.	Convert sunlight into electricity to power equipment. Visible cells are illustrative.
+Antena parabólica	Dish antenna
+Permite intercambiar información con estaciones terrestres. No todas las misiones usan este diseño.	Exchanges information with ground stations. Not all missions use this design.
+Aislamiento térmico	Thermal insulation
+Las mantas multicapa reducen el intercambio de calor por radiación y ayudan a proteger los equipos.	Multilayer blankets reduce radiative heat exchange and help protect equipment.
+Radiador	Radiator
+Emite calor al espacio para ayudar a mantener la temperatura de los equipos. Su ubicación y tamaño dependen de la misión.	Radiates heat into space to help maintain equipment temperature. Location and size depend on the mission.
+Instrumentos	Instruments
+Recogen las mediciones de la misión, por ejemplo imágenes o datos del ambiente. El bloque mostrado es una representación genérica.	Collect mission measurements, such as images or environmental information. The block is a generic depiction.
+Calorímetro pasivo	Passive calorimeter
+SIMULACIÓN EDUCATIVA	EDUCATIONAL SIMULATION
+Modelo de un cuerpo térmico homogéneo en vacío, con aporte térmico y radiación. No representa un vehículo específico.	A homogeneous thermal body in vacuum with heat input and radiation. It does not represent a specific vehicle.
+EQUILIBRIO FINAL	FINAL EQUILIBRIUM
+Temperatura vs. tiempo	Temperature vs. time
+K · segundos	K · seconds
+Comparación de dos hipótesis	Comparison of two hypotheses
+Temperatura calculada	Calculated temperature
+Modelo sin cambio	Unchanged model
+Aporte térmico definido	Defined heat input
+RMSE sin cambio (K)	RMSE without change (K)
+RMSE con calor añadido (K)	RMSE with added heat (K)
+Datos insuficientes.	Insufficient data.
+Hipótesis indistinguibles en este ensayo.	Hypotheses are indistinguishable in this test.
+El modelo sin cambio se ajusta mejor.	The unchanged model fits better.
+El modelo con aporte adicional se ajusta mejor.	The added-heat model fits better.
+C·dT/dt = P − εσA(T⁴ − Tfondo⁴). Integración RK4 de 5 s. Los datos se generan con el mismo modelo; esto NO prueba que una causa real sea identificable. Los parámetros del cuerpo y el aporte se registran en el reporte. A=0.025 m², P inicial=4 W, fondo=3 K, cambio a 2400 s.	C·dT/dt = P − εσA(T⁴ − Tbackground⁴). RK4 integration in 5 s steps. Data are generated by the same model; this does NOT prove a real cause can be identified. Body parameters and input are recorded in the report. A=0.025 m², initial P=4 W, background=3 K, change at 2400 s.
+La lectura adquiere un desplazamiento constante durante el intervalo definido.	The reading gains a constant offset during the defined interval.
+La lectura se aleja progresivamente de la referencia durante el intervalo definido.	The reading gradually departs from the reference during the defined interval.
+No hay mediciones durante el intervalo definido. La ausencia de datos no demuestra un cambio físico.	No measurements are available during the defined interval. Missing data does not prove a physical change.
+La señal contiene variación normal y ruido, sin un error adicional definido.	The signal contains normal variation and noise, without a defined additional error.
+Medición sintética	Synthetic measurement
+Modelo estadístico de una señal ficticia. No representa sensores ni fallos de una misión real.	A statistical model of a fictional signal. It represents no real mission sensor or failure.
+Señal medida y referencia ideal	Measured signal and ideal reference
+UNIDAD ARBITRARIA · índice	ARBITRARY UNIT · index
+Compara la simulación con la detección	Compare simulation with detection
+El error fue definido en el ejercicio; las alertas se calculan de forma independiente.	The error is defined in the exercise; alerts are calculated independently.
+Referencia insuficiente o dispersión cero: no se emite detección.	Insufficient baseline or zero spread: no detection is issued.
+Referencia ideal	Ideal reference
+Intervalo definido	Defined interval
+Precisión por muestra	Sample-level precision
+Sensibilidad por muestra	Sample-level recall
+Datos faltantes	Missing data
+Semilla fija y referencia sintética separada. Las métricas solo se calculan si existe un error de lectura etiquetado; no son validación independiente ni miden la seguridad de equipos reales.	Fixed seed and separate synthetic baseline. Metrics are computed only for a labeled reading error; they are not independent validation or a measure of real equipment safety.
+SMAP · canal P-1	SMAP · channel P-1
+Telemetría propia	Your telemetry
+DATOS REALES ANONIMIZADOS	ANONYMIZED REAL DATA
+ARCHIVO LOCAL	LOCAL FILE
+SMAP estudia la humedad del suelo terrestre. Aquí exploramos un registro real y anonimizado de un canal de potencia de la misión, sin unidades originales ni hora conocida. No puede vincularse al incidente del radar.	SMAP studies Earth's soil moisture. Here we explore a real anonymized mission power-channel record, without original units or known times. It cannot be linked to the radar incident.
+Importa registros de dos columnas para un análisis exploratorio sin subirlos a un servidor.	Import two-column records for exploratory analysis without uploading them to a server.
+Dataset original · Telemanom	Original dataset · Telemanom
+Publicación científica · 2018	Research paper · 2018
+Copia de datos utilizada	Data mirror used
+Observatorio SMAP · JPL	SMAP observatory · JPL
+P-1 · ventana de muestras 1800–2599	P-1 · sample window 1800–2599
+Valores importados	Imported values
+NORMALIZADO · índice	NORMALIZED · index
+UNIDAD NO ESPECIFICADA	UNSPECIFIED UNIT
+Evidencia, no causalidad	Evidence, not causation
+No se pudo cargar la muestra. Verifica el servidor local.	Could not load the dataset. Check the local server.
+Selecciona un CSV con encabezado sample,value.	Select a CSV with header sample,value.
+Explora los valores observados y compara las alertas con la referencia publicada.	Explore observed values and compare alerts with the published reference.
+No hay suficientes datos de referencia para evaluar la señal.	There is not enough baseline data to evaluate the signal.
+Umbral |z robusta| ≥	Threshold |robust z| ≥
+· intervalos contiguos.	· contiguous intervals.
+Detector basal experimental, no fiable para decisiones.	Experimental baseline detector, not reliable for decisions.
+Valor observado	Observed value
+Etiqueta publicada / umbral	Published label / threshold
+Inicio de detección	Detection start
+Muestra seleccionada	Selected sample
+Mediana de referencia	Baseline median
+Muestras de referencia	Baseline samples
+No definida	Undefined
+Muestras sin evaluación	Unevaluated samples
+El recorte contiene la primera anomalía etiquetada (2149–2349). No es una evaluación independiente del detector ni prueba una causa; sus métricas pueden ser bajas. El modelo es un detector simple de referencia.	The excerpt contains the first labeled anomaly (2149–2349). It is not an independent detector evaluation or proof of a cause; its metrics may be low. This is a simple baseline detector.
+Sin etiquetas externas ni un modelo físico no podemos identificar la causa del cambio.	Without external labels or a physical model, we cannot identify the cause of a change.
+Archivo demasiado grande (5 MB).	File too large (5 MB).
+Eliminar	Delete
+Observación eliminada.	Observation deleted.
+Cambios disponibles solo en esta sesión.	Changes available only in this session.
+Escribe una nota antes de guardar.	Write a note before saving.
+Límite de 100 notas. Exporta el cuaderno antes de liberar espacio.	100-note limit. Export your notebook before freeing space.
+Observación guardada.	Observation saved.
+Guardada solo en esta sesión; exporta para conservarla.	Saved only for this session; export to keep it.
+Cuerpo térmico / Modelo	Thermal body / Model
+Medición / Experimento	Measurement / Experiment
+Archivo / Señal	File / Signal
+MODELO ESQUEMÁTICO	SCHEMATIC MODEL
+MODELO SINTÉTICO	SYNTHETIC MODEL
+SIN GEOMETRÍA	NO GEOMETRY
+CSV · SEÑAL LOCAL	CSV · LOCAL SIGNAL
+Dibujo tridimensional esquemático del observatorio SMAP, con anillo de estado no localizado	Schematic 3D drawing of SMAP with a non-localized status ring
+Dibujo conceptual de cuerpo térmico con temperatura calculada	Conceptual drawing of a thermal body with calculated temperature
+Representación abstracta de una señal sin modelo de vehículo	Abstract signal with no vehicle model
+Geometría original ilustrativa inspirada en el observatorio SMAP de JPL. El anillo representa el estado de la muestra, no una ubicación de fallo, posición o actitud reales.	Original illustrative geometry inspired by JPL’s SMAP observatory. The ring represents sample status, not actual fault location, position or attitude.
+El color representa de forma ilustrativa la temperatura calculada por el propio modelo. No es una imagen térmica ni una simulación de una misión real.	Color illustrates the calculated temperature. This is not a thermal image or real mission simulation.
+La señal es una representación sintética de medición. No muestra un fallo físico ni una ubicación.	The signal is a synthetic measurement representation. It does not depict a physical failure or location.
+Sin datos geométricos: esta representación abstracta no corresponde a un satélite ni a un componente.	No geometry data: this abstract representation depicts no satellite or component.
+Ir al cambio térmico	Jump to thermal change
+Ir a etiqueta publicada	Jump to published label
+Ir al intervalo definido	Jump to defined interval
+Ir a la primera alerta	Jump to first alert
+K · kelvin	K · kelvin
+valor normalizado · sin unidad	normalized value · unitless
+unidad arbitraria	arbitrary unit
+unidad no especificada	unspecified unit
+Tiempo simulado (s)	Simulated time (s)
+Índice de muestra	Sample index
+Diferencia vs. modelo base (K)	Difference from baseline model (K)
+Modelo	Model
+Escenario	Scenario
+El registro publicado marca una anomalía y el detector también genera una alerta. No sabemos qué parte falló.	The published record marks an anomaly and the detector also flags it. We do not know which part failed.
+El registro publicado marca una anomalía, pero nuestro detector no la reconoce. Un detector puede pasar por alto un evento; no sabemos qué pieza falló.	The published record marks an anomaly, but our detector misses it. A detector can overlook an event; we do not know which part failed.
+El detector advierte un valor inusual, pero no hay una etiqueta publicada en esta muestra. Una alerta no confirma un fallo.	The detector flags an unusual value, but this sample has no published label. An alert does not confirm a failure.
+Pausar reproducción	Pause playback
+Archivo local · sin geometría de vehículo	Local file · no vehicle geometry
+Señal educativa sintética	Synthetic educational signal
+ESTADO DOCUMENTADO · NO TELEMETRÍA	DOCUMENTED STATUS · NO TELEMETRY
+EVENTO DE DATOS · UBICACIÓN NO CONOCIDA	DATA EVENT · LOCATION UNKNOWN
+MEDICIÓN OCULTA · MODELO ILUSTRADO	HIDDEN READING · ILLUSTRATIVE MODEL
+CAMBIO TÉRMICO · MODELO SINTÉTICO	THERMAL CHANGE · SYNTHETIC MODEL
+Sin datos	No data
+No disponible	Unavailable
+No evaluado	Not evaluated
+Selecciona una fuente de datos para explorar su evidencia.	Select a data source to explore its evidence.
+Muestra oculta	Hidden sample
+Cambio térmico simulado	Simulated thermal change
+Escenario de referencia	Baseline scenario
+Aporte añadido	Added input
+Solo simulación	Simulation only
+La medición se ha ocultado. La visualización del modelo sigue disponible, pero no es una observación.	The measurement is hidden. The model remains visible but is not an observation.
+El aporte térmico extra fue definido por el usuario. El color ilustra la temperatura calculada; no es una imagen térmica real.	The extra heat input was defined by the user. Color illustrates calculated temperature, not a real thermal image.
+Se muestra la respuesta térmica calculada del cuerpo homogéneo. No representa un satélite concreto.	This shows the calculated thermal response of a homogeneous body, not a specific satellite.
+Muestra no disponible	Sample unavailable
+Error sintético definido	Defined synthetic error
+Desviación detectada	Deviation detected
+Sin error definido	No defined error
+Error de lectura	Reading error
+Sin cambio definido	No defined change
+Alerta	Alert
+Sin alerta	No alert
+La pérdida de medición fue definida por el ejercicio. No hay valor para diagnosticar.	The missing measurement was defined by the exercise. There is no value to diagnose.
+La medición está ausente u oculta.	The measurement is missing or hidden.
+El ejercicio generó un error conocido de lectura. El detector puede reconocerlo o pasarlo por alto.	The exercise generated a known reading error. A detector may recognize or miss it.
+La lectura supera el umbral aunque no se definió un error en esta muestra.	The reading crosses the threshold even though no error was defined for this sample.
+En esta muestra no se definió un error de lectura adicional.	No additional reading error was defined for this sample.
+Sin marca de anomalía	No anomaly label
+Esta muestra no supera el umbral del detector y no tiene una etiqueta publicada. Esto no demuestra que el equipo esté sano.	This sample does not cross the detector threshold and has no published label. That does not prove the equipment is healthy.
+Dato oculto o ausente; no es posible evaluar esta muestra ni inferir su causa.	Hidden or missing data; this sample cannot be evaluated or its cause inferred.
+Anomalía etiquetada	Labeled anomaly
+La referencia publicada marca este intervalo como anómalo. El canal no identifica qué componente falló ni cómo.	The published reference marks this interval as anomalous. The channel does not identify which component failed or how.
+La desviación supera el umbral del detector experimental. No es un fallo confirmado.	The deviation crosses the experimental detector threshold. It is not a confirmed failure.
+Referencia insuficiente	Insufficient baseline
+No existe una escala de referencia válida para evaluar esta muestra.	No valid baseline scale is available to evaluate this sample.
+Sin alerta del detector	No detector alert
+No se dispone de etiquetas externas para confirmar la anomalía o su causa.	No external labels are available to confirm the anomaly or its cause.
+Sí	Yes
+No	No
+Sin etiquetas	No labels
+`.trim().split('\n').map(row=>row.split('\t')));
+const engineErrors=new Map([
+ ['CSV needs a header and at least two rows.','El CSV necesita encabezado y al menos dos filas.'],
+ ['CSV limit: 100,000 rows.','Límite CSV: 100,000 filas.'],
+ ['Expected exactly: sample,value','Se requieren exactamente las columnas: sample,value'],
+ ['Sample coordinates must be finite and strictly increasing.','Los índices deben ser finitos y estrictamente crecientes.'],
+ ['Parameters outside the educational model domain.','Parámetros fuera del dominio del modelo educativo.'],
+ ['Numerical trajectory outside domain.','Trayectoria numérica fuera del dominio.']
+]);
+let language='es';
+try{if(localStorage.getItem('tahoe-language')==='en')language='en';}catch{}
+export function getLanguage(){return language;}
+export function setLanguage(value){language=value==='en'?'en':'es';try{localStorage.setItem('tahoe-language',language);}catch{}return language;}
+export function localize(value){return value?.[language]??value?.es??'';}
+export function t(value){
+ const str=String(value??'');
+ if(language==='es'){
+  if(engineErrors.has(str))return engineErrors.get(str);
+  if(/^Invalid row \d+$/.test(str))return str.replace('Invalid row','Fila inválida');
+  if(/^Invalid value at row \d+$/.test(str))return str.replace('Invalid value at row','Valor inválido en la fila');
+  return str;
+ }
+ const key=str.trim(),translated=translations.get(key);if(!translated)return str;
+ return str.replace(key,translated);
+}
+let staticTexts=null,staticAttrs=null;
+// Capture only the source HTML's initial nodes. Dynamic renderers call t() or localize().
+export function translateStatic(doc){
+ if(!staticTexts){staticTexts=[];staticAttrs=[];const walk=doc.createTreeWalker(doc.documentElement,NodeFilter.SHOW_TEXT);
+  while(walk.nextNode()){const node=walk.currentNode;if(node.parentElement?.closest('script,style,textarea,#parts')||!node.nodeValue.trim())continue;staticTexts.push([node,node.nodeValue]);}
+  for(const el of doc.querySelectorAll('[aria-label],[placeholder],[title]'))for(const attr of ['aria-label','placeholder','title'])if(el.hasAttribute(attr))staticAttrs.push([el,attr,el.getAttribute(attr)]);
+ }
+ doc.documentElement.lang=language;
+ for(const [node,original] of staticTexts)if(node.isConnected)node.nodeValue=t(original);
+ for(const [el,attr,original] of staticAttrs)if(el.isConnected)el.setAttribute(attr,t(original));
+ doc.title=t('Tahoe Space — Exploración espacial');
+}

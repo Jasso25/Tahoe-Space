@@ -68,3 +68,14 @@ export function rankThermalObservation(observed, normal, event) {
   const a=residual(normal),b=residual(event);
   return {normalRMSE:a,eventRMSE:b,conclusion:a===null||b===null?'Insufficient evidence':Math.abs(a-b)<.05?'Indistinguishable under this experiment':a<b?'Normal model fits better':'Added heat model fits better'};
 }
+
+// Synthetic measurement exercise. No real satellite, sensor characteristics, or control model.
+export function sensorLab({scenario='offset',magnitude=4,noise=.6,seed=2026}={}){
+ if(!['offset','drift','dropout','nominal'].includes(scenario)||!Number.isFinite(magnitude)||magnitude<0||magnitude>10||!Number.isFinite(noise)||noise<0||noise>3||!Number.isInteger(seed))throw new Error('Invalid synthetic exercise parameters.');
+ let x=seed>>>0;const random=()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296;};
+ const count=300,start=140,end=220,reference=[],data=[],ideal=[];
+ for(let i=0;i<count;i++){const normal=20+.5*Math.sin(i*.15),event=i>=start&&i<=end,delta=event?(scenario==='offset'?magnitude:scenario==='drift'?magnitude*(i-start)/(end-start):0):0;ideal.push({sample:i,value:normal});data.push({sample:i,value:event&&scenario==='dropout'?null:normal+delta+(random()*2-1)*noise});}
+ for(let i=0;i<100;i++)reference.push(20+.5*Math.sin(i*.15)+(random()*2-1)*noise);
+ const labels=(scenario==='offset'||scenario==='drift')&&magnitude>0?[[start,end]]:[];
+ return {data,ideal,reference,labels,params:{scenario,magnitude,noise,seed,start,end,count}};
+}

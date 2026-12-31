@@ -7,6 +7,11 @@ export function sampleState({mode,point,labels=[],z=null,threshold=4,model=null,
     const delta=Number.isFinite(model)&&Number.isFinite(normal)?model-normal:null;
     return {kind:!observed?'missing':changed?'thermal':'normal',title:!observed?'Muestra oculta':changed?'Cambio térmico simulado':'Escenario de referencia',reference:changed?'Aporte añadido':'Sin cambio',detection:'Solo simulación',delta,explanation:!observed?'La medición se ha ocultado. La visualización del modelo sigue disponible, pero no es una observación.':changed?'El aporte térmico extra fue definido por el usuario. El color ilustra la temperatura calculada; no es una imagen térmica real.':'Se muestra la respuesta térmica calculada del cuerpo homogéneo. No representa un satélite concreto.'};
   }
+  if(mode==='sensor'){
+    const marked=labels.some(([a,b])=>point.sample>=a&&point.sample<=b),flagged=observed&&Number.isFinite(z)&&Math.abs(z)>=threshold;
+    const gap=params?.scenario==='dropout'&&point.sample>=params.start&&point.sample<=params.end;
+    return {kind:!observed?'missing':marked?'sensor':flagged?'detected':'normal',title:!observed?'Muestra no disponible':marked?'Error sintético definido':flagged?'Desviación detectada':'Sin error definido',reference:gap?'Pérdida de datos':marked?'Error de lectura':'Sin cambio definido',detection:!observed||!Number.isFinite(z)?'No evaluado':flagged?'Alerta':'Sin alerta',explanation:!observed?(gap?'La pérdida de medición fue definida por el ejercicio. No hay valor para diagnosticar.':'La medición está ausente u oculta.') :marked?'El ejercicio generó un error conocido de lectura. El detector puede reconocerlo o pasarlo por alto.':flagged?'La lectura supera el umbral aunque no se definió un error en esta muestra.':'En esta muestra no se definió un error de lectura adicional.'};
+  }
   const marked=mode==='real'&&labels.some(([a,b])=>point.sample>=a&&point.sample<=b);
   const evaluated=observed&&Number.isFinite(z);
   const flagged=evaluated&&Math.abs(z)>=threshold;

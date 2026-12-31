@@ -47,3 +47,35 @@ assert.equal(anatomyParts.length,6);
 assert.equal(new Set(anatomyParts.map(p=>p.id)).size,6);
 assert.ok(anatomyParts.every(p=>p.title&&p.description&&p.anchor.length===3&&p.anchor.every(Number.isFinite)));
 console.log('PASS: six distinct educational component descriptions and marker coordinates.');
+
+import {sensorLab} from './engine.mjs';
+import {missions} from './missions.mjs';
+import {getLanguage,setLanguage,t,localize} from './i18n.mjs';
+assert.equal(missions.length,6);
+assert.equal(new Set(missions.map(m=>m.id)).size,6);
+for(const m of missions){
+ assert.ok(m.events.length===3);
+ assert.deepEqual(m.events.map(e=>e.date),m.events.map(e=>e.date).sort());
+ for(const value of [m.type,m.purpose,m.incident,m.subsystem,m.outcome,m.evidence,m.limits,m.question,m.answer,...m.events.flatMap(e=>[e.title,e.detail])])assert.ok(value.es&&value.en);
+ assert.ok(m.sources.length>=2&&m.sources.every(([name,url])=>name&&/^https:\/\//.test(url)));
+}
+for(const scenario of ['offset','drift','nominal','dropout']){
+ const test=sensorLab({scenario});
+ assert.deepEqual(test,sensorLab({scenario}));
+ assert.equal(test.data.length,300);assert.equal(test.reference.length,100);assert.equal(test.ideal.length,300);
+ assert.equal(test.data.filter(p=>p.value===null).length,scenario==='dropout'?81:0);
+ assert.equal(test.labels.length,['offset','drift'].includes(scenario)?1:0);
+}
+assert.throws(()=>sensorLab({scenario:'invalid'}));assert.throws(()=>sensorLab({noise:-1}));
+assert.deepEqual(sensorLab({scenario:'offset',magnitude:0}).labels,[]);
+assert.equal(sampleState({mode:'sensor',point:{sample:150,value:null},params:{scenario:'dropout',start:140,end:220}}).kind,'missing');
+assert.equal(sampleState({mode:'sensor',point:{sample:150,value:22},labels:[[140,220]],z:1,threshold:4}).kind,'sensor');
+for(const capacity of [150,300,1200])for(const emissivity of [.4,.85,1])for(const extraWatts of [0,8]){
+ const coarse=thermalLab({capacity,emissivity,extraWatts}),fine=thermalLab({capacity,emissivity,extraWatts,dt:2.5});
+ assert.ok(Math.abs(coarse.data.at(-1).value-fine.data.at(-1).value)<1e-4);
+}
+assert.equal(setLanguage('en'),'en');assert.equal(t('⚙ Ajustes'),'⚙ Settings');assert.equal(t('Sin datos'),'No data');
+assert.equal(localize(missions[0].incident),missions[0].incident.en);
+assert.equal(setLanguage('es'),'es');assert.equal(t('⚙ Ajustes'),'⚙ Ajustes');assert.equal(t('CSV limit: 100,000 rows.'),'Límite CSV: 100,000 filas.');
+assert.equal(setLanguage('unsupported'),'es');assert.equal(getLanguage(),'es');
+console.log('PASS: six bilingual documentary cases, deterministic synthetic exercise, missingness, state labels, parameter bounds, RK4 convergence and language preferences.');

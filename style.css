@@ -30,3 +30,26 @@ body:not(.expert) .hero{min-height:290px;padding:30px 0}.hero h1{font-size:clamp
 body:not(.expert) .sidebar .origin{grid-column:1/-1}
 body:not(.expert) #thermalControl{padding:12px 14px;border:1px solid #294765;border-radius:9px;margin-top:12px;background:#0d1a2a}
 body:not(.expert) #thermalControl label{margin-top:0;font-size:13px}
+
+/* v0.4 mission archive, settings and investigation notebook */
+.topbar{position:relative;z-index:10}.settings-menu{position:relative}.settings-menu .button{background:#0d1624;color:#c7d9ef;min-height:34px}.settings-dropdown{position:absolute;right:0;top:44px;min-width:180px;padding:15px;background:#101a28;border:1px solid #365272;border-radius:10px;box-shadow:var(--shadow)}.settings-dropdown label{margin:0 0 8px}
+select,textarea{font:inherit;color:var(--ink);background:#091323;border:1px solid #304966;border-radius:8px;padding:10px;max-width:100%;width:100%}select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.modes,.expert .modes{grid-template-columns:repeat(auto-fit,minmax(142px,1fr))}.tab strong{font-size:14px}
+.mission-browser{background:#0a101a}.mission-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mission-card{background:#0e1928;border:1px solid #263c55;padding:12px;text-align:left;border-radius:9px;color:var(--ink);min-width:0;cursor:pointer;display:grid;gap:5px;align-content:start}
+.mission-card:hover,.mission-card[aria-pressed=true]{border-color:#82bbf8;background:#152b46}.mission-card strong{font-size:17px;font-weight:450;line-height:1.2}.mission-card small{font-size:10px;color:#a4bdd8}.mission-card .mission-year{color:#7fa9d7;font:10px var(--mono)}
+.mission-icon{width:100%;height:60px;display:block;max-width:130px;margin:auto;color:#94bde6}
+body[data-mode=missions] .workspace{display:block}body[data-mode=missions] .sidebar{display:none!important}body[data-mode=missions] .visual-layout{grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr)}
+.case-detail{border-top:1px solid #273a51;margin-top:14px;padding-top:10px}.case-detail p{margin:5px 0 0!important}.mission-timeline{padding:16px 0 0}.mission-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.mission-step{font:inherit;text-align:left;padding:12px;background:#0c1727;border:1px solid #283e58;color:#e3eefc;border-radius:8px;cursor:pointer;line-height:1.3}.mission-step small{display:block;font:10px var(--mono);color:#9db9db;margin-bottom:6px}.mission-step[aria-pressed=true]{border-color:#85bfff;background:#193456}.mission-step-detail{padding:12px 15px;background:#101b2b;border:1px solid #304259;border-radius:8px;color:#cfdded;font-size:13px}
+.case-research{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}.case-research h3{margin:8px 0}.case-research details{background:#101d2e;border:1px solid #2e4662;border-radius:8px;padding:12px;margin-top:12px}.case-research summary{cursor:pointer;color:var(--blue)}#missionSources a{display:block;margin:11px 0;font-size:13px}
+.state-pill[data-state=incident]{color:#ff9ba1;background:#302029;border-color:#60363e}.state-pill[data-state=partial]{color:#ffd098;background:#30221a;border-color:#63452b}.state-pill[data-state=recovered]{color:#a1efc6;background:#153329;border-color:#346548}.state-pill[data-state=ended]{color:#c3c9d8;background:#202532;border-color:#3c4551}.state-pill[data-state=sensor]{color:#debdff;background:#30233e;border-color:#6e4e91}
+.sensor-controls{border:1px solid #294765;border-radius:9px;padding:12px 15px;background:#0d1a2a;margin:12px 0}.sensor-controls label{margin-top:9px}
+.notebook{margin-top:24px}.notebook textarea{resize:vertical;min-height:75px} .note-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.note-entry{display:grid;grid-template-columns:1fr auto;padding:12px;border-top:1px solid #26384f;gap:8px}.note-entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}.note-entry small{color:#a7bedb}.note-entry .button{align-self:start}
+@media(max-width:850px){.mission-cards{grid-template-columns:repeat(3,minmax(0,1fr))}body[data-mode=missions] .visual-layout{grid-template-columns:1fr}.case-research{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{gap:6px}.settings-menu .button{font-size:10px;padding:7px}.version{display:none}.mission-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.mission-card strong{font-size:15px}.mission-steps{grid-template-columns:1fr}.mission-step{padding:9px}.modes,.expert .modes{grid-template-columns:1fr}}
+.export-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.glossary{margin-top:22px}.glossary summary{cursor:pointer;color:var(--blue);font-size:15px}.glossary dl{margin:10px 0 0;display:grid;grid-template-columns:160px 1fr;gap:10px 15px}.glossary dt{font-weight:500;color:#cfe3fd}.glossary dd{margin:0;color:var(--muted);font-size:13px}
+@media(max-width:560px){.glossary dl{grid-template-columns:1fr;gap:4px}.glossary dd{margin-bottom:10px}.export-actions{flex-direction:column}}
+
+@media(min-width:1100px){.mission-cards{grid-template-columns:repeat(6,minmax(0,1fr))}}
