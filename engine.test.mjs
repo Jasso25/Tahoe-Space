@@ -90,7 +90,7 @@ for(const c of archiveCases){
  assert.ok(archiveOutcomes.includes(c.severity));
  assert.match(c.incidentDate,/^\d{4}(-\d{2}(-\d{2})?)?$/);
  assert.ok(c.sources.length>=1&&c.sources.every(([label,url])=>label&&url.startsWith('https://')));
- assert.ok(c.events.length===3);
+ assert.ok(c.events.length>=3);
  for(const value of [c.type,c.purpose,c.incident,c.subsystem,c.outcome,c.evidence,c.limits,c.question,c.answer,...c.events.flatMap(e=>[e.title,e.detail])])assert.ok(value.es&&value.en);
  for(const relation of c.relatedOrganizations||[]) assert.ok(relation.name&&relation.relationship.es&&relation.relationship.en&&relation.url.startsWith('https://'));
 }
@@ -112,7 +112,7 @@ assert.equal(searchArchive({group:'spacex',outcome:'ended'}).cases.every(c=>c.or
 const all=searchArchive().cases;assert.equal(all.length,68);
 const paged=Array.from({length:pageArchive(all).pages},(_,i)=>pageArchive(all,i).items).flat();
 assert.deepEqual(paged.map(c=>c.id),all.map(c=>c.id));
-assert.equal(pageArchive([],99).page,0);assert.equal(pageArchive(all,99).items.length,5);
+assert.equal(pageArchive([],99).page,0);assert.equal(pageArchive(all,99).items.length,8);
 setLanguage('en');assert.equal(t('Buscar misión o empresa'),'Search mission or company');assert.equal(t('↑ Volver al archivo'),'↑ Back to archive');setLanguage('es');
 console.log('PASS: 68 documentary cases, 9 separate company entries, bilingual data, source URLs, accent and alias search, outcome filters, overlap and pagination.');
 
@@ -150,3 +150,10 @@ assert.equal(testReview.rows.find(r=>r.threshold===4).tp,1);assert.equal(testRev
 assert.equal(detectorThresholdReview([{i:0,z:null}],[[0,0]],4),null);assert.equal(detectorThresholdReview([{i:0,z:3}],[],4),null);assert.equal(detectorThresholdReview([],[[0,0]],4),null);
 setLanguage('en');assert.equal(t('Mesa de investigación'),'Research desk');assert.equal(t('Solo guardados'),'Saved only');setLanguage('es');
 console.log('PASS: local collection sanitization, alphabetical/chronological sorting, documentary comparison, threshold review counts and bilingual labels.');
+
+import {officialMissionMedia,missionStudyBranches} from './mission-study.mjs';
+assert.equal(pageArchive(archiveCases).items.length,15);assert.equal(pageArchive(archiveCases).pages,5);
+for(const m of archiveCases){assert.equal(missionStudyBranches(m).length,3);assert(m.events.length>=3);for(const e of m.events)if(e.source)assert(m.sources.some(s=>s[1]===e.source));}
+assert.equal(archiveCases.find(m=>m.id==='starship-flight-14').events.length,4);assert(archiveCases.find(m=>m.id==='starliner-cft').events.length>=6);
+for(const [id,items] of Object.entries(officialMissionMedia)){assert(archiveCases.some(m=>m.id===id));for(const media of items){assert(media.url.startsWith('https://'));if(media.asset)assert(media.asset.startsWith('https://assets.science.nasa.gov/'));}}
+console.log('PASS: 15 dossiers per page, 68 three-branch studies, primary-source timeline additions and official audiovisual metadata.');

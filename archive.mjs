@@ -1,4 +1,5 @@
 import {missions} from './missions.mjs';
+import {enrichMissionStudy} from './mission-study.mjs';
 import {incidentCases} from './incident-cases.mjs';
 import {chihuahuaCompanies} from './chihuahua-companies.mjs';
 
@@ -11,7 +12,7 @@ const legacyMetadata={
  sentinel:{organization:'esa',incidentDate:'2021-12-23',aliases:['Copernicus','Sentinel 1B']},
  intelsat:{organization:'other',incidentDate:'2024-10-19',aliases:['IS-33e','Intelsat 33e']}
 };
-export const archiveCases=[...missions.map(m=>({...m,...legacyMetadata[m.id],illustration:'model'})),...incidentCases];
+export const archiveCases=[...missions.map(m=>({...m,...legacyMetadata[m.id],illustration:'model'})),...incidentCases].map(enrichMissionStudy);
 export const archiveGroups=['all','nasa','spacex','blueorigin','esa','other','chihuahua'];
 export const archiveOutcomes=['all','partial','recovered','ended','anomaly'];
 export function normalizeArchiveText(value){
@@ -34,7 +35,7 @@ export function searchArchive({query='',group='all',outcome='all'}={}){
  const local=group==='all'||group==='chihuahua'?chihuahuaCompanies.filter(c=>matchesRecord([c.name,c.location,c.aliases,c.programs,'Chihuahua Mexico',c.summary],query)):[];
  return {cases:matched,companies:local};
 }
-export const archivePageSize=9;
+export const archivePageSize=15;
 export function pageArchive(items,page=0,size=archivePageSize){
  const pages=Math.max(1,Math.ceil(items.length/size)),index=Math.max(0,Math.min(pages-1,Math.floor(Number.isFinite(page)?page:0)));
  return {items:items.slice(index*size,(index+1)*size),page:index,pages,total:items.length};

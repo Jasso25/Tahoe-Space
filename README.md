@@ -103,3 +103,9 @@ Build the standalone version with `node build-offline.mjs Tahoe-Space-v0.9.html`
 The archive opens as a catalog instead of automatically loading an unrelated case. A short introduction explains the documentary scope, while two internal views separate mission dossiers from the independently sourced Chihuahua company directory. Search and organization filters stay prominent; result, sorting and saved-case filters are available under More filters. Selecting a case opens a dedicated detail view with a return action, source-linked evidence, chronology, illustration, local collection controls and downloadable dossier. No scientific content is removed. Cross-section sequential lesson buttons have been removed; the satellite academy's local Learn more control and within-catalog pagination remain.
 
 Build with `node build-offline.mjs Tahoe-Space-v0.10.html`.
+
+## v0.11 — Audiovisual archives and expanded historical analysis
+
+The catalog now displays 15 dossiers per page (five columns by three rows on large displays, fewer columns on smaller displays). Every dossier has a chronological event sequence and three analytic branches: objectives and scope, documentary evidence and results, and limits and learning. Additional primary-source milestones have been added for specific cases. Official audiovisual references specify whether the material is a webcast, actual context, an overview, or a later visualization. Selected NASA SVS visual/archival files can be streamed on demand through native controls; the rest link to the verified publisher's video page rather than copying its media. Unverified videos are never fabricated. The page and analysis remain usable offline; external media needs internet access. The illustrative viewer remains optional. Neither footage nor the branching layout proves a physical cause.
+
+Build with `node build-offline.mjs Tahoe-Space-v0.11.html`.

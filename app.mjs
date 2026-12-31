@@ -1,4 +1,5 @@
 import {t,getLanguage,setLanguage,translateStatic,localize} from './i18n.mjs';
+import {officialMissionMedia,missionStudyBranches} from './mission-study.mjs';
 import {archiveCases,searchArchive,pageArchive,archivePageSize,normalizeArchiveText} from './archive.mjs';
 import {createResearchDesk,orderedArchive,detectorThresholdReview} from './research-desk.mjs';
 import {renderSatelliteAcademy,satelliteGuideSections,satelliteGuideModels} from './satellite-guide.mjs';
@@ -10,7 +11,7 @@ let mode='home',dataset=null,imported=null,report=null;
 let expert=false;
 let active=null,selected=-1,playing=null,chartProjection=null,cursor=null;
 const viewer=createViewer($('spacecraft'));
-let missionId='smap',missionStep=0,archiveGroup='all',archivePage=0,missionView='catalog',archiveTab='cases';
+let missionId='smap',missionStep=0,archiveGroup='all',archivePage=0,missionView='catalog',archiveTab='cases',visualRevealed=false,mediaRenderKey='';
 let academyOpen=false,academySection='principles';
 const researchDesk=createResearchDesk(archiveCases,{onOpen:id=>openArchiveCase(id),onChange:()=>render()});
 const observableColors={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f',sensor:'#d7a6ff'};
@@ -54,9 +55,9 @@ function missionCardIcon(id){
 }
 function sourceAnchor(title,url){const a=node('a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function updateDashboard(){set('homeCaseCount',archiveCases.length);set('homeModelCount',satelliteGuideModels.length);set('homeSavedCount',researchDesk.savedIds().length);set('homeNoteCount',notes.length);}
-function showCaseDetail(id){if(!archiveCases.some(c=>c.id===id))return;missionId=id;missionStep=0;missionView='detail';viewer.reset();changeMode('missions');$('detailTitle').focus({preventScroll:true});$('missionDetailHeader').scrollIntoView({block:'start',behavior:'smooth'});}
+function showCaseDetail(id){if(!archiveCases.some(c=>c.id===id))return;missionId=id;missionStep=0;visualRevealed=false;mediaRenderKey='';missionView='detail';viewer.reset();changeMode('missions');$('detailTitle').focus({preventScroll:true});$('missionDetailHeader').scrollIntoView({block:'start',behavior:'smooth'});}
 function openArchiveCase(id){if(!archiveCases.some(c=>c.id===id))return;archiveGroup='all';archiveTab='cases';$('missionSearch').value='';$('archiveOutcome').value='all';$('savedOnly').checked=false;$('archiveSort').value='recent';const index=orderedArchive(searchArchive().cases).findIndex(c=>c.id===id);archivePage=Math.max(0,Math.floor(index/archivePageSize));showCaseDetail(id);}
-function showMissionCatalog(tab=archiveTab){missionView='catalog';archiveTab=tab;changeMode('missions');$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
+function showMissionCatalog(tab=archiveTab){clearMissionMedia();missionView='catalog';archiveTab=tab;changeMode('missions');$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
 function updateArchiveFilters(resetPage=true){if(resetPage)archivePage=0;render();}
 $('missionSearch').addEventListener('input',()=>updateArchiveFilters());
 $('archiveOutcome').addEventListener('change',()=>updateArchiveFilters());
@@ -96,7 +97,10 @@ function renderMissions(){
  set('detailMeta',m.agency+' · '+m.incidentDate+' · '+t(outcomes[m.severity]||'Incidente documentado'));set('detailTitle',m.name);set('detailIncident',localize(m.incident));
  const saved=researchDesk.has(m.id);$('saveMission').setAttribute('aria-pressed',String(saved));set('saveMission',saved?'Quitar guardado':'Guardar expediente');set('missionSaveStatus','');
  if(missionStep>=m.events.length)missionStep=0;
- $('missionSteps').replaceChildren(...m.events.map((ev,i)=>{const b=node('button',undefined,'mission-step');b.type='button';b.dataset.step=i;b.setAttribute('aria-pressed',String(i===missionStep));b.append(node('small',ev.date),node('span',localize(ev.title)));b.addEventListener('click',()=>{missionStep=i;renderMissionStep();});return b;}));
+ set('timelineCount',String(m.events.length)+' '+t('hitos documentados'));
+ $('missionSteps').replaceChildren(...m.events.map((ev,i)=>{const b=node('button',undefined,'mission-step');b.type='button';b.dataset.step=i;b.dataset.state=ev.state;b.setAttribute('aria-pressed',String(i===missionStep));const info=node('span',undefined,'timeline-event');info.append(node('small',ev.date),node('strong',localize(ev.title)),node('span',localize(ev.detail),'timeline-description'),node('span',incidentLabels[ev.state]??'Etapa documentada','timeline-state'));b.append(node('span',String(i+1).padStart(2,'0'),'timeline-number'),info);b.addEventListener('click',()=>{missionStep=i;renderMissionStep();});return b;}));
+ $('missionBranches').replaceChildren(...missionStudyBranches(m).map(branch=>{const section=node('section',undefined,'study-branch');section.dataset.branch=branch.key;section.append(node('h4',branch.title));for(const [label,value] of branch.fields){if(!value)continue;const d=node('div',undefined,'study-field');d.append(node('span',label,'label'),node('p',localize(value)));section.append(d);}return section;}));
+ renderOfficialMedia(m);
  set('missionAgency',m.agency);set('missionIncident','Contexto de la misión');set('missionPurpose',localize(m.purpose));set('missionSubsystem',localize(m.subsystem));set('missionEvidence',localize(m.evidence));set('missionOutcome',localize(m.outcome));set('missionLimits',localize(m.limits));set('missionQuestion',localize(m.question));set('missionAnswer',localize(m.answer));
  $('missionSources').replaceChildren(...m.sources.map(([title,url])=>sourceAnchor(title,url)));
  $('missionRelated').hidden=!m.relatedOrganizations?.length;
@@ -108,12 +112,29 @@ function renderMissions(){
  for(const id of ['rotateLeft','rotateRight','resetView','dragHint'])$(id).hidden=!model;
  $('export').disabled=false;renderMissionStep();
 }
+const mediaTypes={replay:'Retransmisión oficial', 'replay-page':'Página oficial de la transmisión', documentary:'Documental oficial', visualization:'Visualización oficial (no es grabación del fallo)', launch:'Grabación del lanzamiento (no del incidente)', context:'Material contextual (no del incidente)', overview:'Resumen de misión (no del incidente)', 'incident-context':'Material relacionado con el incidente (no necesariamente lo muestra)'};
+function stopMissionPlayers(){for(const v of $('mediaList').querySelectorAll('video')){v.pause();v.removeAttribute('src');v.load();}}
+function clearMissionMedia(){if(!$('missionMedia'))return;stopMissionPlayers();$('missionMedia').hidden=true;$('mediaList').replaceChildren();mediaRenderKey='';}
+function renderOfficialMedia(m){
+ const entries=officialMissionMedia[m.id]??[];const key=m.id+'|'+getLanguage();$('missionMedia').hidden=false;
+ if(mediaRenderKey!==key){stopMissionPlayers();mediaRenderKey=key;$('mediaList').replaceChildren();
+ set('mediaDescription',entries.length?'Material publicado por la organización responsable. El video puede ilustrar la misión sin mostrar el incidente.':'Aún no hemos verificado un video oficial de este expediente. Consulta sus fuentes documentales; no se sustituye por grabaciones de otra misión.');
+ for(const media of [...entries].sort((a,b)=>Number(!!b.asset)-Number(!!a.asset))){
+  const card=node('article',undefined,'official-media-card');card.append(node('span',mediaTypes[media.kind],'media-kind'),node('h4',media.title),node('p',media.publisher,'media-credit'));
+  if(media.asset){const player=node('div',undefined,'official-player');const play=node('button','Reproducir video oficial','button primary');play.type='button';play.addEventListener('click',()=>{const v=document.createElement('video');v.controls=true;v.preload='none';v.playsInline=true;v.src=media.asset;v.setAttribute('aria-label',media.title);v.addEventListener('error',()=>{player.replaceChildren(node('p','No se pudo reproducir aquí. Abre la fuente oficial.'));});player.replaceChildren(v);v.play().catch(()=>{});});player.append(play);card.append(player);}
+  const link=sourceAnchor(media.asset?'Abrir fuente audiovisual':media.kind==='replay-page'?'Ver transmisión en la página oficial':'Ver video en su fuente oficial',media.url);link.className='official-media-link';if(!media.asset){const preview=node('div',undefined,'external-media-preview');const icon=node('span','▷','media-play-icon');icon.setAttribute('aria-hidden','true');preview.append(icon,link,node('small','Se abre en el sitio del proveedor.'));card.append(preview);}else card.append(link);$('mediaList').append(card);
+ }
+ if(!entries.length){const p=node('p','Sin video oficial verificado','media-unavailable');$('mediaList').append(p);for(const [title,url] of m.sources.slice(0,2))$('mediaList').append(sourceAnchor(title,url));}
+ }
+ $('scene').hidden=!visualRevealed;$('toggleMissionVisual').setAttribute('aria-expanded',String(visualRevealed));set('toggleMissionVisual',visualRevealed?'Ocultar representación documental':'Ver representación documental');
+}
+$('toggleMissionVisual').addEventListener('click',()=>{visualRevealed=!visualRevealed;const m=currentMission();if(m)renderOfficialMedia(m);});
 function renderMissionStep(){
  const m=currentMission();if(!m)return;const ev=m.events[missionStep];
  document.querySelectorAll('.mission-step').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===missionStep)));
- $('missionStatus').dataset.state=ev.state;set('missionStatus',incidentLabels[ev.state]);set('missionStepDetail',localize(ev.detail));
+ $('missionStatus').dataset.state=ev.state;set('missionStatus',incidentLabels[ev.state]);set('missionStepDetail',localize(ev.title)+' · '+localize(ev.detail));$('missionEventSource').replaceChildren();if(ev.source){$('missionEventSource').append(sourceAnchor('Fuente de este hito',ev.source));}else{$('missionEventSource').append(node('p','Consulta las fuentes del expediente para revisar este hito.'));}
  viewer.update({mode:'missions',state:{kind:ev.state},model:null,missionId:m.id,documentary:m.illustration!=='model'});
- report={mode:'missions',mission:m.id,agency:m.agency,selectedEvent:ev,documentaryCase:m,limitations:'Historical documentary summary; not measured telemetry or a fault reconstruction.'};
+ report={mode:'missions',mission:m.id,agency:m.agency,selectedEvent:ev,documentaryCase:m,officialMedia:officialMissionMedia[m.id]??[],analysisBranches:missionStudyBranches(m),limitations:'Historical documentary summary; not measured telemetry or a fault reconstruction.'};
 }
 function choosePart(id){
  const part=anatomyParts.find(p=>p.id===id);if(!part)return;
@@ -140,6 +161,7 @@ function toggleAcademy(open){
 $('academyClose').addEventListener('click',()=>toggleAcademy(false));
 document.querySelectorAll('.academy-tab').forEach(b=>b.addEventListener('click',()=>{if(satelliteGuideSections.includes(b.dataset.academy)){academySection=b.dataset.academy;updateAcademy();}}));
 function lesson(){
+ if(mode!=='missions'||missionView!=='detail'){clearMissionMedia();$('scene').hidden=false;}
  document.body.dataset.mode=mode;const home=mode==='home',desk=mode==='compare';$('homeDashboard').hidden=!home;$('homeHero').hidden=!home;$('researchDesk').hidden=!desk;$('archiveWorkspace').hidden=home||desk;$('levelRow').hidden=home||desk;set('sceneCaption','VISUALIZACIÓN CONCEPTUAL');$('dragHint').hidden=false;
  const headings={home:'Centro de exploración',anatomy:'Aula espacial',missions:'Misiones reales',real:'Observatorio de datos',simulation:'Laboratorio térmico',sensor:'Laboratorio de señales',import:'Telemetría propia',compare:'Mesa de investigación'};set('workspaceHeading',headings[mode]||headings.home);
  const anatomy=mode==='anatomy',sim=mode==='simulation',real=mode==='real',archive=mode==='missions',sensor=mode==='sensor';

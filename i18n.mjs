@@ -1,4 +1,40 @@
 const translations=new Map(`
+Se abre en el sitio del proveedor.	Opens on the publisher’s website.
+MATERIAL AUDIOVISUAL OFICIAL	OFFICIAL AUDIOVISUAL MATERIAL
+Video de la misión	Mission video
+Material publicado por la organización responsable. El video puede ilustrar la misión sin mostrar el incidente.	Material published by the responsible organization. The video may illustrate the mission without showing the incident.
+Aún no hemos verificado un video oficial de este expediente. Consulta sus fuentes documentales; no se sustituye por grabaciones de otra misión.	An official video has not yet been verified for this dossier. Refer to the documentary sources; footage from a different mission is not substituted.
+Sin video oficial verificado	No verified official video
+Retransmisión oficial	Official replay
+Página oficial de la transmisión	Official webcast page
+Documental oficial	Official documentary
+Visualización oficial (no es grabación del fallo)	Official visualization (not footage of the failure)
+Grabación del lanzamiento (no del incidente)	Launch footage (not the incident)
+Material contextual (no del incidente)	Contextual material (not the incident)
+Resumen de misión (no del incidente)	Mission overview (not the incident)
+Material relacionado con el incidente (no necesariamente lo muestra)	Material related to the incident (does not necessarily show it)
+Reproducir video oficial	Play official video
+No se pudo reproducir aquí. Abre la fuente oficial.	Could not play here. Open the official source.
+Abrir fuente audiovisual	Open audiovisual source
+Ver transmisión en la página oficial	Watch webcast on official page
+Ver video en su fuente oficial	Watch video on official source
+Ver representación documental	View documentary illustration
+Ocultar representación documental	Hide documentary illustration
+Reconstrucción documental	Documentary timeline
+Lee los hitos en orden y selecciona uno para identificar la evidencia de esa etapa. Si varios comparten fecha, no se infiere una hora exacta.	Read milestones in order and select one to identify the evidence for that stage. If several share a date, no exact time is inferred.
+hitos documentados	documented milestones
+Ramas del análisis	Analysis branches
+Relaciona objetivo, resultado y límites de la evidencia. Estas ramas no establecen relaciones causales por sí solas.	Relate objectives, outcomes and evidence limits. These branches do not establish causal relationships by themselves.
+Objetivos y alcance	Objectives and scope
+Objetivo inicial	Initial objective
+Tipo de misión	Mission type
+Evidencia y resultados	Evidence and outcomes
+Sistema o aspecto afectado	Affected system or aspect
+Límites y aprendizaje	Limits and learning
+Qué no demuestra el expediente	What the dossier does not establish
+Aprendizaje del caso	Lessons from the case
+Fuente de este hito	Source for this milestone
+Consulta las fuentes del expediente para revisar este hito.	Consult dossier sources to review this milestone.
 Investiga incidentes de misiones espaciales civiles: qué ocurrió, sus resultados y las fuentes que los documentan. Abre un expediente para consultar su cronología.	Investigate incidents in civilian space missions: what happened, their outcomes, and the sources that document them. Open a dossier to view its chronology.
 Resumen del expediente	Dossier overview
 Contexto de la misión	Mission context
