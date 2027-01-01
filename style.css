@@ -762,3 +762,32 @@ body[data-mode=anatomy] #investigation{margin:34px 0 15px}body[data-mode=anatomy
 .explore-search{grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;min-width:0;flex:0 1 500px}
 .explore-search input{min-width:0;max-width:none}
 .explore-photo-detail figcaption{justify-content:flex-start}
+
+/* v0.22 — remove decorative inventory counts everywhere. Scientific measurements remain visible. */
+.dashboard-metrics,.explore-count,.valley-metrics,#noteCount,#savedCount,#localCount,#missionCount,#timelineCount,#activeFilterCount,.mission-position,#archivePageLabel,.catalog-switch span[id$="Total"]{display:none!important}
+.explore-intro,.valley-intro{grid-template-columns:1fr}
+#archiveResults,#scienceSubjectProgress,#scienceLessonCount,#scienceProgress,.valley-count,.explore-result{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;clip-path:inset(50%)!important;border:0!important}
+.catalog-results-row{justify-content:flex-end}
+.archive-pages{justify-content:space-between}
+.science-progress{min-width:170px}
+.explore-category small{display:none!important}
+.explore-categories{gap:clamp(10px,1.5vw,24px)}
+.explore-explain{padding:9px 0;margin:0 0 13px;color:var(--x-muted);font-size:13px;line-height:1.5}
+.explore-card.explore-text-card{display:block;padding:14px 2px 16px;min-height:134px;border-top:1px solid var(--x-line)}
+.explore-card.explore-text-card .explore-card-copy{padding:0}
+.explore-card.explore-text-card .explore-card-copy strong{font-size:21px}
+.explore-card.explore-text-card .explore-open{padding-top:4px}
+.explore-page-controls{display:flex;gap:15px;justify-content:space-between;align-items:center;margin-top:24px;padding:15px 0;border-top:1px solid var(--x-line)}
+.explore-page-controls button{background:none;border:0;border-bottom:1px solid #516276;border-radius:0;padding:8px 0;color:#c4d9ee;cursor:pointer;font:400 14px 'Tahoe Inter',sans-serif}
+.explore-page-controls button:disabled{opacity:.35;cursor:not-allowed}
+.explore-detail-head.no-photo{grid-template-columns:1fr;gap:14px}
+.explore-no-photo{max-width:760px;padding:14px 0;color:var(--x-muted);border-top:1px solid var(--x-line);font-size:13px}
+.explore-cinema-banner{border-block:1px solid #455168;margin:8px 0 18px;padding:13px 0;color:#c8d9ec;font-size:13px;letter-spacing:.01em}
+.explore-cinema-facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0 0}
+.explore-cinema-facts section{border-bottom:1px solid var(--x-line);padding:12px 0 20px}
+.explore-cinema-facts h3{font-size:21px;font-weight:400;margin:0 0 9px;color:#d8e6f5}.explore-cinema-facts p{color:#b6c2d0;font-size:15px;line-height:1.65;margin:0}
+.explore-film{font-size:14px;color:#b9d4ee;margin:7px 0}
+@media(max-width:600px){.explore-categories{gap:0 13px}.explore-cinema-facts{grid-template-columns:1fr;gap:4px}.explore-card.explore-text-card{min-height:0;padding:13px 0}.explore-cinema-banner{font-size:12px}}
+/* Keep complete square/portrait subjects inside wide gallery image windows. */
+.explore-photo:not(.explore-photo-detail){display:block}
+.explore-photo:not(.explore-photo-detail) img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}

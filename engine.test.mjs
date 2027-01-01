@@ -241,23 +241,27 @@ assert.equal(findValleyCompanies('no matches').length,0);
 assert(valleyRegionalSources.every(s=>s.url.startsWith('https://')));
 console.log('PASS: 20 bilingual Chihuahua profiles, documentary status distinctions, primary sources, aliases and related mission references.');
 
-// Photo library: real, source-attributed records, scoped development milestones and safe educational descriptions.
+// Expanded civil library: genuine source-backed items, category separation and no invented development data.
 const {exploreItems,exploreCategories}=await import('./explore-data.mjs');
 const {findExploreItems}=await import('./explore.mjs');
-assert.equal(exploreItems.length,20);
-assert.equal(new Set(exploreItems.map(x=>x.id)).size,20);
-assert.equal(Object.keys(exploreCategories).length,4);
+assert.equal(exploreItems.length,500);
+assert.equal(new Set(exploreItems.map(x=>x.id)).size,500);
+assert.equal(Object.keys(exploreCategories).length,6);
 for(const item of exploreItems){
  for(const field of ['name','tag','summary','how','use','cadence','period','development'])assert(item[field].es&&item[field].en,item.id+' '+field);
- assert(item.photo.credit&&item.photo.caption.es&&item.photo.caption.en&&item.photo.source.startsWith('https://')&&item.photo.policy.startsWith('https://'));
- assert(item.sources.length&&item.sources.every(s=>s.url.startsWith('https://')));
- assert(item.related.every(id=>archiveCases.some(m=>m.id===id)));
+ if(item.photo){
+  assert(item.photo.credit&&item.photo.caption.es&&item.photo.caption.en&&item.photo.source.startsWith('https://'));
+  assert(item.photo.illustration||item.photo.policy?.startsWith('https://'));
+ }
+ assert(item.sources.length&&item.sources.every(s=>s.url.startsWith('https://')),item.id);
+ assert(item.related.every(id=>archiveCases.some(m=>m.id===id)),item.id);
+ if(item.category==='cinema')for(const field of ['film','fictionSpecs','feasibility'])assert(item[field].es&&item[field].en,item.id+' '+field);
 }
-assert.equal(findExploreItems('','launcher').length,5);
-assert.equal(findExploreItems('','satellite').length,6);
-assert.equal(findExploreItems('','robotics').length,6);
-assert.equal(findExploreItems('','systems').length,3);
+const expected={satellite:162,launcher:26,suits:38,robotics:94,systems:143,cinema:37};
+for(const [cat,count] of Object.entries(expected))assert.equal(findExploreItems('',cat).length,count,cat);
 assert(findExploreItems('James Webb').some(c=>c.id==='webb'));
+assert(findExploreItems('TARS','cinema').some(c=>c.id==='cinema-tars'));
+assert(findExploreItems('Hail Mary','cinema').some(c=>c.id==='cinema-hail-mary'));
 assert(findExploreItems('energía').some(c=>c.id==='irosa'));
 assert.equal(findExploreItems('unmatched-xyz').length,0);
-console.log('PASS: 20 bilingual real-photo aerospace profiles, 4 categories, scoped development and cadence, source credits and archive links.');
+console.log('PASS: 500 unique bilingual profiles, 6 categories, attributed sources, fictional specifications vs feasibility, photo metadata.');
