@@ -710,3 +710,21 @@ body[data-mode=valley] #investigation{margin:30px 0 12px}body[data-mode=valley] 
 .brand-emblem img{filter:brightness(1.4)}
 @media(max-width:600px){.brand-emblem{flex-basis:38px;width:38px;height:38px}}
 @media(max-width:350px){.brand-emblem{flex-basis:31px;width:31px;height:31px}}
+
+/* v0.19 — constrained emblem, quiet header, science subnavigation */
+.topbar .brand{gap:8px}
+.topbar .brand-emblem{width:32px;height:32px;flex:0 0 32px;overflow:hidden;border-radius:50%}
+.topbar .brand-emblem img{width:32px;height:32px;max-width:32px;max-height:32px;object-fit:contain;transform:scale(1.5)}
+.settings-menu #settingsToggle{border:0;background:transparent;box-shadow:none;width:40px;height:40px;min-height:40px;padding:9px}
+.settings-menu #settingsToggle:hover{color:#c3d5ea;background:#ffffff08}
+.settings-menu #settingsToggle[aria-expanded=true]{color:#b9d8fa}
+.science-navigation{display:flex;align-items:center;gap:24px;border-bottom:1px solid #303841;padding:0 0 12px;margin:0 0 18px;font:400 14px/1.4 'Tahoe Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;position:relative}
+.science-navigation>button,.science-labs-nav>summary{color:#a7b5c3;background:none;border:0;border-bottom:1px solid transparent;padding:8px 0;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.science-navigation>button[aria-pressed=true],.science-labs-nav.active>summary{color:#edf3f8;border-bottom-color:#bad2e7}
+.science-navigation button:hover,.science-labs-nav>summary:hover{color:white}
+.science-labs-nav{position:relative;margin:0}.science-labs-nav summary{list-style:none}.science-labs-nav summary::-webkit-details-marker{display:none}.science-labs-nav summary svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.5;fill:none}.science-labs-nav[open] summary svg{transform:rotate(180deg)}
+.science-labs-menu{position:absolute;top:100%;left:0;z-index:22;min-width:265px;padding:8px;background:#080e16;border:1px solid #344151;box-shadow:0 12px 30px #000b}
+.science-labs-menu button{display:block;text-align:left;border:0;border-bottom:1px solid #26313d;background:transparent;color:#e8f0fa;padding:12px;width:100%;cursor:pointer}
+.science-labs-menu button:last-child{border-bottom:0}.science-labs-menu button:hover,.science-labs-menu button[aria-pressed=true]{background:#122033}.science-labs-menu strong,.science-labs-menu small{display:block;font-weight:400}.science-labs-menu small{font-size:12px;color:#9babbc;margin-top:4px}
+@media(max-width:600px){.topbar .brand{gap:5px}.science-navigation{gap:16px;font-size:13px}.science-labs-menu{left:auto;right:0;min-width:min(260px,calc(100vw - 36px))}.settings-menu #settingsToggle{width:38px;height:38px;min-height:38px}}
+@media(max-width:600px){.science-labs-nav{position:static}.science-labs-menu{left:0;right:auto}}
