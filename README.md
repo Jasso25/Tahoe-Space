@@ -178,3 +178,7 @@ The approved Tahoe Space emblem is embedded as a compact local WebP in the heade
 ## v0.19 — Simplified navigation
 
 The header logo is constrained to 32 CSS pixels even when an old stylesheet is cached; the main stylesheet and application entry point use a versioned URL. Settings is a borderless gear. The notebook remains accessible from the home dashboard and global search, while the four existing experiments are grouped in the science subnavigation, which is also accessible within each laboratory. No data, lessons or laboratory methods were changed.
+
+## v0.20 — Header alignment and guest profile
+
+The navigation is aligned closer to the viewport edges. The satellite classroom tab is named Explore (Explorar), and the regional directory tab is Valley. A borderless profile icon opens a local guest panel with notebook and science shortcuts. No account creation, authentication, cloud storage, or personal data collection was added.
