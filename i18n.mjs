@@ -1,5 +1,12 @@
 const translations=new Map(`
-Sin sistemas operacionales · v0.20	No operational systems · v0.20
+Explorar	Explore
+Fichas con fotografías reales	Profiles with real photographs
+Descubre satélites, cohetes civiles, robots y componentes mediante fotografías y fichas documentales.	Discover satellites, civilian launch vehicles, robots and components through photos and documentary profiles.
+Abrir Explorar	Open Explore
+Explorar tecnología espacial	Explore space technology
+Tecnología aeroespacial	Aerospace technology
+
+Sin sistemas operacionales · v0.21	No operational systems · v0.21
 MÉXICO / INDUSTRIA AEROESPACIAL	MEXICO / AEROSPACE INDUSTRY
 Conoce las empresas, los programas civiles y la cadena industrial que conecta Chihuahua con la aviación mundial.	Discover the companies, civilian programs and industrial supply chain connecting Chihuahua to global aviation.
 Explorar Chihuahua ↗	Explore Chihuahua ↗
