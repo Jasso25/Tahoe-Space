@@ -182,3 +182,7 @@ The header logo is constrained to 32 CSS pixels even when an old stylesheet is c
 ## v0.20 — Header alignment and guest profile
 
 The navigation is aligned closer to the viewport edges. The satellite classroom tab is named Explore (Explorar), and the regional directory tab is Valley. A borderless profile icon opens a local guest panel with notebook and science shortcuts. No account creation, authentication, cloud storage, or personal data collection was added.
+
+## v0.21 — Explore: visual aerospace library
+
+Explore now presents 20 bilingual documentary profiles in four categories: six satellites and observatories, five historic and commercial civilian launch systems, six space robots/probes and three systems/components. The catalog is searchable and filterable; each profile shows a genuine photograph, original credit and image policy, conceptual function, civilian purpose, documented cadence (or no fixed cadence), scoped development milestones, and primary sources. Relevant documentary dossiers can be opened from a profile. The old conceptual 3D satellite viewer is no longer visible in Explore; laboratory and archive behavior is unchanged. WebP copies are resized, not creatively modified, and the full source and usage terms remain accessible. The locally bundled photos are not licensed under the Tahoe code license: refer to NASA, JPL and ESA media terms linked in each profile. All use is educational and independent; no endorsement or operational guidance is implied. The portable build embeds photos.
