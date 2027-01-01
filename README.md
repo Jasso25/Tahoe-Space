@@ -170,3 +170,7 @@ Run `node engine.test.mjs` to verify the 28 teaching notes, progress and resume 
 The home header now identifies Aerospace Valley Chihuahua, Mexico. A dedicated bilingual directory is available from the home dashboard, main navigation, global search and the local directory in Real Missions. It includes 20 requested company or brand profiles, searchable by company, civil program and specialty, with primary sources and status filters. The regional ecosystem is described with Chihuahua Aerospace Cluster and Mexican government sources. Historical brands, supplier relationships and unverified local presence are differentiated from documented local operations; the 20 entries are not a count of active facilities. The content does not attribute space mission failures to local suppliers. Corporate marks previously sourced are shown for documentary identification where appropriate; neutral nameplates are used when rights, currency or brand identity are unclear. No external asset request is made until the visitor opens an external source.
 
 Run `node engine.test.mjs` and `node build-offline.mjs Tahoe-Space-v0.17.html`.
+
+## v0.18 — Brand and settings
+
+The approved Tahoe Space emblem is embedded as a compact local WebP in the header on every screen. The settings button is icon-only, with translated accessible name and title; language selection behavior is unchanged.
