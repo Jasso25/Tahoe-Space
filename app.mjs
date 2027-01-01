@@ -10,7 +10,7 @@ import {createViewer,anatomyParts} from './viewer.mjs';
 import {sampleState,nearestSample} from './visual-state.mjs';
 import {scienceLessons,scienceSubjects} from './science-lessons.mjs';
 import {createScienceClassroom,findScienceLessons} from './science-classroom.mjs';
-import {createValleyWorkspace,findValleyCompanies} from './valley.mjs';
+import {createValleyWorkspace,findValleyCompanies} from './valley.mjs?v=0.25';
 import {exploreItems} from './explore-data.mjs?v=0.23';
 import {createExploreWorkspace,findExploreItems} from './explore.mjs?v=0.23';
 const $=id=>document.getElementById(id);

@@ -199,3 +199,8 @@ All 500 Explore profiles have a credited visual. The 434 previously unillustrate
 ## v0.24 — voluntary project support
 
 An optional, bilingual footer invites contributions to maintain the free educational project and improve its research resources. The public payment link supplied by the maintainer points to Mercado Pago's open-amount hosted checkout in MXN. Tahoe does not collect payment details, load payment scripts, manage subscriptions, track donors or restrict content; no payment is required to use the platform. Only the public checkout URL is in version control.
+
+
+## v0.25 — Chihuahua regional identity
+
+Valley displays the maintainer-provided “entrada de chihuahua.jpg” photograph beside the introduction (stacked under the text on phones). The supplied JPEG is preserved byte-for-byte; original photographer/source information was not supplied. It is not represented as an official or Tahoe-owned image, and is outside the code license. The directory, search and filters are unchanged.
