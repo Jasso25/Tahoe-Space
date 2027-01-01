@@ -249,9 +249,15 @@ assert.equal(new Set(exploreItems.map(x=>x.id)).size,500);
 assert.equal(Object.keys(exploreCategories).length,6);
 for(const item of exploreItems){
  for(const field of ['name','tag','summary','how','use','cadence','period','development'])assert(item[field].es&&item[field].en,item.id+' '+field);
+ assert(item.photo,item.id+' missing visual');
  if(item.photo){
   assert(item.photo.credit&&item.photo.caption.es&&item.photo.caption.en&&item.photo.source.startsWith('https://'));
   assert(item.photo.illustration||item.photo.policy?.startsWith('https://'));
+  for(const p of [item.photo,...(item.photo.secondary?[item.photo.secondary]:[])]){
+   assert(p.credit&&p.caption.es&&p.caption.en&&p.source.startsWith('https://'),item.id);
+   if(p.kind){assert(p.policy?.startsWith('https://'));assert(p.label.es&&p.label.en);}
+   assert((await import('node:fs')).existsSync(new URL('./explore-photos/'+(p.asset||item.id+'.webp'),import.meta.url)),item.id+' missing asset');
+  }
  }
  assert(item.sources.length&&item.sources.every(s=>s.url.startsWith('https://')),item.id);
  assert(item.related.every(id=>archiveCases.some(m=>m.id===id)),item.id);

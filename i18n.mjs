@@ -6,7 +6,7 @@ Abrir Explorar	Open Explore
 Explorar tecnología espacial	Explore space technology
 Tecnología aeroespacial	Aerospace technology
 
-Sin sistemas operacionales · v0.22	No operational systems · v0.22
+Sin sistemas operacionales · v0.23	No operational systems · v0.23
 MÉXICO / INDUSTRIA AEROESPACIAL	MEXICO / AEROSPACE INDUSTRY
 Conoce las empresas, los programas civiles y la cadena industrial que conecta Chihuahua con la aviación mundial.	Discover the companies, civilian programs and industrial supply chain connecting Chihuahua to global aviation.
 Explorar Chihuahua ↗	Explore Chihuahua ↗
