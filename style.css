@@ -810,3 +810,11 @@ body[data-mode=anatomy] #investigation{margin:34px 0 15px}body[data-mode=anatomy
 .support-action p{font-size:11px}
 @media(max-width:700px){.support-project{grid-template-columns:1fr;gap:18px;margin-top:32px;padding-top:24px}.support-link{width:min(100%,340px)}}
 @media(prefers-reduced-motion:reduce){.support-link{transition:none}}
+
+
+/* v0.25 — regional identity, using the provided entrance photograph. */
+.valley-intro{grid-template-columns:minmax(0,1fr) minmax(240px,32%);gap:clamp(24px,4vw,68px);align-items:center}
+.valley-landmark{margin:0;min-width:0;justify-self:end;width:100%;max-width:385px}
+.valley-landmark img{display:block;width:100%;height:auto;aspect-ratio:678/452;object-fit:contain;border:1px solid #303841;background:#090e15}
+.valley-landmark figcaption{margin-top:7px;color:#a9b5c1;font:400 10px/1.45 'Tahoe Inter',sans-serif;letter-spacing:.035em;text-align:right}
+@media(max-width:760px){.valley-intro{grid-template-columns:1fr;gap:17px}.valley-landmark{width:100%;max-width:385px;justify-self:start}.valley-landmark figcaption{text-align:left}}
