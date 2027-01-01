@@ -48,12 +48,12 @@ function graph(points,{baseline=null,thresholds=[],labels=[],detections=[],compa
  cursor={line:el('line',{x1:0,y1:T,x2:0,y2:H-B,stroke:'#a9bdde','stroke-dasharray':'3 4','stroke-width':1.5,opacity:0}),dot:el('circle',{cx:0,cy:0,r:5,fill:'#75b6ff',stroke:'#07101d','stroke-width':2,opacity:0})};chartProjection={x,y,L,R,W,minX,maxX};
 }
 function setupLanguage(){
- translateStatic(document);
+ translateStatic(document);updateHeaderLanguage();
  $('language').value=getLanguage();
  $('settingsToggle').addEventListener('click',()=>{const show=$('settingsDropdown').hidden;$('settingsDropdown').hidden=!show;$('settingsToggle').setAttribute('aria-expanded',String(show));if(show)$('language').focus();});
  document.addEventListener('click',e=>{if(!e.target.closest('.settings-menu')){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDropdown').hidden){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();}});
- $('language').addEventListener('change',()=>{stopPlayback();setLanguage($('language').value);translateStatic(document);$('language').value=getLanguage();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();set('levelDescription',expert?'Método, parámetros, métricas y exportación.':'Explicaciones sencillas; parámetros de referencia.');for(const part of anatomyParts){const b=document.querySelector('.part-button[data-part="'+part.id+'"]');if(b)b.textContent=t(part.title);}lesson();render();renderNotes();updateMotionControl();set('noteStatus','');});
+ $('language').addEventListener('change',()=>{stopPlayback();setLanguage($('language').value);translateStatic(document);updateHeaderLanguage();$('language').value=getLanguage();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();set('levelDescription',expert?'Método, parámetros, métricas y exportación.':'Explicaciones sencillas; parámetros de referencia.');for(const part of anatomyParts){const b=document.querySelector('.part-button[data-part="'+part.id+'"]');if(b)b.textContent=t(part.title);}lesson();render();renderNotes();updateMotionControl();set('noteStatus','');});
 }
 const incidentLabels={normal:'Etapa documentada',incident:'Incidente documentado',partial:'Capacidad parcial',recovered:'Ciencia recuperada',ended:'Misión finalizada'};
 function currentMission(){return missionView==='detail'?archiveCases.find(m=>m.id===missionId)||null:null;}
@@ -341,7 +341,15 @@ function render(){
 }
 const narrowNav=window.matchMedia('(max-width: 1180px)');
 function setMobileNavigation(open){const show=open&&narrowNav.matches;$('mainNav').classList.toggle('mobile-open',show);$('menuToggle').setAttribute('aria-expanded',String(show));}
-function closeNavigation(){$('scienceLabs').open=false;setMobileNavigation(false);}
+function setProfileMenu(open){$('profileDropdown').hidden=!open;$('profileToggle').setAttribute('aria-expanded',String(open));}
+function closeNavigation(){$('scienceLabs').open=false;setMobileNavigation(false);setProfileMenu(false);}
+function updateHeaderLanguage(){
+ const en=getLanguage()==='en',profile=en?'Profile':'Perfil';
+ $('navExplore').textContent=en?'Explore':'Explorar';$('profileToggle').setAttribute('aria-label',profile);$('profileToggle').title=profile;
+ $('profileTitle').textContent=profile;$('profileGuest').textContent=en?'Guest mode':'Modo invitado';
+ $('profileExplanation').textContent=en?'Accounts are not available yet. Your notes and progress are stored in this browser.':'Aún no hay cuentas. Tus notas y progreso se guardan en este navegador.';
+}
+$('profileToggle').addEventListener('click',()=>{const open=$('profileDropdown').hidden;closeNavigation();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');setProfileMenu(open);if(open)$('profileNotebook').focus();});
 function updateNavSelection(){
  const lab=['real','simulation','sensor','import'].includes(mode),inScience=mode==='science'||lab;
  const mainScience=document.querySelector('#mainNav [data-mode="science"]');
@@ -350,20 +358,20 @@ function updateNavSelection(){
  $('scienceLabs').classList.toggle('active',lab);
  for(const b of $('scienceLabs').querySelectorAll('[data-launch-mode]'))b.setAttribute('aria-pressed',String(b.dataset.launchMode===mode));
 }
-$('menuToggle').addEventListener('click',()=>{const next=$('menuToggle').getAttribute('aria-expanded')!=='true';if(next){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');setMobileNavigation(true);}else closeNavigation();});
+$('menuToggle').addEventListener('click',()=>{const next=$('menuToggle').getAttribute('aria-expanded')!=='true';if(next){setProfileMenu(false);$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');setMobileNavigation(true);}else closeNavigation();});
 narrowNav.addEventListener('change',closeNavigation);
-document.addEventListener('click',e=>{if(!e.target.closest('#scienceLabs'))$('scienceLabs').open=false;if(!e.target.closest('#mainNav,#menuToggle'))setMobileNavigation(false);});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('scienceLabs').open){$('scienceLabs').open=false;$('scienceLabs').querySelector('summary').focus();}else if($('menuToggle').getAttribute('aria-expanded')==='true'){closeNavigation();$('menuToggle').focus();}});
+document.addEventListener('click',e=>{if(!e.target.closest('.profile-menu'))setProfileMenu(false);if(!e.target.closest('#scienceLabs'))$('scienceLabs').open=false;if(!e.target.closest('#mainNav,#menuToggle'))setMobileNavigation(false);});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('profileDropdown').hidden){setProfileMenu(false);$('profileToggle').focus();}else if($('scienceLabs').open){$('scienceLabs').open=false;$('scienceLabs').querySelector('summary').focus();}else if($('menuToggle').getAttribute('aria-expanded')==='true'){closeNavigation();$('menuToggle').focus();}});
 $('settingsToggle').addEventListener('click',closeNavigation);
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>launchMode(b.dataset.mode)));
 document.querySelectorAll('[data-launch-mode]').forEach(b=>b.addEventListener('click',()=>launchMode(b.dataset.launchMode)));
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();launchMode('home');});
 function openNotebook(){closeNavigation();$('notebook').hidden=false;$('notebook').scrollIntoView({block:'start',behavior:'smooth'});$('noteInput').focus({preventScroll:true});}
-$('homeOpenNotebook').addEventListener('click',openNotebook);
+$('homeOpenNotebook').addEventListener('click',openNotebook);$('profileNotebook').addEventListener('click',openNotebook);
 // Global search stays entirely local and reuses the documentary archive filters.
 const globalSearchSections=[
  ['home','Inicio','Centro de exploración','home dashboard inicio tahoe'],
- ['anatomy','Satélites','Aula espacial','satellite satellites modelos partes orbita orbit model anatomy aprender'],
+ ['anatomy','Satélites','Aula espacial','satellite satellites modelos partes orbita orbit model anatomy aprender explorar explore'],
  ['science','Ciencias','Ciencias aplicadas','ciencia science matematicas matemáticas physics fisica física quimica química calculus cálculo calculo temas fundamentos'],
  ['valley','Chihuahua Aerospace Valley','Industria aeroespacial local','chihuahua aerospace valley empresas industria aviación mexico méxico local manufacturing'],
  ['missions','Misiones reales','Archivo de misiones','missions archive misiones historias fallas incidentes empresas'],

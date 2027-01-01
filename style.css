@@ -728,3 +728,19 @@ body[data-mode=valley] #investigation{margin:30px 0 12px}body[data-mode=valley] 
 .science-labs-menu button:last-child{border-bottom:0}.science-labs-menu button:hover,.science-labs-menu button[aria-pressed=true]{background:#122033}.science-labs-menu strong,.science-labs-menu small{display:block;font-weight:400}.science-labs-menu small{font-size:12px;color:#9babbc;margin-top:4px}
 @media(max-width:600px){.topbar .brand{gap:5px}.science-navigation{gap:16px;font-size:13px}.science-labs-menu{left:auto;right:0;min-width:min(260px,calc(100vw - 36px))}.settings-menu #settingsToggle{width:38px;height:38px;min-height:38px}}
 @media(max-width:600px){.science-labs-nav{position:static}.science-labs-menu{left:0;right:auto}}
+
+/* v0.20 — wider edge alignment and guest-profile access */
+.topbar{padding-inline:clamp(12px,1.2vw,22px);gap:17px}
+.topbar .main-nav{gap:clamp(12px,1.65vw,26px)}
+.profile-menu{position:relative;flex:0 0 auto}
+.header-icon{display:grid;place-items:center;width:40px;height:40px;padding:9px;border:0;background:transparent;color:#f8f9fb;cursor:pointer}
+.header-icon svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.header-icon:hover,.header-icon[aria-expanded=true]{color:#b9d8fa;background:#ffffff08}
+.profile-dropdown{position:absolute;right:0;top:48px;z-index:45;width:min(260px,calc(100vw - 32px));padding:16px;background:#090d14;border:1px solid #39434f;box-shadow:0 12px 32px #000b;border-radius:2px}
+.profile-dropdown h3{margin:6px 0;font-size:19px;font-weight:400;color:#eef3f9}.profile-dropdown p{font-size:13px;color:#a8b5c5;margin:0 0 12px;line-height:1.5}
+.profile-action{display:block;width:100%;background:none;border:0;border-top:1px solid #29343f;text-align:left;color:#d7e6f7;padding:10px 0;cursor:pointer}.profile-action:hover{color:white}
+.topbar .settings-menu{margin-left:-10px}
+@media(max-width:1400px) and (min-width:1181px){.topbar{gap:14px}.topbar .main-nav{gap:14px}.topbar .settings-menu{margin-left:-7px}}
+@media(max-width:1180px){.topbar{gap:9px;padding-inline:14px}.topbar .main-nav{gap:0}.topbar .settings-menu{margin-left:-4px}.profile-menu .header-icon{width:38px;height:38px;padding:7px}}
+@media(max-width:600px){.topbar{gap:6px;padding-inline:10px}.topbar .settings-menu{margin-left:-3px}.profile-menu .header-icon{width:34px;height:38px}.profile-dropdown{right:-22px;top:46px}.header-icon svg{width:21px;height:21px}}
+@media(max-width:365px){.topbar{gap:4px;padding-inline:8px}.menu-toggle span{display:none}.menu-toggle{width:36px;justify-content:center;padding:7px}.profile-menu .header-icon{width:32px}.profile-dropdown{right:-28px}}
