@@ -194,3 +194,8 @@ Explore now presents 20 bilingual documentary profiles in four categories: six s
 ## v0.23 — photographic archive
 
 All 500 Explore profiles have a credited visual. The 434 previously unillustrated records now use a published archival photograph, photographed model, or observation image. When no photograph is verified for the precise equipment, a documented related platform or representative instrument is clearly identified as a contextual reference, not the subject itself. Verified archival renderings remain secondary images rather than being passed off as photographs. Each visual links to its original source and license; resized/re-encoded assets retain the original license, not the Tahoe code license. The prior cinema illustrations are unchanged. Assets are local WebP and lazy-loaded in the gallery.
+
+
+## v0.24 — voluntary project support
+
+An optional, bilingual footer invites contributions to maintain the free educational project and improve its research resources. The public payment link supplied by the maintainer points to Mercado Pago's open-amount hosted checkout in MXN. Tahoe does not collect payment details, load payment scripts, manage subscriptions, track donors or restrict content; no payment is required to use the platform. Only the public checkout URL is in version control.

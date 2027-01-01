@@ -1,4 +1,10 @@
 const translations=new Map(`
+UN PROYECTO INDEPENDIENTE	AN INDEPENDENT PROJECT
+Ayúdanos a mantener Tahoe Space gratuito.	Help us keep Tahoe Space free.
+Tu aportación voluntaria ayuda a mantener la plataforma, investigar y mejorar sus recursos educativos. Todo el contenido sigue siendo gratuito para todos.	Your voluntary contribution helps maintain the platform, support research and improve educational resources. All content remains free for everyone.
+Apoyar Tahoe Space	Support Tahoe Space
+Mercado Pago · Tú eliges el monto	Mercado Pago · Choose your amount
+Pago externo en MXN. Sin suscripción ni acceso exclusivo.	External payment in MXN. No subscription or exclusive access.
 Explorar	Explore
 Fichas con fotografías reales	Profiles with real photographs
 Descubre satélites, cohetes civiles, robots y componentes mediante fotografías y fichas documentales.	Discover satellites, civilian launch vehicles, robots and components through photos and documentary profiles.
@@ -6,7 +12,7 @@ Abrir Explorar	Open Explore
 Explorar tecnología espacial	Explore space technology
 Tecnología aeroespacial	Aerospace technology
 
-Sin sistemas operacionales · v0.23	No operational systems · v0.23
+Sin sistemas operacionales · v0.24	No operational systems · v0.24
 MÉXICO / INDUSTRIA AEROESPACIAL	MEXICO / AEROSPACE INDUSTRY
 Conoce las empresas, los programas civiles y la cadena industrial que conecta Chihuahua con la aviación mundial.	Discover the companies, civilian programs and industrial supply chain connecting Chihuahua to global aviation.
 Explorar Chihuahua ↗	Explore Chihuahua ↗
