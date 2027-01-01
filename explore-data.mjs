@@ -1,3 +1,4 @@
+import {expandedExploreItems} from './explore-expansion.mjs';
 // Original bilingual editorial descriptions. Development intervals are milestones, not fabrication time.
 // All imagery is documentary: real spacecraft, instruments, facilities or photographs taken during missions.
 const xp=(es,en)=>({es,en});
@@ -5,15 +6,17 @@ const xs=(label,url)=>({label,url});
 export const exploreCategories={
  satellite:xp('Satélites y observatorios','Satellites and observatories'),
  launcher:xp('Cohetes icónicos','Iconic civilian launchers'),
+ suits:xp('Trajes','Spacesuits'),
  robotics:xp('Robótica espacial','Space robotics'),
- systems:xp('Sistemas y componentes','Systems and components')
+ systems:xp('Sistemas y componentes','Systems and components'),
+ cinema:xp('Icónicos del Cine','Cinema icons')
 };
 const xNASA='https://www.nasa.gov/nasa-brand-center/images-and-media/';
 const xJPL='https://www.jpl.nasa.gov/jpl-image-use-policy/';
 const xESA='https://photolibrary.esa.int/terms-and-conditions/';
 const xphoto=(credit,source,caption,policy=xNASA)=>({credit,source,caption,policy});
 const xentry=(id,name,category,agency,tag,summary,how,use,cadence,period,development,photo,sources,related=[])=>({id,name,category,agency,tag,summary,how,use,cadence,period,development,photo,sources,related});
-export const exploreItems=[
+const originalExploreItems=[
  xentry('hubble',xp('Telescopio espacial Hubble','Hubble Space Telescope'),'satellite','NASA / ESA',xp('Astronomía','Astronomy'),
  xp('Un observatorio que mira el universo desde fuera de la atmósfera terrestre.','An observatory that views the universe from beyond Earth’s atmosphere.'),
  xp('Sus instrumentos recogen luz de estrellas, galaxias y otros objetos, y la convierten en imágenes y mediciones.','Its instruments gather light from stars, galaxies and other objects, turning it into images and measurements.'),
@@ -195,3 +198,5 @@ export const exploreItems=[
  xphoto('NASA / JPL-Caltech','https://science.nasa.gov/photojournal/goldstone-70-m-antenna/',xp('Antena de Goldstone fotografiada bajo la Luna.','Goldstone antenna photographed under the Moon.'),xJPL),
  [xs('NASA · red DSN','https://www.nasa.gov/directorates/somd/space-communications-navigation-program/what-is-the-deep-space-network/'),xs('NASA · historia de antenas','https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn/'),xs('NASA · Goldstone','https://www.nasa.gov/image-article/deep-space-communications-hub-desert/')])
 ];
+
+export const exploreItems=[...originalExploreItems,...expandedExploreItems];

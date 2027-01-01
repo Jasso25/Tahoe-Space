@@ -398,7 +398,7 @@ function renderGlobalSearch(){
  appendSearchGroup('Chihuahua Aerospace Valley',valleyResults.slice(0,6).map(c=>({title:c.name,detail:localize(c.category),open:()=>openValleyCompany(c.id)})));
  appendSearchGroup(getLanguage()==='en'?'Explore technology':'Explorar tecnología',exploreResults.slice(0,6).map(c=>({title:localize(c.name),detail:c.agency,open:()=>openExploreItem(c.id)})));
  appendSearchGroup('Temas científicos',scienceResults.slice(0,5).map(l=>({title:localize(l.title),detail:localize(scienceSubjects.find(s=>s.id===l.subject)?.title)+' · '+t(l.level==='basic'?'Básico':'Avanzado'),open:()=>openScienceLesson(l.id)})));
- if(results.cases.length>6||results.companies.length>4)appendSearchGroup('Más resultados',[{title:'Ver todo en el archivo',detail:results.cases.length+' '+t('expedientes encontrados')+' · '+results.companies.length+' '+t('empresas encontradas'),open:()=>openFilteredArchive(query)}]);
+ if(results.cases.length>6||results.companies.length>4)appendSearchGroup('Más resultados',[{title:'Ver todo en el archivo',detail:getLanguage()==='en'?'Open the complete archive':'Consulta el archivo completo',open:()=>openFilteredArchive(query)}]);
  set('globalSearchStatus',sections.length||results.cases.length||results.companies.length||scienceResults.length||valleyResults.length||exploreResults.length?'Selecciona un resultado para abrirlo.':'No se encontraron resultados. Prueba otro término.');
 }
 function openGlobalSearch(){closeNavigation();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('globalSearchInput').value='';renderGlobalSearch();$('globalSearchDialog').showModal();$('globalSearchInput').focus();}
