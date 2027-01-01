@@ -174,3 +174,7 @@ Run `node engine.test.mjs` and `node build-offline.mjs Tahoe-Space-v0.17.html`.
 ## v0.18 — Brand and settings
 
 The approved Tahoe Space emblem is embedded as a compact local WebP in the header on every screen. The settings button is icon-only, with translated accessible name and title; language selection behavior is unchanged.
+
+## v0.19 — Simplified navigation
+
+The header logo is constrained to 32 CSS pixels even when an old stylesheet is cached; the main stylesheet and application entry point use a versioned URL. Settings is a borderless gear. The notebook remains accessible from the home dashboard and global search, while the four existing experiments are grouped in the science subnavigation, which is also accessible within each laboratory. No data, lessons or laboratory methods were changed.

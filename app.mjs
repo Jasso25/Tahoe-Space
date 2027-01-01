@@ -341,20 +341,25 @@ function render(){
 }
 const narrowNav=window.matchMedia('(max-width: 1180px)');
 function setMobileNavigation(open){const show=open&&narrowNav.matches;$('mainNav').classList.toggle('mobile-open',show);$('menuToggle').setAttribute('aria-expanded',String(show));}
-function setLabNavigation(open){$('labMenu').hidden=!open;$('labToggle').setAttribute('aria-expanded',String(open));}
-function closeNavigation(){setLabNavigation(false);setMobileNavigation(false);}
-function updateNavSelection(){const lab=['real','simulation','sensor','import'].includes(mode);$('labToggle').classList.toggle('active',lab);}
+function closeNavigation(){$('scienceLabs').open=false;setMobileNavigation(false);}
+function updateNavSelection(){
+ const lab=['real','simulation','sensor','import'].includes(mode),inScience=mode==='science'||lab;
+ const mainScience=document.querySelector('#mainNav [data-mode="science"]');
+ mainScience.classList.toggle('active',inScience);mainScience.setAttribute('aria-pressed',String(inScience));
+ $('scienceNavigation').hidden=!inScience;$('scienceLessonsNav').setAttribute('aria-pressed',String(mode==='science'));
+ $('scienceLabs').classList.toggle('active',lab);
+ for(const b of $('scienceLabs').querySelectorAll('[data-launch-mode]'))b.setAttribute('aria-pressed',String(b.dataset.launchMode===mode));
+}
 $('menuToggle').addEventListener('click',()=>{const next=$('menuToggle').getAttribute('aria-expanded')!=='true';if(next){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');setMobileNavigation(true);}else closeNavigation();});
-$('labToggle').addEventListener('click',()=>setLabNavigation($('labMenu').hidden));
 narrowNav.addEventListener('change',closeNavigation);
-document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))setLabNavigation(false);if(!e.target.closest('#mainNav,#menuToggle'))setMobileNavigation(false);});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('labMenu').hidden){setLabNavigation(false);$('labToggle').focus();}else if($('menuToggle').getAttribute('aria-expanded')==='true'){closeNavigation();$('menuToggle').focus();}});
+document.addEventListener('click',e=>{if(!e.target.closest('#scienceLabs'))$('scienceLabs').open=false;if(!e.target.closest('#mainNav,#menuToggle'))setMobileNavigation(false);});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('scienceLabs').open){$('scienceLabs').open=false;$('scienceLabs').querySelector('summary').focus();}else if($('menuToggle').getAttribute('aria-expanded')==='true'){closeNavigation();$('menuToggle').focus();}});
 $('settingsToggle').addEventListener('click',closeNavigation);
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>launchMode(b.dataset.mode)));
 document.querySelectorAll('[data-launch-mode]').forEach(b=>b.addEventListener('click',()=>launchMode(b.dataset.launchMode)));
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();launchMode('home');});
 function openNotebook(){closeNavigation();$('notebook').hidden=false;$('notebook').scrollIntoView({block:'start',behavior:'smooth'});$('noteInput').focus({preventScroll:true});}
-$('navNotebook').addEventListener('click',openNotebook);$('homeOpenNotebook').addEventListener('click',openNotebook);
+$('homeOpenNotebook').addEventListener('click',openNotebook);
 // Global search stays entirely local and reuses the documentary archive filters.
 const globalSearchSections=[
  ['home','Inicio','Centro de exploración','home dashboard inicio tahoe'],
