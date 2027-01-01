@@ -1,17 +1,17 @@
 import {getLanguage,localize} from './i18n.mjs';
-import {exploreItems,exploreCategories} from './explore-data.mjs';
+import {exploreItems,exploreCategories} from './explore-data.mjs?v=0.23';
 import {archiveCases,normalizeArchiveText} from './archive.mjs';
 const xt=(es,en)=>getLanguage()==='en'?en:es;
 const xel=(tag,txt,cls)=>{const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el;};
 const xbutton=(label,cls,fn)=>{const b=xel('button',label,cls);b.type='button';b.addEventListener('click',fn);return b;};
 const xlink=(label,url)=>{const a=xel('a',label+' →','explore-source');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
-const exploreImage=(entry,detail=false)=>{
+const exploreImage=(entry,detail=false,photo=entry.photo)=>{
  const f=xel('figure',undefined,'explore-photo'+(detail?' explore-photo-detail':''));
- const img=xel('img'),file=entry.photo.asset||entry.id+'.webp';img.alt=localize(entry.photo.caption);img.src=(typeof exploreOfflinePhotos!=='undefined'&&exploreOfflinePhotos[file])||'./explore-photos/'+file;img.decoding='async';img.loading=detail?'eager':'lazy';img.width=960;img.height=640;
+ const img=xel('img'),file=photo.asset||entry.id+'.webp';img.alt=localize(photo.caption);img.src=(typeof exploreOfflinePhotos!=='undefined'&&exploreOfflinePhotos[file])||'./explore-photos/'+file;img.decoding='async';img.loading=detail?'eager':'lazy';img.width=960;img.height=640;
  img.addEventListener('error',()=>{img.hidden=true;f.append(xel('p',xt('La fotografía no está disponible temporalmente.','The photograph is temporarily unavailable.'),'explore-image-error'));},{once:true});
  f.append(img);
- if(detail){const caption=xel('figcaption');caption.append(xel('span',localize(entry.photo.caption)),xlink(entry.photo.illustration?xt('Referencia oficial de la película','Official film reference'):entry.photo.credit,entry.photo.source));if(entry.photo.policy)caption.append(xlink(xt('Condiciones de uso','Usage terms'),entry.photo.policy));f.append(caption);}
- else f.append(xel('span',entry.photo.illustration?xt('Ilustración IA · no fotograma','AI illustration · not a movie still'):entry.photo.credit,'explore-photo-credit'));
+ if(detail){const caption=xel('figcaption');if(photo.label)caption.append(xel('strong',localize(photo.label),'explore-visual-label'));caption.append(xel('span',localize(photo.caption)),xlink(photo.illustration?xt('Referencia oficial de la película','Official film reference'):photo.credit,photo.source));if(photo.policy)caption.append(xlink(xt('Licencia y condiciones de uso','License and usage terms'),photo.policy));f.append(caption);}
+ else f.append(xel('span',photo.illustration?xt('Ilustración IA · no fotograma','AI illustration · not a movie still'):photo.label?localize(photo.label):photo.credit,'explore-photo-credit'));
  return f;
 };
 export function findExploreItems(query='',category='all'){
@@ -26,7 +26,7 @@ export function createExploreWorkspace(root,{openMission}={}){
  const tools=xel('div',undefined,'explore-toolbar'),searchLabel=xel('label',undefined,'explore-search'),searchText=xel('span'),search=xel('input'),clear=xbutton('×','explore-clear',()=>{query='';page=0;search.value='';renderCatalog();search.focus();}),result=xel('p',undefined,'explore-kicker explore-result');
  search.type='search';search.id='exploreSearch';search.autocomplete='off';search.maxLength=100;searchLabel.append(searchText,search,clear);result.setAttribute('role','status');result.setAttribute('aria-live','polite');tools.append(searchLabel,result);
  const grid=xel('div',undefined,'explore-grid'),empty=xel('p',undefined,'explore-empty'),explain=xel('p',undefined,'explore-explain'),pages=xel('div',undefined,'explore-page-controls'),prev=xbutton('','explore-prev',()=>{if(page>0){page--;renderCatalog();tools.scrollIntoView({block:'start',behavior:'smooth'});}}),next=xbutton('','explore-next',()=>{if((page+1)*pageSize<orderedMatches().length){page++;renderCatalog();tools.scrollIntoView({block:'start',behavior:'smooth'});}});pages.append(prev,next);catalog.append(intro,nav,tools,explain,grid,empty,pages);
- const orderedMatches=()=>findExploreItems(query,category).sort((a,b)=>Number(!!b.photo)-Number(!!a.photo));
+ const orderedMatches=()=>findExploreItems(query,category);
  const detail=xel('article',undefined,'explore-detail');detail.id='exploreDetail';detail.tabIndex=-1;detail.hidden=true;
  const footer=xel('p',undefined,'explore-footer');root.append(catalog,detail,footer);
  function renderCatalog(){
@@ -38,7 +38,7 @@ export function createExploreWorkspace(root,{openMission}={}){
   nav.replaceChildren(...[['all',xt('Todas','All')],...Object.entries(exploreCategories).map(([id,label])=>[id,localize(label)])].map(([id,label])=>{const b=xbutton(label,'explore-category',()=>{category=id;page=0;renderCatalog();});b.dataset.exploreCategory=id;b.setAttribute('aria-pressed',String(category===id));b.append(xel('small',String(id==='all'?exploreItems.length:exploreItems.filter(c=>c.category===id).length)));return b;}));
   searchText.textContent=xt('Buscar tecnología','Search technology');search.placeholder=xt('Ej. Hubble, cohetes, energía, robots…','E.g. Hubble, rockets, energy, robots…');search.setAttribute('aria-label',searchText.textContent);clear.setAttribute('aria-label',xt('Limpiar búsqueda','Clear search'));
   const matches=orderedMatches();page=Math.min(page,Math.max(0,Math.ceil(matches.length/pageSize)-1));result.textContent=matches.length+' '+xt('coincidencias','matches');
-  explain.textContent=category==='cinema'?xt('¿Ciencia o puro cine? Las fichas identifican elementos ficticios y explican su viabilidad conceptual. Las ilustraciones IA están etiquetadas; consulta la película original.','Science or pure cinema? Profiles identify fictional elements and discuss conceptual feasibility. AI illustrations are labeled; see the original film.'):xt('Las fichas con fotografías verificadas aparecen primero. Los registros de catálogo enlazan a su fuente original cuando no hay una fotografía verificada.','Profiles with verified photographs appear first. Catalog records link to their original source when a photograph has not been verified.');
+  explain.textContent=category==='cinema'?xt('¿Ciencia o puro cine? Las fichas identifican elementos ficticios y explican su viabilidad conceptual. Las ilustraciones IA están etiquetadas; consulta la película original.','Science or pure cinema? Profiles identify fictional elements and discuss conceptual feasibility. AI illustrations are labeled; see the original film.'):xt('Cada ficha tiene una imagen documentada. Las fotos de equipos reales, maquetas y referencias relacionadas se identifican por separado. Abre la ficha para consultar sus créditos.','Every profile contains a documented image. Photos of real equipment, models and related references are separately identified. Open a profile for credits.');
   pages.hidden=matches.length<=pageSize;prev.textContent=xt('← Anterior','← Previous');next.textContent=xt('Siguiente →','Next →');prev.disabled=page===0;next.disabled=(page+1)*pageSize>=matches.length;
   grid.replaceChildren(...matches.slice(page*pageSize,(page+1)*pageSize).map(c=>{
    const card=xbutton('',c.photo?'explore-card':'explore-card explore-text-card',()=>{selected=c.id;render();focusDetail();});card.dataset.exploreItem=c.id;
@@ -52,7 +52,7 @@ export function createExploreWorkspace(root,{openMission}={}){
   const cinema=c.category==='cinema',head=xel('div',undefined,'explore-detail-head'+(c.photo?'':' no-photo')),copy=xel('div',undefined,'explore-detail-title');
   copy.append(xel('span',localize(exploreCategories[c.category])+' / '+c.agency,'explore-kicker'),xel('h2',localize(c.name)));if(cinema)copy.append(xel('p',localize(c.film),'explore-film'));copy.append(xel('p',localize(c.summary)),xel('span',localize(c.tag),'explore-tag'));
   const timeline=xel('div',undefined,'explore-timeline');timeline.append(xel('span',cinema?xt('ESTRENO · CONTEXTO CINEMATOGRÁFICO','RELEASE · CINEMATIC CONTEXT'):xt('DESARROLLO · INTERVALO O HITO DOCUMENTADO','DEVELOPMENT · DOCUMENTED INTERVAL OR MILESTONE'),'explore-kicker'),xel('strong',localize(c.period)),xel('p',localize(c.development)));copy.append(timeline);
-  if(c.photo)head.append(exploreImage(c,true));head.append(copy);detail.append(head);if(!c.photo){const missing=xel('p',xt('No hay una imagen verificada incorporada.','No verified image is included.'),'explore-no-photo');missing.append(document.createTextNode(' '),xlink(cinema?xt('Referencia visual de la película','Film visual reference'):xt('Consultar fuente original','See original source'),c.visualReference||c.sources[0].url));detail.append(missing);}
+  if(c.photo)head.append(exploreImage(c,true));head.append(copy);detail.append(head);if(c.photo?.secondary){const visual=xel('section',undefined,'explore-archive-visual');visual.append(xel('h3',xt('Referencia visual adicional','Additional visual reference')),exploreImage(c,true,c.photo.secondary));detail.append(visual);}if(!c.photo){const missing=xel('p',xt('No hay una imagen verificada incorporada.','No verified image is included.'),'explore-no-photo');missing.append(document.createTextNode(' '),xlink(cinema?xt('Referencia visual de la película','Film visual reference'):xt('Consultar fuente original','See original source'),c.visualReference||c.sources[0].url));detail.append(missing);}
   const facts=xel('div',undefined,cinema?'explore-cinema-facts':'explore-facts'),blocks=cinema?[[xt('Especificaciones en la ficción','Fictional specifications'),c.fictionSpecs],[xt('¿Podría existir en la vida real?','Could it exist in real life?'),c.feasibility]]:[
   [xt('Cómo funciona','How it works'),c.how],
   [xt('Cómo se utiliza','How it is used'),c.use],
@@ -62,7 +62,7 @@ export function createExploreWorkspace(root,{openMission}={}){
   const related=c.related.map(id=>archiveCases.find(a=>a.id===id)).filter(Boolean);if(related.length){const relatedRow=xel('div',undefined,'explore-related');relatedRow.append(xel('span',xt('EXPEDIENTES RELACIONADOS','RELATED DOSSIERS'),'explore-kicker'));for(const item of related)relatedRow.append(xbutton(item.name+' →','button',()=>openMission?.(item.id)));more.append(relatedRow);}detail.append(more);
  }
  function render(){
-  footer.textContent=xt('Biblioteca educativa independiente · Catálogos de OMM / WMO OSCAR/Space, NASA, JPL, ESA y otras fuentes institucionales. Las fotografías tienen créditos; las ilustraciones cinematográficas IA no son fotogramas. No hay manuales operativos ni certificación. Revisión: enero de 2027.','Independent educational library · WMO OSCAR/Space, NASA, JPL, ESA and other institutional sources. Photos are credited; AI cinema illustrations are not movie stills. No operational manuals or certification. Reviewed January 2027.');
+  footer.textContent=xt('Biblioteca educativa independiente · Catálogos de OMM / WMO OSCAR/Space, NASA, JPL, ESA y otras fuentes institucionales. Las imágenes de archivo incluyen créditos y licencias. Las referencias de otros equipos se etiquetan como contexto; las ilustraciones cinematográficas IA no son fotogramas. No hay manuales operativos ni certificación. Revisión: enero de 2027.','Independent educational library · WMO OSCAR/Space, NASA, JPL, ESA and other institutional sources. Archive images include credits and licenses. References to other equipment are labeled as context; AI cinema illustrations are not movie stills. No operational manuals or certification. Reviewed January 2027.');
   const item=exploreItems.find(c=>c.id===selected);if(item)renderDetail(item);else renderCatalog();
  }
  function focusDetail(){detail.focus({preventScroll:true});detail.scrollIntoView({block:'start',behavior:'smooth'});}

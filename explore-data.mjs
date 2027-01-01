@@ -1,4 +1,4 @@
-import {expandedExploreItems} from './explore-expansion.mjs';
+import {expandedExploreItems} from './explore-expansion.mjs?v=0.23';
 // Original bilingual editorial descriptions. Development intervals are milestones, not fabrication time.
 // All imagery is documentary: real spacecraft, instruments, facilities or photographs taken during missions.
 const xp=(es,en)=>({es,en});
