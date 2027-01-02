@@ -421,6 +421,78 @@ $('globalSearchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){const 
 $('globalSearchDialog').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('globalSearchDialog').close();}});
 $('globalSearchDialog').addEventListener('click',e=>{if(e.target===$('globalSearchDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 
+// Decorative globe using the actual NASA/Suomi NPP VIIRS Blue Marble 2015 map.
+// This is a visual illustration, not live telemetry, an orbital model or current lighting.
+function initEarthHero(){
+ const hero=$('homeHero'),canvas=$('earthCanvas'),globe=canvas?.parentElement;
+ if(!hero||!canvas||!globe)return;
+ let gl,ready=false,frame=0,last=0,lastDraw=0,angle=-1.6,visible=true,program,buffer,texture,angleLoc,position;
+ const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const image=new Image();
+ const stop=()=>{if(frame){cancelAnimationFrame(frame);frame=0;}last=lastDraw=0;};
+ const permitted=()=>ready&&visible&&!document.hidden&&!hero.hidden&&!preference.matches&&!hero.classList.contains('motion-paused');
+ const resize=()=>{const n=Math.max(256,Math.min(900,Math.round(globe.clientWidth*Math.min(devicePixelRatio||1,1.4))));if(canvas.width!==n||canvas.height!==n){canvas.width=canvas.height=n;}};
+ function paint(){if(!ready)return;resize();gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(program);gl.uniform1f(angleLoc,angle);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+ function animate(now){frame=0;if(!permitted()){last=lastDraw=0;return;}if(last===0)last=now;angle=(angle+Math.min(now-last,100)*Math.PI*2/110000)%(Math.PI*2);last=now;if(now-lastDraw>=28){paint();lastDraw=now;}frame=requestAnimationFrame(animate);}
+ function sync(){if(permitted()){if(!frame)frame=requestAnimationFrame(animate);}else stop();}
+ function fallback(){ready=false;stop();globe.removeAttribute('data-ready');hero.classList.add('earth-motion-unavailable');}
+ const vertex='attribute vec2 a_position; varying vec2 v_point; void main(){v_point=a_position;gl_Position=vec4(a_position,0.,1.);}';
+ const fragment=`precision highp float;
+ varying vec2 v_point;
+ uniform sampler2D earthMap;
+ uniform float yaw;
+ const float PI=3.141592653589793;
+ void main(){
+   vec2 p=v_point;
+   float r=length(p);
+   if(r>=1.0){gl_FragColor=vec4(0.0);return;}
+   float z=sqrt(max(0.0,1.0-dot(p,p)));
+   float tilt=0.15, pitch=-0.27;
+   vec2 q=vec2(p.x*cos(tilt)+p.y*sin(tilt),-p.x*sin(tilt)+p.y*cos(tilt));
+   float lat=asin(clamp(q.y*cos(pitch)+z*sin(pitch),-1.0,1.0));
+   float zz=z*cos(pitch)-q.y*sin(pitch);
+   float lon=atan(q.x,zz)+yaw;
+   vec2 uv=vec2(fract(lon/(2.0*PI)+0.5),0.5-lat/PI);
+   vec3 day=texture2D(earthMap,uv).rgb;
+   vec3 normal=vec3(p,z);
+   vec3 sun=normalize(vec3(-0.87,0.36,0.48));
+   float ndl=dot(normal,sun);
+   float lit=smoothstep(-0.065,0.125,ndl);
+   float shade=0.025+0.95*pow(max(0.,ndl),0.58)*lit;
+   float limb=pow(1.0-z,2.7)*clamp((ndl+0.15)/0.6,0.0,1.0);
+   vec3 atmosphere=vec3(0.04,0.13,0.31)*limb;
+   float alpha=1.0-smoothstep(0.996,1.0,r);
+   gl_FragColor=vec4(clamp(day*shade+atmosphere,0.,1.),alpha);
+ }`;
+ function prepare(){
+  try{
+   gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:'low-power'});
+   if(!gl)throw Error('WebGL unavailable');
+   function compile(kind,src){const shader=gl.createShader(kind);gl.shaderSource(shader,src);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));return shader;}
+   const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment);
+   program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+   gl.useProgram(program);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+   position=gl.getAttribLocation(program,'a_position');gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+   texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   gl.uniform1i(gl.getUniformLocation(program,'earthMap'),0);angleLoc=gl.getUniformLocation(program,'yaw');
+   ready=true;paint();globe.dataset.ready='true';hero.classList.remove('earth-motion-unavailable');sync();
+  }catch{fallback();}
+ }
+ image.onload=prepare;image.onerror=fallback;image.src=canvas.dataset.texture;
+ canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();fallback();});
+ canvas.addEventListener('webglcontextrestored',()=>{if(image.complete&&image.naturalWidth)prepare();});
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:0.02}).observe(hero);
+ new MutationObserver(sync).observe(hero,{attributes:true,attributeFilter:['class','hidden']});
+ document.addEventListener('visibilitychange',sync);
+ preference.addEventListener('change',sync);
+ window.addEventListener('resize',()=>{if(ready&&!hero.hidden)paint();});
+}
+initEarthHero();
+
 // Decorative motion can be paused; reduced-motion preferences take precedence.
 const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 let motionPaused=false;try{motionPaused=localStorage.getItem('tahoe-motion-paused')==='true';}catch{}
