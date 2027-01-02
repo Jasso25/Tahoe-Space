@@ -944,3 +944,27 @@ body:is([data-mode=real],[data-mode=simulation],[data-mode=sensor],[data-mode=im
 .research-desk .button:hover,body:is([data-mode=real],[data-mode=simulation],[data-mode=sensor],[data-mode=import]) #archiveWorkspace .button:hover{background:#1b2b3c;border-color:#8da7bf;color:#fff}
 .research-desk .button:disabled,body:is([data-mode=real],[data-mode=simulation],[data-mode=sensor],[data-mode=import]) #archiveWorkspace .button:disabled{opacity:.45}
 .research-desk .badge,body:is([data-mode=real],[data-mode=simulation],[data-mode=sensor],[data-mode=import]) #archiveWorkspace .badge{background:#0f1822;border-color:#435363;border-radius:0;color:#b5cbdc}
+
+/* v0.28 — contextual academic profiles, costs and Chihuahua landmark. */
+.science-inspiration{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,32%);gap:clamp(24px,4vw,60px);align-items:center}
+.science-inspiration-copy .science-skip{margin-top:12px;align-self:start}
+.science-landmark{margin:0;min-width:0;width:100%;max-width:385px;justify-self:end}
+.science-landmark img{display:block;width:100%;height:auto;aspect-ratio:678/452;object-fit:contain;border:1px solid #303841;background:#090e15}
+.science-landmark figcaption{font:400 10px/1.45 'Tahoe Inter',sans-serif;color:#a9b5c1;letter-spacing:.035em;text-align:right;margin-top:7px}
+.academic-offering p.academic-highlight{margin-top:12px;color:#b7c9db}
+.academic-info-block{border-top:1px solid #303841;padding:17px 0 18px}
+.academic-info-block p{font:400 13px/1.65 var(--system);color:#aebac5;margin:0}
+.academic-cost-list{display:grid;gap:0;margin:12px 0 10px}
+.academic-cost-list>div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid #25313d}
+.academic-cost-list dt{font:400 12px/1.45 var(--system);color:#aebac5}
+.academic-cost-list dd{margin:0;font:400 15px/1.35 var(--system);color:#e2edf6;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.academic-costs .academic-fee-note{font-size:11px;color:#98a8b7;margin-top:9px}
+.academic-source-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 0}
+.academic-source-links a{font:400 12px/1.5 var(--system);color:#b6d4ef;display:inline-flex;align-items:center;gap:5px;overflow-wrap:anywhere}
+.academic-source-links a span{display:inline;font:inherit;color:inherit;letter-spacing:0}
+.academic-review-heading{display:flex;align-items:center;gap:9px;margin:10px 0 7px;color:#d3e2ef}
+.academic-review-heading strong{font:400 14px/1.4 var(--system)}
+.academic-review-heading .academic-review-star{font:400 24px/1 var(--system);color:#b6d4ef}
+.academic-map-link{border:1px solid #354654;padding:8px 11px;min-height:36px}
+.academic-map-link:hover{color:#fff;background:#142333;border-color:#8ba9c2;text-decoration:none}
+@media(max-width:760px){.science-inspiration{grid-template-columns:1fr;gap:17px}.science-landmark{max-width:385px;justify-self:start}.science-landmark figcaption{text-align:left}.academic-cost-list>div{gap:10px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.academic-cost-list dd{font-size:13px}}

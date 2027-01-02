@@ -1,4 +1,116 @@
 const translations=new Map(`
+Monumento naranja en la entrada de Chihuahua, con el paisaje montañoso al fondo.	Orange monument at the entrance to Chihuahua, with mountains in the background.
+Entrada a Chihuahua, México	Entrance to Chihuahua, Mexico
+Una opción pública en la capital de Chihuahua para quienes quieren estudiar tanto la aviación como la exploración espacial. Su plan presencial de nueve semestres integra ciencia de materiales, estructuras, fundamentos de aeronáutica, análisis de datos y procesos de producción. Permite pensar en cómo se investiga, se diseña y se valida tecnología con responsabilidad y trabajo en equipo.	A public option in Chihuahua’s capital for students interested in both aviation and space exploration. Its nine-semester, on-campus program combines materials science, structures, aeronautics fundamentals, data analysis and manufacturing processes. It emphasizes responsible teamwork, research and technology development.
+Doble titulación: la oferta oficial identifica convenios con New Mexico State University (Estados Unidos) e IMT Mines Albi (Francia). La participación depende de las condiciones de la universidad y el convenio.	Dual degrees: the official program identifies agreements with New Mexico State University (United States) and IMT Mines Albi (France). Participation depends on university and agreement requirements.
+Ficha de admisión · enero–junio 2027	Admission application · January–June 2027
+Inscripción semestral de Ingeniería	Engineering semester enrollment
+Importe por confirmar	Amount to confirm
+Ubicación y campus	Location and campus
+Facultad de Ingeniería, Campus II, Circuito Universitario, Chihuahua, Chihuahua, México.	Faculty of Engineering, Campus II, Circuito Universitario, Chihuahua, Chihuahua, Mexico.
+Costos generales de referencia	General reference fees
+La convocatoria publicada confirma el importe de la ficha, no el total de inscripción de Aeroespacial. Consulta a la Facultad o SEGA antes de presupuestar. Las becas universitarias tienen requisitos propios.	The published call confirms the application fee, not the total Aerospace Engineering enrollment fee. Check with the faculty or SEGA before budgeting. University scholarships have their own requirements.
+Convocatoria y costo	Admission call and fee
+Facultad de Ingeniería	Faculty of Engineering
+Facultad de Ingeniería · Campus II	Faculty of Engineering · Campus II
+Reseñas de la comunidad	Community reviews
+Valoración actual en Google Maps (escala de 1 a 5)	Current Google Maps rating (scale of 1 to 5)
+Consulta la puntuación y las opiniones actuales del campus en el mapa. Las reseñas no miden la calidad académica de la carrera y no se copian a Tahoe Space.	See the campus’s current rating and reviews on the map. Reviews do not measure the degree’s academic quality and are not copied into Tahoe Space.
+La Ingeniería Aeronáutica de la UPCH se centra en aprender cómo se fabrican componentes civiles, cómo se comprueba la calidad de los materiales y cómo se administran proyectos industriales. Su orientación práctica conecta los fundamentos de matemáticas y física con experiencias de laboratorio y manufactura.	UPCH Aeronautical Engineering focuses on how civil aircraft components are manufactured, how materials quality is assessed and how industrial projects are managed. Its practical orientation connects mathematics and physics fundamentals with manufacturing and laboratory experiences.
+La institución ha documentado un hangar, un avión didáctico y laboratorios. Su oferta general de 2026 informó 3 años y 4 meses en modalidad escolarizada y 4 años y 8 meses en la despresurizada; confirma disponibilidad para esta carrera.	The institution documents a hangar, a training aircraft and laboratories. Its 2026 general offer reported 3 years 4 months full-time and 4 years 8 months in its flexible schedule; confirm availability for this degree.
+Ficha · convocatoria 2026	Application · 2026 call
+Cuota por cuatrimestre · 2026	Fee per four-month term · 2026
+Av. Teófilo Borunda 13200, colonia Labor de Terrazas, Chihuahua, Chihuahua, México.	Av. Teófilo Borunda 13200, Labor de Terrazas, Chihuahua, Chihuahua, Mexico.
+Importes generales anunciados por el Gobierno de Chihuahua en febrero de 2026. No son una cotización de 2027; confirma qué servicios incluye.	General amounts announced by the Chihuahua government in February 2026. These are not a 2027 quote; confirm included services.
+Costos publicados 2026	Published 2026 fees
+Instalaciones y formación	Facilities and education
+Campus UPCH	UPCH campus
+En el Instituto de Ingeniería y Tecnología, la carrera de Aeronáutica conecta el diseño y la manufactura de componentes con la gestión de procesos y servicios de aviación civil. El departamento publica un programa de diez semestres y 466 créditos: una ruta útil para quienes disfrutan de los materiales, la calidad, la producción y las operaciones aéreas.	At the Institute of Engineering and Technology, Aeronautical Engineering connects component design and manufacturing with process management and civil aviation services. The department publishes a ten-semester, 466-credit program for students interested in materials, quality, production and aviation operations.
+El departamento documenta actividades de laboratorio, presentaciones académicas y visitas a empresas del sector. Esto ayuda a entender la relación entre lo aprendido en el aula y la industria de la frontera.	The department documents laboratory work, academic presentations and visits to aerospace companies. These help connect classroom learning with the border-region industry.
+Ficha nacional · enero–junio 2027	Domestic application · January–June 2027
+Ficha extranjera · enero–junio 2027	International application · January–June 2027
+Inscripción y créditos	Enrollment and course credits
+Importe según carga de materias	Amount depends on course load
+Instituto de Ingeniería y Tecnología (IIT), avenida del Charro, Ciudad Juárez, Chihuahua, México.	Institute of Engineering and Technology (IIT), Avenida del Charro, Ciudad Juárez, Chihuahua, Mexico.
+El portal publicó el costo de la ficha. La cuota semestral exacta depende del recibo de inscripción y los créditos; no se encontró un total oficial específico para la carrera.	The portal published the admission application fee. The exact semester fee depends on enrollment and credits; a program-specific official total was not located.
+Admisión y costo de ficha	Admissions and application fee
+Departamento y duración	Department and duration
+Instituto de Ingeniería y Tecnología	Institute of Engineering and Technology
+La UTCH abre rutas hacia la industria aeroespacial desde especialidades afines. Mecatrónica combina la integración de equipos, electrónica y automatización industrial; Mantenimiento Industrial aborda la disponibilidad y cuidado de máquinas. El modelo contempla Técnico Superior Universitario (TSU) y la posibilidad de continuar a ingeniería, según el programa.	UTCH offers routes into the aerospace industry through related disciplines. Mechatronics combines equipment integration, electronics and industrial automation; Industrial Maintenance covers equipment availability and care. The model includes a higher technical university qualification (TSU) and possible progression to an engineering degree, depending on the program.
+La universidad documentó en 2025 el Programa E3 de inglés técnico aeronáutico. Su oferta vigente no publica una carrera llamada Ingeniería Aeronáutica: estas son alternativas relacionadas, no equivalencias de título.	The university documented the E3 aeronautical technical English program in 2025. Its current published offer does not list a degree called Aeronautical Engineering: these are related alternatives, not equivalent degrees.
+Ficha Campus Central · 2026	Central campus application · 2026
+TSU matutino por cuatrimestre + seguro · 2026	Morning TSU per four-month term + insurance · 2026
+TSU vespertino por cuatrimestre + seguro · 2026	Afternoon TSU per four-month term + insurance · 2026
+Ingeniería tradicional por cuatrimestre + seguro · 2026	Traditional engineering per four-month term + insurance · 2026
+Campus central, Av. Montes Americanos 9501, Chihuahua, Chihuahua, México. Otras sedes tienen oferta propia.	Central campus, Av. Montes Americanos 9501, Chihuahua, Chihuahua, Mexico. Other campuses have their own offerings.
+Tabulador vigente desde el 1 de febrero de 2026, vinculado a la UMA. Los modelos BIS y otras sedes tienen montos diferentes; consulta la actualización de 2027.	Schedule effective February 1, 2026, linked to UMA. Bilingual and other campuses have different fees; check the 2027 update.
+Tabulador institucional	Institutional fee schedule
+Becas UTCH	UTCH scholarships
+Campus central UTCH	UTCH central campus
+La UNAM ofrece Ingeniería Aeroespacial en la Facultad de Ingeniería y en la ENES Juriquilla. Está pensada para quienes quieren conectar la física, las matemáticas y la computación con la ciencia de la aviación y del espacio. Los estudios incluyen formación multidisciplinaria, investigación y análisis de tecnologías espaciales civiles; el plan vigente de la Facultad de Ingeniería contempla diez semestres.	UNAM offers Aerospace Engineering through its Faculty of Engineering and ENES Juriquilla. It connects physics, mathematics and computing with aviation and space science. The multidisciplinary curriculum includes research and analysis of civil space technologies; the current Faculty of Engineering plan spans ten semesters.
+Es una opción de ingreso indirecto: consulta la convocatoria interna del plantel correspondiente, además del procedimiento general de admisión. No basta con elegir el nombre de la carrera en una búsqueda.	It is an indirect-entry program: check the internal selection requirements for the relevant campus in addition to general admissions. Simply selecting the degree name in a search is not sufficient.
+Examen de selección · concurso 2026	Selection examination · 2026 competition
+Colegiatura regular	Regular tuition
+Sin colegiatura regular	No regular tuition
+Facultad de Ingeniería, Ciudad Universitaria, Coyoacán, Ciudad de México; ENES Juriquilla, Santiago de Querétaro, Querétaro, México.	Faculty of Engineering, Ciudad Universitaria, Coyoacán, Mexico City; ENES Juriquilla, Santiago de Querétaro, Querétaro, Mexico.
+El examen de 2026 es una referencia, no el precio de la convocatoria 2027. La UNAM informa que no cobra colegiatura regular; verifica las aportaciones, cuotas de trámites y gastos personales.	The 2026 examination fee is a reference, not the 2027 call price. UNAM states that it does not charge regular tuition; check contributions, administrative fees and personal expenses.
+Instructivo de admisión 2026	2026 admission guide
+Información institucional de colegiatura	Institutional tuition information
+Facultad de Ingeniería · CDMX	Faculty of Engineering · Mexico City
+ENES Juriquilla · Querétaro	ENES Juriquilla · Querétaro
+La UNAQ es una universidad pública especializada en aviación, ubicada junto al Aeropuerto Intercontinental de Querétaro. Su oferta incluye ingenierías enfocadas en manufactura, diseño mecánico aeronáutico, electrónica y mantenimiento. En lugar de una sola ruta, permite comparar programas con diferentes perfiles profesionales y modalidades de continuidad.	UNAQ is a public university specializing in aviation, located next to Querétaro International Airport. It offers engineering programs focused on manufacturing, aeronautical mechanical design, electronics and maintenance. Applicants can compare multiple professional pathways and progression formats.
+Su modelo académico incluye estadías profesionales y una oferta de posgrado en ingeniería aeroespacial. Es importante verificar si la carrera deseada admite ingreso directo o continuidad desde TSU.	Its academic model includes professional placements and graduate aerospace engineering programs. Check whether the desired degree accepts direct admission or progression from a technical qualification.
+Ficha de examen de Ingeniería · 2026	Engineering examination application · 2026
+Inscripción/reinscripción Ingeniería por cuatrimestre · 2026	Engineering enrollment per four-month term · 2026
+Examen de selección de Ingeniería, concepto adicional · 2026	Engineering selection exam, separate fee · 2026
+Carretera Estatal 200 Querétaro–Tequisquiapan 22154, Parque Aeroespacial, Colón, Querétaro, México.	State Highway 200 Querétaro–Tequisquiapan 22154, Aerospace Park, Colón, Querétaro, Mexico.
+Tabulador aprobado en octubre de 2026, expresado en UMA. Los conceptos son independientes; confirma qué aplica a tu ruta y cuánto cambia con la UMA de 2027.	Fee schedule approved in October 2026 and linked to UMA. These are separate line items; confirm which apply to your pathway and how the 2027 UMA affects them.
+Cuotas y trámites oficiales	Official fees and procedures
+Convocatorias de Ingeniería	Engineering admission calls
+Campus UNAQ · Colón	UNAQ campus · Colón
+El IPN forma ingenieros aeronáuticos en ESIME Ticomán y UPIIG Guanajuato. Su propuesta abarca ciencias de ingeniería, materiales, sistemas de aeronaves, fabricación, mantenimiento y servicios asociados a la aviación. Es una ruta con enfoque aeronáutico más que una licenciatura espacial independiente.	IPN offers Aeronautical Engineering at ESIME Ticomán and UPIIG Guanajuato. It covers engineering sciences, materials, aircraft systems, manufacturing, maintenance and aviation services. Its focus is aeronautical rather than a separate space engineering degree.
+El plan y las condiciones varían según la unidad. Si te interesa investigar o trabajar en la industria civil, revisa el mapa curricular de la sede y los requisitos de ingreso en el portal oficial.	Plans and conditions vary by academic unit. If you are interested in research or civil industry, review the campus curriculum and official admissions requirements.
+Aportación de aspirante nacional · agosto 2026–enero 2027	Domestic applicant contribution · August 2026–January 2027
+Aportación de aspirante extranjero · mismo periodo	International applicant contribution · same period
+Cuotas por periodo y trámites	Term and administrative fees
+Consultar unidad académica	Check academic unit
+ESIME Ticomán, Gustavo A. Madero, Ciudad de México; UPIIG Campus Guanajuato, Silao, Guanajuato, México.	ESIME Ticomán, Gustavo A. Madero, Mexico City; UPIIG Guanajuato campus, Silao, Guanajuato, Mexico.
+La convocatoria lo denomina aportación voluntaria y no es una colegiatura. No se publicó aquí un costo semestral específico; consulta la convocatoria que corresponda a tu ingreso.	The call designates this as a voluntary contribution, not tuition. A program-specific semester fee was not verified here; check the call for your admission period.
+Convocatoria y aportaciones	Admission call and contributions
+ESIME Ticomán · CDMX	ESIME Ticomán · Mexico City
+UPIIG · Guanajuato	UPIIG · Guanajuato
+La FIME de la UANL ofrece Ingeniería Aeronáutica en modalidad escolarizada y con duración publicada de diez semestres. Combina ciencia aplicada, materiales, innovación tecnológica, gestión del mantenimiento y transporte aéreo. Su oferta identifica diferentes sedes, por lo que conviene confirmar la disponibilidad para el ciclo de ingreso.	UANL’s FIME offers Aeronautical Engineering as an on-campus program with a published duration of ten semesters. It combines applied science, materials, technological innovation, maintenance management and air transport. The offer identifies several campuses; confirm availability for your admission cycle.
+La ficha académica incluye opciones de doble titulación con instituciones francesas (INSA de Lyon, Toulouse y Rouen). Los intercambios se sujetan a los requisitos del programa.	The academic profile includes dual-degree options with French INSA institutions in Lyon, Toulouse and Rouen. Exchange opportunities are subject to program requirements.
+Recibo central primer ingreso nacional (oficial UANL)	Central first-enrollment receipt, domestic UANL-affiliated
+Recibo central primer ingreso nacional (ajeno UANL)	Central first-enrollment receipt, domestic non-UANL
+Recibo central reingreso nacional (oficial UANL)	Central subsequent enrollment, domestic UANL-affiliated
+FIME, Ciudad Universitaria, Av. Pedro de Alba s/n, San Nicolás de los Garza, Nuevo León, México. Consulta en la oferta oficial otras sedes y su disponibilidad.	FIME, Ciudad Universitaria, Av. Pedro de Alba, San Nicolás de los Garza, Nuevo León, Mexico. Consult the official offering for other campuses and availability.
+Tarifas centrales de Tesorería consultadas en enero de 2027. No equivalen al total de FIME: algunos aspirantes requieren revalidación, cuota interna u otros conceptos. Confirma tu categoría y boleta.	Central Treasury fees consulted in January 2027. They are not the full FIME total: some applicants require validation, faculty fees or other items. Confirm your category and invoice.
+Cuotas centrales UANL	UANL central fees
+Facultad de Ingeniería (FIME)	Faculty of Engineering (FIME)
+FIME · Ciudad Universitaria	FIME · Ciudad Universitaria
+La Ingeniería Aeroespacial de la UABC se imparte en Mexicali y en Valle de las Palmas, Campus Tijuana. El programa integra materiales, análisis estructural, tecnologías de manufactura y trabajo interdisciplinario. Su entorno fronterizo favorece el contacto con la industria regional y la perspectiva internacional.	UABC Aerospace Engineering is offered in Mexicali and Valle de las Palmas, Tijuana campus. The program combines materials, structural analysis, manufacturing technology and interdisciplinary study. Its border-region setting provides exposure to regional industry and international contexts.
+Sus páginas académicas ofrecen información del plan, perfiles de ingreso y egreso y proyectos estudiantiles. Compara ambas sedes antes de decidir, porque sus cuotas por periodo son distintas.	Its academic pages provide curriculum, admission and graduate profiles and student project information. Compare both campuses before choosing, as their term fees differ.
+Examen de selección · presupuesto 2027	Selection examination · 2027 budget
+Mexicali: nuevo ingreso / reingreso por periodo · 2027	Mexicali: new / subsequent enrollment per term · 2027
+Valle de las Palmas: nuevo ingreso / reingreso por periodo · 2027	Valle de las Palmas: new / subsequent enrollment per term · 2027
+Facultad de Ingeniería, Mexicali; Facultad de Ciencias de la Ingeniería y Tecnología, Unidad Valle de las Palmas, Campus Tijuana, Baja California, México.	Faculty of Engineering, Mexicali; Faculty of Engineering Sciences and Technology, Valle de las Palmas unit, Tijuana campus, Baja California, Mexico.
+Cuotas institucionales para cada facultad y examen del presupuesto 2027, no incluyen necesariamente manutención, transporte o materiales personales.	Institutional faculty and examination fees for the 2027 budget; personal living expenses, travel and materials are not necessarily included.
+Presupuesto UABC 2027 · cuotas por sede	UABC 2027 budget · campus fees
+Presupuesto UABC 2027 · examen	UABC 2027 budget · exam
+Sistema de admisiones	Admissions system
+Facultad de Ingeniería · Mexicali	Faculty of Engineering · Mexicali
+Valle de las Palmas · Campus Tijuana	Valle de las Palmas · Tijuana campus
+UPAEP ofrece una licenciatura privada en Ingeniería Aeroespacial en Puebla. Su catálogo académico destaca el estudio de aeroestructuras, aviónica, ciencia de materiales, simulación educativa y pequeños satélites, junto con una formación humanista y gestión de proyectos. Tiene especial interés para quienes disfrutan de la electrónica, la computación y la investigación espacial.	UPAEP offers a private Aerospace Engineering degree in Puebla. Its academic catalog highlights aerostructures, avionics, materials science, educational simulation and small satellites together with humanistic education and project management. It is especially relevant to students interested in electronics, computing and space research.
+La universidad documenta su participación en AztechSat-1 y el proyecto de observación volcánica Gxiba-1. Son ejemplos de investigación estudiantil e institucional; no garantizan la participación individual de todos los aspirantes.	The university documents its participation in AztechSat-1 and the Gxiba-1 volcano-observation project. These are examples of institutional and student research, not guarantees that every applicant will participate.
+Unidad de cobro · primavera 2027	Billing unit · spring 2027
+Prepago general con seguro médico · reingreso primavera 2027	General advance payment with medical insurance · returning students spring 2027
+Seguro de defunción · primavera 2027	Death benefit insurance · spring 2027
+Campus Puebla, zona Barrio de Santiago, Puebla, Puebla, México.	Puebla campus, Barrio de Santiago area, Puebla, Puebla, Mexico.
+La colegiatura se determina según la carga y unidades inscritas. El prepago es una referencia de la guía de preinscripción de estudiantes ya inscritos, no el costo total ni la cuota de nuevo ingreso. Solicita la cotización de tu primer semestre.	Tuition depends on enrolled course load and billing units. The advance payment is from the returning-student guide, not the total cost or first-enrollment fee. Request a first-semester quote.
+Guía de costos primavera 2027	Spring 2027 fee guide
+Investigación espacial UPAEP	UPAEP space research
+Campus Central Puebla	Puebla central campus
 Selecciona una universidad para conocer su programa y visitar su sitio oficial.	Select a university to discover its program and visit its official website.
 Universidades y programas	Universities and programs
 Programa académico	Academic program
@@ -66,7 +178,7 @@ Abrir Explorar	Open Explore
 Explorar tecnología espacial	Explore space technology
 Tecnología aeroespacial	Aerospace technology
 
-Sin sistemas operacionales · v0.27	No operational systems · v0.27
+Sin sistemas operacionales · v0.28	No operational systems · v0.28
 MÉXICO / INDUSTRIA AEROESPACIAL	MEXICO / AEROSPACE INDUSTRY
 Conoce las empresas, los programas civiles y la cadena industrial que conecta Chihuahua con la aviación mundial.	Discover the companies, civilian programs and industrial supply chain connecting Chihuahua to global aviation.
 Explorar Chihuahua ↗	Explore Chihuahua ↗
