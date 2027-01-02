@@ -204,3 +204,18 @@ An optional, bilingual footer invites contributions to maintain the free educati
 ## v0.25 — Chihuahua regional identity
 
 Valley displays the maintainer-provided “entrada de chihuahua.jpg” photograph beside the introduction (stacked under the text on phones). The supplied JPEG is preserved byte-for-byte; original photographer/source information was not supplied. It is not represented as an official or Tahoe-owned image, and is outside the code license. The directory, search and filters are unchanged.
+
+
+## v0.26 — academic orientation
+
+Applied Sciences begins with an encouraging bilingual message and an informational selection of ten Mexican institutions. Official program sources are linked in every card; the local-first directory distinguishes degree programs from related pathways (UTCH has mechatronics/industrial maintenance, not a published aerospace or aeronautical engineering degree). The existing four science subjects, progress, labs and lessons remain intact and can be reached with a direct link. No endorsement, ranking, admission guarantee or collection of applicant information.
+
+Institutional reference marks (unaltered aspect and colors, resized for display; rights remain with their institutions, outside the Tahoe license):
+- UTCH: https://www.utch.edu.mx/wp-content/uploads/2021/05/utch_menu.png
+- UPCH: https://www.upchihuahua.edu.mx/wp-content/uploads/2023/01/cropped-logoupch-2-1.png
+- UACJ: https://www.uacj.mx/images/UACJ-LOGO.png (official site wordmark, not the reserved ceremonial shield).
+- UNAQ: https://www.unaq.edu.mx/wp-content/uploads/2022/04/Logo_UNAQ.png
+- UANL: https://www.uanl.mx/wp-content/uploads/2020/08/Escudo-UANL-color.png
+- UABC: https://cgfp.uabc.mx/wp-content/uploads/2025/03/cropped-cropped-Escudo-ACTUALIZADO-218x300.png ; academic logo downloads: https://fca.uabc.mx/imagen_institucional.php
+
+Neutral typeset initials, not logos: UACH (institutional ethics code requires authorization for unofficial use), UNAM (https://abogadogeneral.unam.mx/legislacion/abogen/documento.html?doc_id=25), IPN (https://www.ipn.mx/assets/files/imageninstitucional/docs/gaceta-extraordinaria/2024/07/g-extra-1806.pdf), UPAEP (https://upaep.mx/nosotros, recommends identification by textual initials in third-party references). All linked resources are official institutional pages; the external admissions processes remain the institutions' responsibility.

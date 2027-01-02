@@ -1,4 +1,53 @@
 const translations=new Map(`
+TAHOE / TU FUTURO COMIENZA AQUÍ	TAHOE / YOUR FUTURE STARTS HERE
+El cielo no es el límite.	The sky is not the limit.
+La ingeniería aeroespacial y aeronáutica es un mundo lleno de posibilidades. Desde crear tecnologías para observar nuestro planeta hasta mejorar la aviación civil, cada pregunta puede convertirse en el inicio de un gran descubrimiento.	Aerospace and aeronautical engineering open a world of possibilities. From technologies that observe our planet to improvements in civil aviation, every question can be the beginning of a great discovery.
+No necesitas saberlo todo hoy. La curiosidad, las matemáticas y las ganas de aprender son un excelente comienzo. Hay oportunidades también en Chihuahua.	You do not need to know it all today. Curiosity, mathematics and a willingness to learn are a great beginning. There are opportunities in Chihuahua, too.
+Ir a las lecciones	Go to the lessons
+EXPLORA TU CAMINO	EXPLORE YOUR PATH
+Oferta académica	Academic programs
+Conoce universidades de Chihuahua y México que ofrecen carreras aeroespaciales, aeronáuticas o afines. Consulta directamente sus planes y convocatorias.	Discover universities in Chihuahua and Mexico offering aerospace, aeronautical or related degrees. Consult their programs and admissions directly.
+En Chihuahua	In Chihuahua
+Chihuahua, Chihuahua · Campus II	Chihuahua, Chihuahua · Campus II
+Aeroespacial · Pública	Aerospace · Public
+Licenciatura en Ingeniería Aeroespacial	Aerospace Engineering degree
+Ciencias de materiales, estructuras y tecnología del sector civil. El programa documenta opciones de doble grado internacional.	Materials science, structures and civil aerospace technology. The program documents international dual-degree options.
+Ver programa oficial	View official program
+Becas UACH	UACH scholarships
+Chihuahua, Chihuahua · Labor de Terrazas	Chihuahua, Chihuahua · Labor de Terrazas
+Aeronáutica · Pública	Aeronautics · Public
+Ingeniería Aeronáutica	Aeronautical Engineering
+Manufactura aeronáutica, materiales, calidad, diseño conceptual y proyectos industriales.	Aeronautical manufacturing, materials, quality, conceptual design and industrial projects.
+Ciudad Juárez, Chihuahua · IIT	Ciudad Juárez, Chihuahua · IIT
+Ingeniería en Aeronáutica	Aeronautical Engineering degree
+Formación orientada a la manufactura, materiales, mantenimiento y gestión de la aviación civil.	Training focused on manufacturing, materials, maintenance and civil aviation management.
+Chihuahua, Chihuahua	Chihuahua, Chihuahua
+Ruta afín · Pública	Related pathway · Public
+Mecatrónica y Mantenimiento Industrial	Mechatronics and Industrial Maintenance
+TSU e ingenierías afines al sector. Su oferta publicada no incluye una carrera llamada Ingeniería Aeronáutica.	Associate-level technical and engineering pathways relevant to the sector. Its published offer does not list a degree named Aeronautical Engineering.
+Inglés técnico aeronáutico (2025)	Aviation technical English (2025)
+En otras partes de México	Elsewhere in Mexico
+Ciudad de México y Juriquilla, Querétaro	Mexico City and Juriquilla, Querétaro
+Ingeniería Aeroespacial	Aerospace Engineering
+Facultad de Ingeniería y ENES Juriquilla. Integra ciencias básicas, tecnología aeronáutica y espacial; consulta el proceso de ingreso indirecto.	Faculty of Engineering and ENES Juriquilla. Combines basic sciences, aeronautical and space technology; check the indirect admission process.
+ENES Juriquilla	ENES Juriquilla
+Colón, Querétaro · Parque Aeroespacial	Colón, Querétaro · Aerospace Park
+Ingenierías aeronáuticas	Aeronautical Engineering programs
+Manufactura, diseño mecánico, electrónica y mantenimiento de aeronaves. Consulta las modalidades y convocatorias de cada programa.	Manufacturing, mechanical design, electronics and aircraft maintenance. Check the admission routes and calls for each program.
+Información para aspirantes	Applicant information
+Ciudad de México y Silao, Guanajuato	Mexico City and Silao, Guanajuato
+ESIME Ticomán y UPIIG Guanajuato. Ciencias de ingeniería, sistemas de aeronaves, manufactura y servicios de aviación.	ESIME Ticomán and UPIIG Guanajuato. Engineering sciences, aircraft systems, manufacturing and aviation services.
+San Nicolás de los Garza, Nuevo León · FIME	San Nicolás de los Garza, Nuevo León · FIME
+Formación en ciencias de ingeniería, componentes aeronáuticos, materiales, mantenimiento y transporte aéreo civil.	Engineering sciences, aeronautical components, materials, maintenance and civil air transport.
+Mexicali y Tijuana (Valle de las Palmas), Baja California	Mexicali and Tijuana (Valle de las Palmas), Baja California
+Materiales, manufactura, estructuras y desarrollo tecnológico para la industria aeroespacial.	Materials, manufacturing, structures and technology development for the aerospace industry.
+Campus Mexicali	Mexicali campus
+Puebla, Puebla · Campus Puebla	Puebla, Puebla · Puebla campus
+Aeroespacial · Privada	Aerospace · Private
+Aeroestructuras, electrónica, simulación educativa y tecnologías para pequeños satélites.	Aerostructures, electronics, educational simulation and small-satellite technologies.
+Catálogo académico 2026	2026 academic catalog
+Selección informativa revisada en enero de 2027; no es un ranking. Las sedes, planes, costos y requisitos de ingreso pueden cambiar. Tahoe Space no está afiliado a estas universidades. Los logotipos pertenecen a sus instituciones; usamos siglas neutras cuando sus reglas de identidad requieren autorización o aconsejan evitar el símbolo en referencias externas.	Informational selection reviewed in January 2027; not a ranking. Campuses, programs, costs and admission requirements may change. Tahoe Space is not affiliated with these universities. Logos belong to their institutions; we use neutral initials where identity rules require authorization or recommend avoiding the symbol in outside references.
+Comenzar a estudiar	Start learning
 UN PROYECTO INDEPENDIENTE	AN INDEPENDENT PROJECT
 Ayúdanos a mantener Tahoe Space gratuito.	Help us keep Tahoe Space free.
 Tu aportación voluntaria ayuda a mantener la plataforma, investigar y mejorar sus recursos educativos. Todo el contenido sigue siendo gratuito para todos.	Your voluntary contribution helps maintain the platform, support research and improve educational resources. All content remains free for everyone.
@@ -12,7 +61,7 @@ Abrir Explorar	Open Explore
 Explorar tecnología espacial	Explore space technology
 Tecnología aeroespacial	Aerospace technology
 
-Sin sistemas operacionales · v0.25	No operational systems · v0.25
+Sin sistemas operacionales · v0.26	No operational systems · v0.26
 MÉXICO / INDUSTRIA AEROESPACIAL	MEXICO / AEROSPACE INDUSTRY
 Conoce las empresas, los programas civiles y la cadena industrial que conecta Chihuahua con la aviación mundial.	Discover the companies, civilian programs and industrial supply chain connecting Chihuahua to global aviation.
 Explorar Chihuahua ↗	Explore Chihuahua ↗

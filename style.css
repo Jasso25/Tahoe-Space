@@ -818,3 +818,47 @@ body[data-mode=anatomy] #investigation{margin:34px 0 15px}body[data-mode=anatomy
 .valley-landmark img{display:block;width:100%;height:auto;aspect-ratio:678/452;object-fit:contain;border:1px solid #303841;background:#090e15}
 .valley-landmark figcaption{margin-top:7px;color:#a9b5c1;font:400 10px/1.45 'Tahoe Inter',sans-serif;letter-spacing:.035em;text-align:right}
 @media(max-width:760px){.valley-intro{grid-template-columns:1fr;gap:17px}.valley-landmark{width:100%;max-width:385px;justify-self:start}.valley-landmark figcaption{text-align:left}}
+
+
+/* v0.26 — vocation and academic pathways before the existing classroom */
+.science-inspiration{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;border-bottom:1px solid var(--s-line);padding:32px 0 32px;background:radial-gradient(ellipse at 95% 0%,#18345430,transparent 65%)}
+.science-inspiration-copy{max-width:900px;min-width:0}
+.science-inspiration h2{font:300 clamp(32px,4.2vw,59px)/1.08 var(--system);letter-spacing:-.055em;margin:10px 0 17px;color:var(--s-ink)}
+.science-inspiration p:not(.science-label){font-size:14px;color:var(--s-muted);line-height:1.65;margin:0;max-width:775px}
+.science-inspiration p.science-inspiration-lead{font-size:clamp(16px,1.4vw,20px);font-weight:300;color:#dfe8f1;margin:0 0 12px}
+.science-skip{align-self:flex-end;flex:none;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;color:#c6dff6;font-size:13px;border-bottom:1px solid #526d87;padding:8px 0}
+.science-skip:hover,.academic-links a:hover{color:#fff}
+.science-skip:focus-visible,.academic-links a:focus-visible{outline:2px solid #a8c9ec;outline-offset:4px}
+.academic-directory{padding:30px 0 30px;margin-bottom:28px;border-bottom:1px solid var(--s-line)}
+.academic-directory-heading h2{font:300 clamp(26px,3.25vw,40px)/1.16 var(--system);color:var(--s-ink);letter-spacing:-.04em;margin:7px 0 10px}
+.academic-directory-heading p:not(.science-label){margin:0;color:var(--s-muted);font-size:14px;line-height:1.6;max-width:800px}
+.academic-group-title{font:500 12px/1.5 var(--system);letter-spacing:.075em;text-transform:uppercase;color:#a8b9cb;margin:28px 0 8px}
+.academic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}
+.academic-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;border-top:1px solid var(--s-line);padding:17px 0 18px;gap:7px}
+.academic-card-head{display:flex;align-items:center;gap:12px;width:100%;min-height:63px}
+.academic-card-head>div{min-width:0}
+.academic-card-head h4{font:500 14px/1.3 var(--system);color:#e6edf4;letter-spacing:-.015em;margin:0 0 5px;overflow-wrap:anywhere}
+.academic-location{display:block;color:#a9b7c6;font-size:11px;line-height:1.4}
+.academic-mark{display:grid;place-items:center;flex:0 0 93px;width:93px;height:57px;background:#f5f6f8;border:1px solid #d8dde4;padding:6px}
+.academic-mark img{width:100%;height:100%;object-fit:contain;display:block}
+.academic-mark-dark,.academic-mark-neutral{background:#111923;border-color:#354354;color:#c5d8eb}
+.academic-mark-neutral{font:400 15px/1 var(--system);letter-spacing:.08em}
+.academic-type{font:400 10px/1.4 var(--system);color:#a3c6e6;letter-spacing:.04em}
+.academic-related{color:#b8c0c8}
+.academic-card h5{font:400 17px/1.25 var(--system);letter-spacing:-.025em;color:#f0f4f7;margin:0}
+.academic-card p{font:400 12px/1.55 var(--system);color:var(--s-muted);margin:0 0 3px}
+.academic-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:auto;padding-top:6px}
+.academic-links a{font-size:12px;color:#a7cce9}
+.academic-note{font-size:11px;line-height:1.6;color:#94a3b1;margin:16px 0 0;max-width:1000px}
+.academic-bottom-skip{margin-top:16px}
+#scienceIntroTitle{scroll-margin-top:92px}
+@media(min-width:1300px){.academic-grid-local{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px}}
+@media(max-width:1000px){.academic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.science-inspiration{padding:23px 0;display:grid;gap:10px}.science-inspiration h2{font-size:36px}.science-skip{justify-self:start}.academic-directory{padding:22px 0 20px}.academic-grid{grid-template-columns:1fr;gap:0}.academic-card{padding:15px 0}.academic-card-head{min-height:51px}.academic-mark{height:50px;flex-basis:90px;width:90px}.academic-directory-heading h2{font-size:29px}}
+/* Isolate the directory from the legacy global article and span styles. */
+.academic-card{background:transparent;border:0;border-top:1px solid var(--s-line);border-radius:0;box-shadow:none;min-height:0}
+.academic-mark{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.academic-mark img{width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain}
+.academic-card .academic-location,.academic-card .academic-type{font-family:var(--system);letter-spacing:.02em}
+.academic-links a{display:inline-flex;align-items:center;gap:4px;line-height:1.35}
+.academic-links a span{display:inline;font:inherit;letter-spacing:normal;color:inherit}
