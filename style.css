@@ -1173,3 +1173,65 @@ button,a,input,select,textarea{transition:color var(--ui-fast) var(--ui-ease),ba
  .hero-edition .earth-credit{font-size:11px}
  .hero-edition small{font-size:9px}
 }
+
+/* v0.34 — employment and internship directory, with the same editorial list/detail layout. */
+.valley-jobs{border-top:1px solid #26394b;margin-top:42px;padding:28px 0 12px;scroll-margin-top:92px}
+.valley-jobs-jump{display:inline-block;margin-top:16px;padding:6px 0;border-bottom:1px solid #54738d;font:400 13px/1.5 var(--system);color:#a9d5ff}
+.valley-jobs-header{max-width:1060px}
+.valley-jobs-header h2{font:300 clamp(31px,4vw,52px)/1.13 var(--system);letter-spacing:-.04em;margin:9px 0 14px;color:#fff}
+.valley-jobs-header>p{color:#d6e1ec;font:400 15px/1.65 var(--system);max-width:900px;margin:5px 0 12px}
+.valley-jobs-header .valley-jobs-stamp{font-size:12px;color:#9eb5c9}
+.valley-job-tabs{display:flex;gap:25px;flex-wrap:wrap;border-bottom:1px solid #26394b;margin-top:24px}
+.valley-job-tab{padding:12px 0;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:#b1c1d1;font:400 14px/1.4 var(--system);cursor:pointer}
+.valley-job-tab[aria-pressed=true],.valley-job-tab:hover{color:#e9f5ff;border-bottom-color:#8fcaff}
+.valley-job-toolbar{display:flex;align-items:flex-end;gap:16px;margin:17px 0 10px}
+.valley-job-search{flex:1;min-width:0;position:relative;display:flex;align-items:center}
+.valley-job-search input,.valley-job-company select{width:100%;min-width:0;height:44px;border:1px solid #30465b;border-radius:0;background:#080f18;color:#eaf5ff;font:400 13px/1.4 var(--system);padding:9px 42px 9px 12px}
+.valley-job-search input::placeholder{color:#92a9bc}
+.valley-job-clear{position:absolute;right:7px;color:#9fb9d2;background:none;border:0;font-size:23px;cursor:pointer;padding:5px 10px}
+.valley-job-company{display:grid;gap:5px;min-width:180px;font:400 11px/1.3 var(--system);color:#b9c9d8;margin:0}
+.valley-job-company select{padding-right:10px}
+.valley-job-layout{display:grid;grid-template-columns:minmax(250px,.85fr) minmax(0,1.4fr);gap:30px;border-top:1px solid #26394b;align-items:start}
+.valley-job-left{min-width:0;scroll-margin-top:92px}
+.valley-job-list{display:grid;gap:0}
+.valley-job-row{display:grid;width:100%;grid-template-columns:72px minmax(0,1fr) 15px;align-items:center;gap:12px;text-align:left;border:0;border-bottom:1px solid #26394b;border-radius:0;padding:13px 8px;min-height:78px;background:transparent;color:#edf5ff;cursor:pointer}
+.valley-job-row[aria-pressed=true]{background:#0b1929;box-shadow:inset 2px 0 #91caff}
+.valley-job-row:hover{background:#101d2c}
+.valley-job-row .valley-mark{width:72px;height:47px}
+.valley-job-row-copy{display:grid;min-width:0;gap:4px}
+.valley-job-row-copy strong{font:400 14px/1.35 var(--system);overflow-wrap:anywhere}
+.valley-job-row-copy small{font:400 12px/1.35 var(--system);color:#a9d5ff;overflow-wrap:anywhere}
+.valley-job-row-meta{font:400 10px/1.4 var(--system);color:#98b0c4}
+.valley-job-arrow{font-size:19px;color:#a9d5ff}
+.valley-job-pagination{display:flex;justify-content:space-between;gap:12px;padding:12px 0}
+.valley-job-page,.valley-job-back{background:transparent;border:0;border-bottom:1px solid #54738d;padding:8px 0;color:#b8ddff;font:400 12px/1.4 var(--system);cursor:pointer}
+.valley-job-page:disabled{opacity:.35;cursor:default}
+.valley-job-empty{padding:24px 8px;color:#a9bdd1}
+.valley-job-detail{min-width:0;padding:23px 0 12px;border:0;background:transparent;border-radius:0;box-shadow:none;scroll-margin-top:92px}
+.valley-job-detail:focus{outline:none}.valley-job-back{display:none}
+.valley-job-detail-head{display:flex;align-items:center;gap:17px;padding:0 0 20px;min-width:0}
+.valley-job-detail-head>div{min-width:0}
+.valley-job-detail-head .valley-mark{width:106px;flex:0 0 106px;height:68px}
+.valley-job-detail-head h3{font:300 clamp(23px,2.8vw,37px)/1.15 var(--system);letter-spacing:-.035em;margin:7px 0;color:#fff;overflow-wrap:anywhere}
+.valley-job-meta{font:400 12px/1.55 var(--system);color:#9bb2c8;margin:4px 0}
+.valley-job-apply{display:inline-block;border:1px solid #92c6f7;background:#dceeff;color:#07101b;padding:13px 18px;min-height:44px;font:500 13px/1.45 var(--system)}
+.valley-job-apply:hover{background:#fff;text-decoration:none}
+.valley-job-block{border-top:1px solid #26394b;padding:17px 0}
+.valley-job-block h4{font:400 11px/1.5 var(--system);letter-spacing:.09em;text-transform:uppercase;margin:0 0 9px;color:#96cfff}
+.valley-job-block h4:not(:first-child){margin-top:16px}
+.valley-job-block>p{font:400 14px/1.65 var(--system);color:#d4e0ed;margin:0}
+.valley-job-block>a{display:block;font-size:12px;margin:9px 0;color:#a9d5ff;overflow-wrap:anywhere}
+.valley-job-facts{margin:0;border-top:1px solid #26394b}
+.valley-job-facts>div{display:grid;grid-template-columns:minmax(105px,.75fr) minmax(0,1.35fr);gap:14px;border-bottom:1px solid #223345;padding:10px 0}
+.valley-job-facts dt{font:400 12px/1.5 var(--system);color:#9bb0c5}
+.valley-job-facts dd{font:400 13px/1.55 var(--system);color:#e5eff9;margin:0;overflow-wrap:anywhere}
+.valley-jobs-portals{border-top:1px solid #26394b;margin-top:24px;padding-top:21px}
+.valley-jobs-portals h3{font:300 clamp(22px,2.5vw,32px)/1.2 var(--system);margin:0 0 12px;color:#fff}
+.valley-jobs-portals>p,.valley-jobs-notice{font:400 12px/1.6 var(--system);color:#a7bbd0}
+.valley-job-portals-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px;border-top:1px solid #26394b}
+.valley-job-portal{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #26394b;padding:13px 3px;color:#d5eaff;min-height:57px}
+.valley-job-portal:hover{background:#0c1929;text-decoration:none}
+.valley-job-portal strong{display:block;font:400 13px/1.4 var(--system);color:#edf5ff}
+.valley-job-portal small{display:block;font:400 11px/1.45 var(--system);color:#9db4ca;margin-top:3px}
+.valley-jobs-notice{padding:12px 0;border-bottom:1px solid #26394b;margin:15px 0}
+@media(max-width:760px){.valley-job-layout{grid-template-columns:1fr;gap:0}.valley-job-toolbar{flex-direction:column;align-items:stretch;gap:10px}.valley-job-company{min-width:0}.valley-job-tabs{gap:14px}.valley-job-tab{font-size:12px}.valley-job-row{grid-template-columns:60px minmax(0,1fr) 12px;padding:11px 6px}.valley-job-row .valley-mark{width:60px;height:43px}.valley-job-detail{border-top:1px solid #26394b;padding:18px 0}.valley-job-back{display:inline-block;margin:0 0 12px}.valley-job-detail-head .valley-mark{width:75px;flex-basis:75px;height:50px}.valley-job-facts>div{grid-template-columns:minmax(94px,.75fr) minmax(0,1.25fr);gap:10px}.valley-job-facts dd{font-size:12px}.valley-job-portals-list{grid-template-columns:1fr}}
