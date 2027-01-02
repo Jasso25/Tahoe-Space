@@ -289,3 +289,19 @@ console.log('PASS: 500 unique bilingual profiles, 6 categories, attributed sourc
  if(!findStudySubjects('biología').some(s=>s.id==='biology')||!findStudySubjects('mathematics').some(s=>s.id==='math'))throw Error('Study plan bilingual search');
  console.log('PASS: independent bilingual study plan, 46 subjects, eight branches, verified source fields and preserved 28 supplementary lessons.');
 }
+
+{
+ const {valleyJobs,valleyJobsReviewed,valleyCareerPortals}=await import('./valley-jobs-data.mjs');
+ const {findValleyJobs}=await import('./valley-jobs.mjs');
+ const ids=new Set(valleyJobs.map(j=>j.id)),urls=new Set(valleyJobs.map(j=>j.url));if(ids.size!==valleyJobs.length||urls.size!==valleyJobs.length)throw Error('Duplicate job');
+ for(const j of valleyJobs){
+  if(!j.title.es||!j.title.en||!j.description.es||!j.description.en||!j.requirements.es||!j.requirements.en||!['job','internship'].includes(j.kind)||!['employer','recruiter'].includes(j.sourceType)||j.reviewed!==valleyJobsReviewed||!j.url.startsWith('https://'))throw Error('Invalid job '+j.id);
+  if(j.published&&j.published>j.reviewed)throw Error('Future job publication '+j.id);
+  if(j.gpa!==null)throw Error('Unverified GPA');
+  if(j.sourceType==='recruiter'&&(!j.pay||!j.hours||j.schedule.es!=='08:00–14:00'))throw Error('Recruiter details '+j.id);
+ }
+ if(findValleyJobs('','job').some(j=>j.kind!=='job')||findValleyJobs('','internship').some(j=>j.kind!=='internship'))throw Error('Job-type filtering');
+ if(!findValleyJobs('aeroespacial','internship','honeywell').length||!findValleyJobs('calidad').length||!findValleyJobs('quality').length)throw Error('Bilingual job search');
+ if(valleyCareerPortals.some(p=>!p.url.startsWith('https://')))throw Error('Invalid portal');
+ console.log('PASS: Valley jobs',valleyJobs.length,'individual notices;',valleyCareerPortals.length,'separate portals, type/company filtering and bilingual search.');
+}

@@ -11,7 +11,8 @@ import {sampleState,nearestSample} from './visual-state.mjs';
 import {scienceLessons,scienceSubjects} from './science-lessons.mjs';
 import {findScienceLessons} from './science-classroom.mjs';
 import {createStudyPlan,findStudySubjects,studyBranches} from './study-plan.mjs';
-import {createValleyWorkspace,findValleyCompanies} from './valley.mjs?v=0.32';
+import {createValleyWorkspace,findValleyCompanies} from './valley.mjs?v=0.34';
+import {findValleyJobs} from './valley-jobs.mjs';
 import {exploreItems} from './explore-data.mjs?v=0.23';
 import {createExploreWorkspace,findExploreItems} from './explore.mjs?v=0.23';
 const $=id=>document.getElementById(id);
@@ -273,6 +274,7 @@ function changeMode(next){
 }
 function launchMode(next){closeNavigation();if(next==='missions'){showMissionCatalog('cases');return;}if(next==='import'&&!expert)setLevel(true);changeMode(next);if(next==='home'){document.querySelector('.brand').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});return;}$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
 function openExploreItem(id){if(!exploreWorkspace.selectItem(id))return;launchMode('anatomy');exploreWorkspace.focusDetail();}
+function openValleyJob(id){if(!valleyWorkspace.selectJob(id))return;launchMode('valley');valleyWorkspace.focusJob();}
 function openValleyCompany(id){valleyWorkspace.selectCompany(id);launchMode('valley');valleyWorkspace.focusDetail();}
 function openStudySubject(id){if(!studyPlan.selectSubject(id))return;launchMode('science');studyPlan.focusPlan();}
 function openScienceLesson(id){const lesson=scienceLessons.find(l=>l.id===id);if(lesson)openStudySubject(lesson.subject);}
@@ -418,15 +420,16 @@ function renderGlobalSearch(){
  const sections=globalSearchSections.filter(([,title,detail,aliases])=>{const hay=normalizeArchiveText([title,detail,t(title),t(detail),aliases].join(' '));return tokens.every(word=>hay.includes(word));}).map(([id,title,detail])=>({title,detail,open:()=>id==='notebook'?openNotebook():launchMode(id)}));
  appendSearchGroup('Secciones',sections);
  if(!tokens.length){set('globalSearchStatus','Escribe el nombre de una misión, empresa o tema.');return;}
- const results=searchArchive({query}),scienceResults=findScienceLessons(query),studyResults=findStudySubjects(query),valleyResults=findValleyCompanies(query),exploreResults=findExploreItems(query);
+ const results=searchArchive({query}),scienceResults=findScienceLessons(query),studyResults=findStudySubjects(query),valleyResults=findValleyCompanies(query),jobResults=findValleyJobs(query),exploreResults=findExploreItems(query);
  appendSearchGroup('Misiones reales',results.cases.slice(0,6).map(c=>({title:c.name,detail:c.agency+' · '+c.incidentDate,open:()=>openArchiveCase(c.id)})));
  appendSearchGroup('Empresas y operadores',results.companies.slice(0,4).map(c=>({title:c.name,detail:localize(c.location),open:()=>openFilteredArchive(c.name,c.region?'international':true)})));
  appendSearchGroup('Chihuahua Aerospace Valley',valleyResults.slice(0,6).map(c=>({title:c.name,detail:localize(c.category),open:()=>openValleyCompany(c.id)})));
+ appendSearchGroup(getLanguage()==='en'?'Valley career opportunities':'Ofertas laborales de Valley',jobResults.slice(0,5).map(j=>({title:localize(j.title),detail:j.company,open:()=>openValleyJob(j.id)})));
  appendSearchGroup(getLanguage()==='en'?'Explore technology':'Explorar tecnología',exploreResults.slice(0,6).map(c=>({title:localize(c.name),detail:c.agency,open:()=>openExploreItem(c.id)})));
  appendSearchGroup(getLanguage()==='en'?'Study plan':'Plan de estudio',studyResults.slice(0,6).map(v=>({title:localize(v.title),detail:localize(studyBranches.find(b=>b.id===v.branch).title),open:()=>openStudySubject(v.id)})));
  appendSearchGroup(getLanguage()==='en'?'Downloadable lessons':'Lecciones descargables',scienceResults.slice(0,5).map(l=>({title:localize(l.title),detail:localize(scienceSubjects.find(s=>s.id===l.subject)?.title)+' · '+t(l.level==='basic'?'Básico':'Avanzado'),open:()=>openScienceLesson(l.id)})));
  if(results.cases.length>6||results.companies.length>4)appendSearchGroup('Más resultados',[{title:'Ver todo en el archivo',detail:getLanguage()==='en'?'Open the complete archive':'Consulta el archivo completo',open:()=>openFilteredArchive(query)}]);
- set('globalSearchStatus',sections.length||results.cases.length||results.companies.length||scienceResults.length||studyResults.length||valleyResults.length||exploreResults.length?'Selecciona un resultado para abrirlo.':'No se encontraron resultados. Prueba otro término.');
+ set('globalSearchStatus',sections.length||results.cases.length||results.companies.length||scienceResults.length||studyResults.length||valleyResults.length||jobResults.length||exploreResults.length?'Selecciona un resultado para abrirlo.':'No se encontraron resultados. Prueba otro término.');
 }
 function openGlobalSearch(){closeNavigation();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('globalSearchInput').value='';renderGlobalSearch();$('globalSearchDialog').showModal();$('globalSearchInput').focus();}
 $('globalSearchTrigger').addEventListener('click',openGlobalSearch);

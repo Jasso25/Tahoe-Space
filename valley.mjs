@@ -2,6 +2,7 @@ import {getLanguage,localize} from './i18n.mjs';
 import {valleyCompanies,valleyCategories,valleyStatuses,valleyRegionalSources} from './valley-data.mjs';
 import {companyLogos} from './company-logos.mjs';
 import {archiveCases,normalizeArchiveText} from './archive.mjs';
+import {createValleyJobs} from './valley-jobs.mjs';
 
 const vt=(es,en)=>getLanguage()==='en'?en:es;
 const vel=(tag,txt,cls)=>{const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el;};
@@ -33,7 +34,10 @@ export function createValleyWorkspace(root,{openMission}={}){
  search.type='search';search.id='valleySearch';search.autocomplete='off';search.maxLength=120;searchWrap.append(searchLabel,search,reset);categoryLabel.append(categoryText,categorySelect);stateLabel.append(stateText,stateSelect);filters.append(categoryLabel,stateLabel);controls.append(searchWrap,filters);
  const listStatus=vel('p',undefined,'valley-kicker valley-count');listStatus.setAttribute('role','status');listStatus.setAttribute('aria-live','polite');
  const workspace=vel('div',undefined,'valley-layout'),list=vel('div',undefined,'valley-list'),detail=vel('article',undefined,'valley-detail');detail.id='valleyDetail';detail.tabIndex=-1;workspace.append(list,detail);
- const foot=vel('p',undefined,'valley-footnote');root.append(header,scope,controls,listStatus,workspace,foot,mapDialog);
+ const foot=vel('p',undefined,'valley-footnote'),jobsSection=vel('section',undefined,'valley-jobs');jobsSection.id='valleyJobs';
+ const jobsUI=createValleyJobs(jobsSection,{identity:key=>valleyIdentity(valleyCompanies.find(c=>c.id===key))});
+ const jobsJump=vel('a',undefined,'valley-jobs-jump');jobsJump.href='#valleyJobs';intro.append(jobsJump);
+ root.append(header,scope,controls,listStatus,workspace,foot,jobsSection,mapDialog);
  function setOptions(select,items,value){select.replaceChildren(...items.map(([id,label])=>{const opt=vel('option',label);opt.value=id;return opt;}));select.value=value;}
  const resultRows=()=>findValleyCompanies(query,category,state);
  function drawDetail(){
@@ -78,8 +82,8 @@ export function createValleyWorkspace(root,{openMission}={}){
   setOptions(categorySelect,[['all',vt('Todas las especialidades','All specialties')],...Object.entries(valleyCategories).map(([k,v])=>[k,localize(v)])],category);
   setOptions(stateSelect,[['all',vt('Todos los estados','All statuses')],...Object.entries(valleyStatuses).map(([k,v])=>[k,localize(v)])],state);
   foot.textContent=vt('Consulta editorial independiente · Revisión documental: diciembre de 2026. Las marcas pertenecen a sus titulares. Los identificadores tipográficos no son logotipos oficiales; esta sección no implica afiliación, autorización ni certificación de las organizaciones.','Independent editorial resource · Documentary review: December 2026. Trademarks belong to their owners. Typographic identifiers are not official logos; this section does not imply affiliation, authorization or certification by the organizations.');
-  renderList();
+  jobsJump.textContent=vt('Ver ofertas laborales y pasantías ↓','View jobs and internships ↓');jobsUI.render();renderList();
  }
  search.addEventListener('input',()=>{query=search.value;renderList();});categorySelect.addEventListener('change',()=>{category=categorySelect.value;renderList();});stateSelect.addEventListener('change',()=>{state=stateSelect.value;renderList();});
- return {render,selectCompany(id){if(!valleyCompanies.some(c=>c.id===id))return false;category='all';state='all';query='';search.value='';selected=id;return true;},focusDetail};
+ return {render,selectJob:jobsUI.selectJob,focusJob:jobsUI.focus,selectCompany(id){if(!valleyCompanies.some(c=>c.id===id))return false;category='all';state='all';query='';search.value='';selected=id;return true;},focusDetail};
 }
