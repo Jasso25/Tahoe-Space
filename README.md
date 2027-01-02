@@ -219,3 +219,10 @@ Institutional reference marks (unaltered aspect and colors, resized for display;
 - UABC: https://cgfp.uabc.mx/wp-content/uploads/2025/03/cropped-cropped-Escudo-ACTUALIZADO-218x300.png ; academic logo downloads: https://fca.uabc.mx/imagen_institucional.php
 
 Neutral typeset initials, not logos: UACH (institutional ethics code requires authorization for unofficial use), UNAM (https://abogadogeneral.unam.mx/legislacion/abogen/documento.html?doc_id=25), IPN (https://www.ipn.mx/assets/files/imageninstitucional/docs/gaceta-extraordinaria/2024/07/g-extra-1806.pdf), UPAEP (https://upaep.mx/nosotros, recommends identification by textual initials in third-party references). All linked resources are official institutional pages; the external admissions processes remain the institutions' responsibility.
+
+
+## v0.27 — consistent editorial visual language
+
+Academic orientation uses a regional-priority list and a single selectable university record (local Chihuahua programs first, then the rest of Mexico), with the unchanged programs and official source links. The selection works with mouse, touch, and keyboard, keeps state across language changes, and has a return-to-list action on narrow screens. No accounts or tracking are required.
+
+A common Inter-based, black/slate/blue editorial style now also applies to the home discovery cards, Valley controls, research desk, laboratory panels and personal notebook. Existing Explore and mission archive presentation, title emblem/planet animation, navigation, data, simulations and support link are retained. This is a visual update, not a change to scientific methods or database content.

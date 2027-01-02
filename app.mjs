@@ -23,6 +23,18 @@ let archiveLayout='editorial';try{if(localStorage.getItem('tahoe-archive-layout'
 let academyOpen=false,academySection='principles';
 const researchDesk=createResearchDesk(archiveCases,{onOpen:id=>openArchiveCase(id),onChange:()=>render()});
 const scienceClassroom=createScienceClassroom($('scienceClassroom'),{openMission:id=>openArchiveCase(id)});
+// Academic directory: one readable detail panel, with local institutions first.
+const academicRows=[...document.querySelectorAll('[data-academic-select]')];
+const academicCards=[...document.querySelectorAll('[data-academic-id]')];
+function chooseAcademic(id,{move=false}={}){
+ const card=academicCards.find(el=>el.dataset.academicId===id);
+ if(!card)return;
+ for(const el of academicCards)el.hidden=el!==card;
+ for(const row of academicRows)row.setAttribute('aria-pressed',String(row.dataset.academicSelect===id));
+ if(move&&window.matchMedia('(max-width: 760px)').matches){card.focus({preventScroll:true});card.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+}
+for(const row of academicRows)row.addEventListener('click',()=>chooseAcademic(row.dataset.academicSelect,{move:true}));
+$('academicBack')?.addEventListener('click',()=>{const row=academicRows.find(el=>el.getAttribute('aria-pressed')==='true');row?.focus({preventScroll:true});row?.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
 const valleyWorkspace=createValleyWorkspace($('valleyWorkspace'),{openMission:id=>openArchiveCase(id)});
 const exploreWorkspace=createExploreWorkspace($('exploreWorkspace'),{openMission:id=>openArchiveCase(id)});
 const observableColors={normal:'#75b6ff',reference:'#ffc477',detected:'#ff8e98',missing:'#a9b4c9',thermal:'#ffc18f',sensor:'#d7a6ff'};
