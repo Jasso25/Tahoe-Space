@@ -1,4 +1,6 @@
 const translations=new Map(`
+Plan de estudio	Study plan
+Ir al plan de estudio	Go to the study plan
 Monumento naranja en la entrada de Chihuahua, con el paisaje montañoso al fondo.	Orange monument at the entrance to Chihuahua, with mountains in the background.
 Entrada a Chihuahua, México	Entrance to Chihuahua, Mexico
 Una opción pública en la capital de Chihuahua para quienes quieren estudiar tanto la aviación como la exploración espacial. Su plan presencial de nueve semestres integra ciencia de materiales, estructuras, fundamentos de aeronáutica, análisis de datos y procesos de producción. Permite pensar en cómo se investiga, se diseña y se valida tecnología con responsabilidad y trabajo en equipo.	A public option in Chihuahua’s capital for students interested in both aviation and space exploration. Its nine-semester, on-campus program combines materials science, structures, aeronautics fundamentals, data analysis and manufacturing processes. It emphasizes responsible teamwork, research and technology development.
