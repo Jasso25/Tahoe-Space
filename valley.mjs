@@ -22,12 +22,18 @@ function valleyIdentity(c){
 export function createValleyWorkspace(root,{openMission}={}){
  let category='all',state='all',query='',selected=null;
  const header=vel('header',undefined,'valley-intro'),intro=vel('div'),heading=vel('h2'),lead=vel('p'),landmark=vel('figure',undefined,'valley-landmark'),landmarkPhoto=vel('img'),landmarkCaption=vel('figcaption'),scope=vel('details',undefined,'valley-scope'),scopeTitle=vel('summary'),scopeBody=vel('div'),sourceList=vel('div',undefined,'valley-source-list');
- intro.append(vel('span','TAHOE / CHIHUAHUA, MX','valley-kicker'),heading,lead);landmarkPhoto.src='./valley-media/chihuahua-entrance.jpg';landmarkPhoto.width=678;landmarkPhoto.height=452;landmarkPhoto.loading='lazy';landmarkPhoto.decoding='async';landmark.append(landmarkPhoto,landmarkCaption);header.append(intro,landmark);scope.append(scopeTitle,scopeBody,sourceList);
+ intro.append(vel('span','TAHOE / CHIHUAHUA, MX','valley-kicker'),heading,lead);
+ landmarkPhoto.src='./valley-media/chihuahua-aerospace-map.webp';landmarkPhoto.width=1536;landmarkPhoto.height=1024;landmarkPhoto.loading='lazy';landmarkPhoto.decoding='async';
+ const mapDialog=vel('dialog',undefined,'valley-map-dialog'),mapHead=vel('div',undefined,'valley-map-heading'),mapTitle=vel('h3'),mapClose=vbtn('×','valley-map-close',()=>mapDialog.close()),mapViewport=vel('div',undefined,'valley-map-viewport'),mapPreview=vel('img'),mapNote=vel('p',undefined,'valley-map-note');
+ mapTitle.id='valleyMapTitle';mapDialog.setAttribute('aria-labelledby',mapTitle.id);mapHead.append(mapTitle,mapClose);mapPreview.src=landmarkPhoto.src;mapPreview.width=1536;mapPreview.height=1024;mapPreview.loading='lazy';mapViewport.append(mapPreview);mapDialog.append(mapHead,mapViewport,mapNote);
+ const mapOpen=vbtn('','valley-map-open',()=>{mapDialog.showModal();mapClose.focus();});mapOpen.setAttribute('aria-haspopup','dialog');mapOpen.append(landmarkPhoto);
+ mapDialog.addEventListener('close',()=>mapOpen.focus({preventScroll:true}));
+ landmark.append(mapOpen,landmarkCaption);header.append(intro,landmark);scope.append(scopeTitle,scopeBody,sourceList);
  const controls=vel('div',undefined,'valley-toolbar'),searchWrap=vel('label',undefined,'valley-search'),searchLabel=vel('span'),search=vel('input'),reset=vbtn('×','valley-clear',()=>{query='';search.value='';renderList();search.focus();}),filters=vel('div',undefined,'valley-filters'),categoryLabel=vel('label'),categoryText=vel('span'),categorySelect=vel('select'),stateLabel=vel('label'),stateText=vel('span'),stateSelect=vel('select');
  search.type='search';search.id='valleySearch';search.autocomplete='off';search.maxLength=120;searchWrap.append(searchLabel,search,reset);categoryLabel.append(categoryText,categorySelect);stateLabel.append(stateText,stateSelect);filters.append(categoryLabel,stateLabel);controls.append(searchWrap,filters);
  const listStatus=vel('p',undefined,'valley-kicker valley-count');listStatus.setAttribute('role','status');listStatus.setAttribute('aria-live','polite');
  const workspace=vel('div',undefined,'valley-layout'),list=vel('div',undefined,'valley-list'),detail=vel('article',undefined,'valley-detail');detail.id='valleyDetail';detail.tabIndex=-1;workspace.append(list,detail);
- const foot=vel('p',undefined,'valley-footnote');root.append(header,scope,controls,listStatus,workspace,foot);
+ const foot=vel('p',undefined,'valley-footnote');root.append(header,scope,controls,listStatus,workspace,foot,mapDialog);
  function setOptions(select,items,value){select.replaceChildren(...items.map(([id,label])=>{const opt=vel('option',label);opt.value=id;return opt;}));select.value=value;}
  const resultRows=()=>findValleyCompanies(query,category,state);
  function drawDetail(){
@@ -59,8 +65,11 @@ export function createValleyWorkspace(root,{openMission}={}){
  function render(){
   heading.textContent=vt('De Chihuahua al mundo.','From Chihuahua to the world.');
   lead.textContent=vt('Descubre la industria aeronáutica y espacial civil de la región: quién fabrica, qué programas se documentan y cómo se conectan las empresas.','Discover the region’s civil aviation and space industry: who manufactures, which programs are documented and how companies are connected.');
-  landmarkPhoto.alt=vt('Monumento naranja en la entrada de Chihuahua, con el paisaje montañoso al fondo.','Orange monument at the entrance to Chihuahua, with mountains in the background.');
-  landmarkCaption.textContent=vt('Entrada a Chihuahua, México','Entrance to Chihuahua, Mexico');
+  landmarkPhoto.alt=vt('Mapa ilustrativo de la industria aeroespacial de Chihuahua, con zonas industriales y proveedores del sector.','Illustrative map of Chihuahua’s aerospace industry, including industrial areas and sector suppliers.');
+  landmarkCaption.textContent=vt('Mapa ilustrativo · ubicaciones aproximadas, no verificadas individualmente. Pulsa para ampliar.','Illustrative map · approximate locations, not independently verified. Select to enlarge.');
+  mapOpen.setAttribute('aria-label',vt('Ampliar mapa aeroespacial de Chihuahua','Enlarge Chihuahua aerospace map'));mapOpen.title=vt('Ampliar mapa','Enlarge map');
+  mapTitle.textContent=vt('Chihuahua · Industria aeroespacial','Chihuahua · Aerospace industry');mapPreview.alt=landmarkPhoto.alt;mapClose.setAttribute('aria-label',vt('Cerrar mapa','Close map'));mapClose.title=vt('Cerrar mapa','Close map');
+  mapNote.textContent=vt('Imagen aportada al proyecto. Ubicaciones aproximadas; consulta las fichas y fuentes oficiales para verificar la presencia de cada empresa. Las marcas pertenecen a sus titulares.','Image supplied to the project. Approximate locations; consult profiles and official sources to verify each company’s presence. Trademarks belong to their owners.');
   scopeTitle.textContent=vt('Sobre el ecosistema y las fuentes','About the ecosystem and sources');
   scopeBody.replaceChildren(vel('p',vt('El Clúster Aeroespacial de Chihuahua conecta industria, academia y gobierno. El atlas de SRE y ONUDI describe un corredor regional que incluye Chihuahua, Delicias, Rosales y otros municipios.','The Chihuahua Aerospace Cluster connects industry, academia and government. The SRE and UNIDO atlas describes a regional corridor including Chihuahua, Delicias, Rosales and other municipalities.')),vel('p',vt('Las fichas distinguen instalaciones documentadas, marcas de grupo, nombres históricos, vínculos de proveeduría y presencia no verificada. Los programas industriales no son expedientes de fallas y no se atribuyen incidentes sin evidencia.','Profiles distinguish documented facilities, group brands, historical names, supply relationships and unverified presence. Industrial programs are not failure dossiers and incidents are not attributed without evidence.')));
   sourceList.replaceChildren(...valleyRegionalSources.map(vlink));

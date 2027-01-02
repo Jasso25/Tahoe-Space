@@ -1135,3 +1135,19 @@ button,a,input,select,textarea{transition:color var(--ui-fast) var(--ui-ease),ba
 #scienceIntroTitle:focus{outline:none}
 .study-detail{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
 @media(max-width:760px){.study-detail{border-top:1px solid #26394b;padding-top:15px}}
+
+/* v0.32 — user-provided industrial map in Valley; Sciences retains its landmark. */
+.valley-landmark{max-width:min(510px,42vw)}
+.valley-landmark img{aspect-ratio:1536/1024}
+.valley-map-open{display:block;width:100%;padding:0;border:0;background:none;color:#d4e8fc;cursor:zoom-in}
+.valley-map-open:hover img,.valley-map-open:focus-visible img{border-color:#91caff}
+.valley-map-dialog{width:min(94vw,1536px);max-width:94vw;max-height:92dvh;margin:auto;padding:16px;background:#05080c;border:1px solid #405971;color:#edf6ff;overflow:auto}
+.valley-map-dialog::backdrop{background:#000d;backdrop-filter:blur(4px)}
+.valley-map-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 12px}
+.valley-map-heading h3{font:400 17px/1.3 var(--system);margin:0}
+.valley-map-close{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid #405971;background:transparent;color:#fff;font-size:25px;cursor:pointer}
+.valley-map-close:hover{background:#10243c;border-color:#96cfff}
+.valley-map-viewport{overflow:auto;border:1px solid #405971;max-height:72dvh}
+.valley-map-viewport img{display:block;width:100%;height:auto;max-width:none}
+.valley-map-note{font:400 12px/1.5 var(--system);color:#b9cce0;margin:10px 0 0}
+@media(max-width:760px){.valley-landmark{max-width:510px}.valley-map-dialog{padding:10px}.valley-map-heading h3{font-size:15px}.valley-map-viewport img{width:1050px;max-width:none}}
