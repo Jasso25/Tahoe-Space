@@ -36,7 +36,8 @@ export function createValleyWorkspace(root,{openMission}={}){
  const workspace=vel('div',undefined,'valley-layout'),list=vel('div',undefined,'valley-list'),detail=vel('article',undefined,'valley-detail');detail.id='valleyDetail';detail.tabIndex=-1;workspace.append(list,detail);
  const foot=vel('p',undefined,'valley-footnote'),jobsSection=vel('section',undefined,'valley-jobs');jobsSection.id='valleyJobs';
  const jobsUI=createValleyJobs(jobsSection,{identity:key=>valleyIdentity(valleyCompanies.find(c=>c.id===key))});
- const jobsJump=vel('a',undefined,'valley-jobs-jump');jobsJump.href='#valleyJobs';intro.append(jobsJump);
+ const jobsJump=vel('a',undefined,'valley-jobs-jump');jobsJump.href='./ofertas-laborales.html';jobsJump.dataset.searchRoute='jobs';intro.append(jobsJump);
+ const returnValley=vel('a',undefined,'valley-jobs-return');returnValley.href='./valley.html';returnValley.dataset.searchRoute='valley';jobsSection.prepend(returnValley);
  root.append(header,scope,controls,listStatus,workspace,foot,jobsSection,mapDialog);
  function setOptions(select,items,value){select.replaceChildren(...items.map(([id,label])=>{const opt=vel('option',label);opt.value=id;return opt;}));select.value=value;}
  const resultRows=()=>findValleyCompanies(query,category,state);
@@ -82,7 +83,7 @@ export function createValleyWorkspace(root,{openMission}={}){
   setOptions(categorySelect,[['all',vt('Todas las especialidades','All specialties')],...Object.entries(valleyCategories).map(([k,v])=>[k,localize(v)])],category);
   setOptions(stateSelect,[['all',vt('Todos los estados','All statuses')],...Object.entries(valleyStatuses).map(([k,v])=>[k,localize(v)])],state);
   foot.textContent=vt('Consulta editorial independiente · Revisión documental: diciembre de 2026. Las marcas pertenecen a sus titulares. Los identificadores tipográficos no son logotipos oficiales; esta sección no implica afiliación, autorización ni certificación de las organizaciones.','Independent editorial resource · Documentary review: December 2026. Trademarks belong to their owners. Typographic identifiers are not official logos; this section does not imply affiliation, authorization or certification by the organizations.');
-  jobsJump.textContent=vt('Ver ofertas laborales y pasantías ↓','View jobs and internships ↓');jobsUI.render();renderList();
+  returnValley.textContent=vt('← Volver a Valley','← Back to Valley');jobsJump.textContent=vt('Ver ofertas laborales y pasantías ↓','View jobs and internships ↓');jobsUI.render();renderList();
  }
  search.addEventListener('input',()=>{query=search.value;renderList();});categorySelect.addEventListener('change',()=>{category=categorySelect.value;renderList();});stateSelect.addEventListener('change',()=>{state=stateSelect.value;renderList();});
  return {render,selectJob:jobsUI.selectJob,focusJob:jobsUI.focus,selectCompany(id){if(!valleyCompanies.some(c=>c.id===id))return false;category='all';state='all';query='';search.value='';selected=id;return true;},focusDetail};
