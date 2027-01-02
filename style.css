@@ -1235,3 +1235,19 @@ button,a,input,select,textarea{transition:color var(--ui-fast) var(--ui-ease),ba
 .valley-job-portal small{display:block;font:400 11px/1.45 var(--system);color:#9db4ca;margin-top:3px}
 .valley-jobs-notice{padding:12px 0;border-bottom:1px solid #26394b;margin:15px 0}
 @media(max-width:760px){.valley-job-layout{grid-template-columns:1fr;gap:0}.valley-job-toolbar{flex-direction:column;align-items:stretch;gap:10px}.valley-job-company{min-width:0}.valley-job-tabs{gap:14px}.valley-job-tab{font-size:12px}.valley-job-row{grid-template-columns:60px minmax(0,1fr) 12px;padding:11px 6px}.valley-job-row .valley-mark{width:60px;height:43px}.valley-job-detail{border-top:1px solid #26394b;padding:18px 0}.valley-job-back{display:inline-block;margin:0 0 12px}.valley-job-detail-head .valley-mark{width:75px;flex-basis:75px;height:50px}.valley-job-facts>div{grid-template-columns:minmax(94px,.75fr) minmax(0,1.25fr);gap:10px}.valley-job-facts dd{font-size:12px}.valley-job-portals-list{grid-template-columns:1fr}}
+
+/* Stable crawlable section routes, with a readable static fallback before JS. */
+.main-nav .tab{text-decoration:none}
+.search-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;border-top:1px solid #27313c;padding:20px 0;margin:20px 0 0}
+.search-footer a{font-size:13px;color:#aabdd0;text-decoration:none}
+.search-footer a:hover,.search-footer a:focus-visible{color:#c6e3ff;text-decoration:underline}
+.search-landing{padding:40px 0;max-width:850px;line-height:1.7;color:#d5e4f5}
+.search-landing h1{font:300 clamp(32px,5vw,60px)/1.1 'Tahoe Inter',sans-serif;color:#f0f4fb}
+.search-landing a{color:#96cbff}
+body:not(.route-ready):not([data-route=home]) main>:not(.search-landing):not(.search-footer):not(footer){display:none!important}
+body.route-ready[data-route=jobs] #valleyWorkspace>:not(#valleyJobs):not(dialog){display:none!important}
+body.route-ready[data-route=jobs] #valleyJobs{margin-top:0;border-top:0;padding-top:0}
+.valley-jobs-return{display:none}
+body[data-route=jobs] .valley-jobs-return{display:inline-block;margin-bottom:20px;color:#96cbff}
+
+@media(max-width:1180px){body:not(.route-ready) .main-nav{display:flex;position:static;flex-wrap:wrap}body:not(.route-ready) .main-nav>.tab{width:auto;border:0;font-size:13px;padding:8px 4px}body:not(.route-ready) .menu-toggle{display:none}}

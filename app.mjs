@@ -11,12 +11,26 @@ import {sampleState,nearestSample} from './visual-state.mjs';
 import {scienceLessons,scienceSubjects} from './science-lessons.mjs';
 import {findScienceLessons} from './science-classroom.mjs';
 import {createStudyPlan,findStudySubjects,studyBranches} from './study-plan.mjs';
-import {createValleyWorkspace,findValleyCompanies} from './valley.mjs?v=0.34';
+import {createValleyWorkspace,findValleyCompanies} from './valley.mjs?v=0.35';
 import {findValleyJobs} from './valley-jobs.mjs';
 import {exploreItems} from './explore-data.mjs?v=0.23';
 import {createExploreWorkspace,findExploreItems} from './explore.mjs?v=0.23';
 const $=id=>document.getElementById(id);
 let mode='home',dataset=null,imported=null,report=null;
+const searchRoutes=JSON.parse($('searchRouteData').textContent);
+const routeMode=id=>id==='jobs'?'valley':id;
+const modeRoute=id=>['real','simulation','sensor','import'].includes(id)?'science':id;
+const routeFromPath=()=>{const file=location.pathname.split('/').pop();return Object.keys(searchRoutes).find(id=>searchRoutes[id].file===file)||'home';};
+let currentSearchRoute=document.body.dataset.route||'home',restoringRoute=false;
+function syncSearchRoute(id,push=true){
+ const entry=searchRoutes[id]||searchRoutes.home;currentSearchRoute=id;document.body.dataset.route=id;
+ document.title=getLanguage()==='en'?entry.titleEn:entry.title;
+ document.querySelector('meta[name="description"]').content=getLanguage()==='en'?entry.descriptionEn:entry.desc;
+ const canonical='https://jasso25.github.io/Tahoe-Space/'+entry.file;
+ document.querySelector('link[rel="canonical"]').href=canonical;
+ for(const [property,val] of [['og:title',document.title],['og:description',document.querySelector('meta[name="description"]').content],['og:url',canonical]])document.querySelector('meta[property="'+property+'"]').content=val;
+ if(push&&!restoringRoute&&location.protocol!=='file:'&&routeFromPath()!==id)history.pushState({tahoeRoute:id},'', './'+entry.file);
+}
 let expert=false;
 let active=null,selected=-1,playing=null,chartProjection=null,cursor=null;
 const viewer=createViewer($('spacecraft'));
@@ -70,7 +84,7 @@ function setupLanguage(){
  $('settingsToggle').addEventListener('click',()=>{const show=$('settingsDropdown').hidden;$('settingsDropdown').hidden=!show;$('settingsToggle').setAttribute('aria-expanded',String(show));if(show)$('language').focus();});
  document.addEventListener('click',e=>{if(!e.target.closest('.settings-menu')){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDropdown').hidden){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();}});
- $('language').addEventListener('change',()=>{stopPlayback();setLanguage($('language').value);translateStatic(document);updateHeaderLanguage();$('language').value=getLanguage();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();set('levelDescription',expert?'Método, parámetros, métricas y exportación.':'Explicaciones sencillas; parámetros de referencia.');for(const part of anatomyParts){const b=document.querySelector('.part-button[data-part="'+part.id+'"]');if(b)b.textContent=t(part.title);}lesson();render();renderNotes();set('noteStatus','');});
+ $('language').addEventListener('change',()=>{stopPlayback();setLanguage($('language').value);translateStatic(document);updateHeaderLanguage();$('language').value=getLanguage();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();set('levelDescription',expert?'Método, parámetros, métricas y exportación.':'Explicaciones sencillas; parámetros de referencia.');for(const part of anatomyParts){const b=document.querySelector('.part-button[data-part="'+part.id+'"]');if(b)b.textContent=t(part.title);}lesson();render();renderNotes();syncSearchRoute(currentSearchRoute,false);set('noteStatus','');});
 }
 const incidentLabels={normal:'Etapa documentada',incident:'Incidente documentado',partial:'Capacidad parcial',recovered:'Ciencia recuperada',ended:'Misión finalizada'};
 function currentMission(){return missionView==='detail'?archiveCases.find(m=>m.id===missionId)||null:null;}
@@ -231,7 +245,7 @@ document.querySelectorAll('.academy-tab').forEach(b=>b.addEventListener('click',
 function lesson(){
  if(mode!=='missions'||missionView!=='detail'){clearMissionMedia();$('scene').hidden=false;}
  document.body.dataset.mode=mode;const home=mode==='home',desk=mode==='compare',science=mode==='science',valley=mode==='valley',explore=mode==='anatomy';$('exploreWorkspace').hidden=!explore;$('valleyWorkspace').hidden=!valley;$('scienceClassroom').hidden=!science;$('homeDashboard').hidden=!home;$('homeHero').hidden=!home;$('researchDesk').hidden=!desk;$('archiveWorkspace').hidden=home||desk||science||valley||explore;$('levelRow').hidden=home||desk;set('sceneCaption','VISUALIZACIÓN CONCEPTUAL');$('dragHint').hidden=false;
- const headings={home:'Centro de exploración',anatomy:'Conoce',science:'Estudios',valley:'Chihuahua Aerospace Valley',missions:'Misiones reales',real:'Observatorio de datos',simulation:'Laboratorio térmico',sensor:'Laboratorio de señales',import:'Telemetría propia',compare:'Mesa de investigación'};set('workspaceHeading',headings[mode]||headings.home);if(explore)$('workspaceHeading').textContent=getLanguage()==='en'?'Discover':'Conoce';
+ const headings={home:'Centro de exploración',anatomy:'Conoce',science:'Estudios',valley:'Chihuahua Aerospace Valley',missions:'Misiones reales',real:'Observatorio de datos',simulation:'Laboratorio térmico',sensor:'Laboratorio de señales',import:'Telemetría propia',compare:'Mesa de investigación'};set('workspaceHeading',headings[mode]||headings.home);if(explore)$('workspaceHeading').textContent=getLanguage()==='en'?'Discover':'Conoce';if(valley&&currentSearchRoute==='jobs')$('workspaceHeading').textContent=getLanguage()==='en'?'Jobs and internships':'Ofertas laborales';
  const anatomy=mode==='anatomy',sim=mode==='simulation',real=mode==='real',archive=mode==='missions',sensor=mode==='sensor';
  for(const id of ['missionBrowser','missionInspector','missionTimeline','missionResearch'])$(id).hidden=!archive;
  $('missionDetailHeader').hidden=true;$('levelRow').hidden=home||desk||archive||science||valley||explore;$('notebook').hidden=archive||science||valley||explore;$('glossary').hidden=archive||science||valley||explore;
@@ -258,10 +272,10 @@ function lesson(){
  }else set('plotHelp','Selecciona un punto de la gráfica para explorar la lectura de tu archivo.');
  updateAcademy();
 }
-function changeMode(next){
+function changeMode(next,routeOverride){
  if(!['home','anatomy','science','valley','missions','real','simulation','sensor','import','compare'].includes(next))return;
- const previousMode=mode;stopPlayback();if(next!=='anatomy')academyOpen=false;mode=next;selected=-1;
- document.querySelectorAll('.tab').forEach(x=>{const on=x.dataset.mode===mode;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
+ const previousMode=mode;stopPlayback();if(next!=='anatomy')academyOpen=false;mode=next;selected=-1;syncSearchRoute(routeOverride||modeRoute(next));
+ document.querySelectorAll('.tab').forEach(x=>{const on=x.dataset.mode===mode;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});
  updateNavSelection();lesson();render();
  // Give changing headings the same brief entry as the newly visible workspace.
  // Do not delay navigation, reset focus, or animate when reduced motion is requested.
@@ -272,9 +286,9 @@ function changeMode(next){
   }
  }
 }
-function launchMode(next){closeNavigation();if(next==='missions'){showMissionCatalog('cases');return;}if(next==='import'&&!expert)setLevel(true);changeMode(next);if(next==='home'){document.querySelector('.brand').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});return;}$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
+function launchMode(next,routeOverride){closeNavigation();if(next==='missions'){showMissionCatalog('cases');return;}if(next==='import'&&!expert)setLevel(true);changeMode(next,routeOverride);if(next==='home'){document.querySelector('.brand').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});return;}$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
 function openExploreItem(id){if(!exploreWorkspace.selectItem(id))return;launchMode('anatomy');exploreWorkspace.focusDetail();}
-function openValleyJob(id){if(!valleyWorkspace.selectJob(id))return;launchMode('valley');valleyWorkspace.focusJob();}
+function openValleyJob(id){if(!valleyWorkspace.selectJob(id))return;launchMode('valley','jobs');valleyWorkspace.focusJob();}
 function openValleyCompany(id){valleyWorkspace.selectCompany(id);launchMode('valley');valleyWorkspace.focusDetail();}
 function openStudySubject(id){if(!studyPlan.selectSubject(id))return;launchMode('science');studyPlan.focusPlan();}
 function openScienceLesson(id){const lesson=scienceLessons.find(l=>l.id===id);if(lesson)openStudySubject(lesson.subject);}
@@ -375,7 +389,7 @@ $('profileToggle').addEventListener('click',()=>{const open=$('profileDropdown')
 function updateNavSelection(){
  const lab=['real','simulation','sensor','import'].includes(mode),inScience=mode==='science'||lab;
  const mainScience=document.querySelector('#mainNav [data-mode="science"]');
- mainScience.classList.toggle('active',inScience);mainScience.setAttribute('aria-pressed',String(inScience));
+ mainScience.classList.toggle('active',inScience);mainScience.setAttribute('aria-pressed',String(inScience));if(inScience)mainScience.setAttribute('aria-current','page');else mainScience.removeAttribute('aria-current');
  $('scienceNavigation').hidden=!inScience;$('scienceLessonsNav').setAttribute('aria-pressed',String(mode==='science'));
  $('scienceLabs').classList.toggle('active',lab);
  for(const b of $('scienceLabs').querySelectorAll('[data-launch-mode]'))b.setAttribute('aria-pressed',String(b.dataset.launchMode===mode));
@@ -385,13 +399,16 @@ narrowNav.addEventListener('change',closeNavigation);
 document.addEventListener('click',e=>{if(!e.target.closest('.profile-menu'))setProfileMenu(false);if(!e.target.closest('#scienceLabs'))$('scienceLabs').open=false;if(!e.target.closest('#mainNav,#menuToggle'))setMobileNavigation(false);});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('profileDropdown').hidden){setProfileMenu(false);$('profileToggle').focus();}else if($('scienceLabs').open){$('scienceLabs').open=false;$('scienceLabs').querySelector('summary').focus();}else if($('menuToggle').getAttribute('aria-expanded')==='true'){closeNavigation();$('menuToggle').focus();}});
 $('settingsToggle').addEventListener('click',closeNavigation);
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>launchMode(b.dataset.mode)));
+function normalRouteClick(e){return e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey;}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',e=>{if(!normalRouteClick(e))return;e.preventDefault();launchMode(b.dataset.mode);}));
+document.addEventListener('click',e=>{const link=e.target.closest('[data-search-route]');if(!link||!normalRouteClick(e))return;e.preventDefault();const id=link.dataset.searchRoute;if(searchRoutes[id])launchMode(routeMode(id),id);});
+window.addEventListener('popstate',()=>{if(location.protocol==='file:')return;restoringRoute=true;const id=routeFromPath();if(id==='missions')missionView='catalog';changeMode(routeMode(id),id);window.scrollTo(0,0);restoringRoute=false;});
 document.querySelectorAll('[data-launch-mode]').forEach(b=>b.addEventListener('click',()=>{
  if(b.id==='scienceLessonsNav'){
   closeNavigation();changeMode('science');const heading=$('scienceIntroTitle');heading.tabIndex=-1;heading.focus({preventScroll:true});$('studyPlan').scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  }else launchMode(b.dataset.launchMode);
 }));
-document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();launchMode('home');});
+document.querySelector('.brand').addEventListener('click',e=>{if(!normalRouteClick(e))return;e.preventDefault();launchMode('home');});
 function openNotebook(){closeNavigation();$('notebook').hidden=false;$('notebook').scrollIntoView({block:'start',behavior:'smooth'});$('noteInput').focus({preventScroll:true});}
 $('homeOpenNotebook').addEventListener('click',openNotebook);$('profileNotebook').addEventListener('click',openNotebook);
 // Global search stays entirely local and reuses the documentary archive filters.
@@ -568,5 +585,5 @@ $('play').addEventListener('click',()=>{if(playing!==null){stopPlayback();return
 $('chart').addEventListener('pointerdown',e=>{if(!active?.points.length||!chartProjection)return;const matrix=$('chart').getScreenCTM();if(!matrix)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());const q=chartProjection;const sample=q.minX+(pt.x-q.L)/(q.W-q.L-q.R)*(q.maxX-q.minX);stopPlayback();selectSample(nearestSample(active.points,sample));});
 $('rotateLeft').addEventListener('click',()=>viewer.rotate(-.25));$('rotateRight').addEventListener('click',()=>viewer.rotate(.25));$('resetView').addEventListener('click',()=>viewer.reset());
 
-setupLanguage();lesson();renderNotes();
+setupLanguage();restoringRoute=true;changeMode(routeMode(currentSearchRoute),currentSearchRoute);restoringRoute=false;document.body.classList.add('route-ready');$('searchLanding')?.remove();renderNotes();
 try{const resp=await fetch('./smap-p1.json');if(!resp.ok)throw Error('dataset');dataset=await resp.json();if(dataset.points.length!==800||dataset.training.length!==300)throw Error('sample length');}catch(e){console.error(e)}render();

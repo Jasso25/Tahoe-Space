@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jasso25.github.io/Tahoe-Space/sitemap.xml
