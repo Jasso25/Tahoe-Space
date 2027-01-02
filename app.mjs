@@ -69,7 +69,7 @@ function setupLanguage(){
  $('settingsToggle').addEventListener('click',()=>{const show=$('settingsDropdown').hidden;$('settingsDropdown').hidden=!show;$('settingsToggle').setAttribute('aria-expanded',String(show));if(show)$('language').focus();});
  document.addEventListener('click',e=>{if(!e.target.closest('.settings-menu')){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDropdown').hidden){$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();}});
- $('language').addEventListener('change',()=>{stopPlayback();setLanguage($('language').value);translateStatic(document);updateHeaderLanguage();$('language').value=getLanguage();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();set('levelDescription',expert?'Método, parámetros, métricas y exportación.':'Explicaciones sencillas; parámetros de referencia.');for(const part of anatomyParts){const b=document.querySelector('.part-button[data-part="'+part.id+'"]');if(b)b.textContent=t(part.title);}lesson();render();renderNotes();updateMotionControl();set('noteStatus','');});
+ $('language').addEventListener('change',()=>{stopPlayback();setLanguage($('language').value);translateStatic(document);updateHeaderLanguage();$('language').value=getLanguage();$('settingsDropdown').hidden=true;$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').focus();set('levelDescription',expert?'Método, parámetros, métricas y exportación.':'Explicaciones sencillas; parámetros de referencia.');for(const part of anatomyParts){const b=document.querySelector('.part-button[data-part="'+part.id+'"]');if(b)b.textContent=t(part.title);}lesson();render();renderNotes();set('noteStatus','');});
 }
 const incidentLabels={normal:'Etapa documentada',incident:'Incidente documentado',partial:'Capacidad parcial',recovered:'Ciencia recuperada',ended:'Misión finalizada'};
 function currentMission(){return missionView==='detail'?archiveCases.find(m=>m.id===missionId)||null:null;}
@@ -230,7 +230,7 @@ document.querySelectorAll('.academy-tab').forEach(b=>b.addEventListener('click',
 function lesson(){
  if(mode!=='missions'||missionView!=='detail'){clearMissionMedia();$('scene').hidden=false;}
  document.body.dataset.mode=mode;const home=mode==='home',desk=mode==='compare',science=mode==='science',valley=mode==='valley',explore=mode==='anatomy';$('exploreWorkspace').hidden=!explore;$('valleyWorkspace').hidden=!valley;$('scienceClassroom').hidden=!science;$('homeDashboard').hidden=!home;$('homeHero').hidden=!home;$('researchDesk').hidden=!desk;$('archiveWorkspace').hidden=home||desk||science||valley||explore;$('levelRow').hidden=home||desk;set('sceneCaption','VISUALIZACIÓN CONCEPTUAL');$('dragHint').hidden=false;
- const headings={home:'Centro de exploración',anatomy:'Explorar',science:'Ciencias aplicadas',valley:'Chihuahua Aerospace Valley',missions:'Misiones reales',real:'Observatorio de datos',simulation:'Laboratorio térmico',sensor:'Laboratorio de señales',import:'Telemetría propia',compare:'Mesa de investigación'};set('workspaceHeading',headings[mode]||headings.home);if(explore)$('workspaceHeading').textContent=getLanguage()==='en'?'Explore':'Explorar';
+ const headings={home:'Centro de exploración',anatomy:'Conoce',science:'Estudios',valley:'Chihuahua Aerospace Valley',missions:'Misiones reales',real:'Observatorio de datos',simulation:'Laboratorio térmico',sensor:'Laboratorio de señales',import:'Telemetría propia',compare:'Mesa de investigación'};set('workspaceHeading',headings[mode]||headings.home);if(explore)$('workspaceHeading').textContent=getLanguage()==='en'?'Discover':'Conoce';
  const anatomy=mode==='anatomy',sim=mode==='simulation',real=mode==='real',archive=mode==='missions',sensor=mode==='sensor';
  for(const id of ['missionBrowser','missionInspector','missionTimeline','missionResearch'])$(id).hidden=!archive;
  $('missionDetailHeader').hidden=true;$('levelRow').hidden=home||desk||archive||science||valley||explore;$('notebook').hidden=archive||science||valley||explore;$('glossary').hidden=archive||science||valley||explore;
@@ -365,7 +365,7 @@ function setProfileMenu(open){$('profileDropdown').hidden=!open;$('profileToggle
 function closeNavigation(){$('scienceLabs').open=false;setMobileNavigation(false);setProfileMenu(false);}
 function updateHeaderLanguage(){
  const en=getLanguage()==='en',profile=en?'Profile':'Perfil';
- $('navExplore').textContent=en?'Explore':'Explorar';$('profileToggle').setAttribute('aria-label',profile);$('profileToggle').title=profile;
+ $('navExplore').textContent=en?'Discover':'Conoce';$('profileToggle').setAttribute('aria-label',profile);$('profileToggle').title=profile;
  $('profileTitle').textContent=profile;$('profileGuest').textContent=en?'Guest mode':'Modo invitado';
  $('profileExplanation').textContent=en?'Accounts are not available yet. Your notes and progress are stored in this browser.':'Aún no hay cuentas. Tus notas y progreso se guardan en este navegador.';
 }
@@ -395,8 +395,8 @@ $('homeOpenNotebook').addEventListener('click',openNotebook);$('profileNotebook'
 // Global search stays entirely local and reuses the documentary archive filters.
 const globalSearchSections=[
  ['home','Inicio','Centro de exploración','home dashboard inicio tahoe'],
- ['anatomy','Explorar','Tecnología aeroespacial','satellite satellites satélites cohetes rockets robots componentes partes orbita orbit aprender explorar explore'],
- ['science','Ciencias','Ciencias aplicadas','plan de estudio study plan carrera asignaturas ciencias ciencia science matematicas matemáticas physics fisica física quimica química calculus cálculo calculo temas fundamentos'],
+ ['anatomy','Conoce','Tecnología aeroespacial','satellite satellites satélites cohetes rockets robots componentes partes orbita orbit aprender conoce discover explorar explore'],
+ ['science','Estudios','Plan de estudio','estudios studies plan de estudio study plan carrera asignaturas ciencias ciencia science matematicas matemáticas physics fisica física quimica química calculus cálculo calculo temas fundamentos'],
  ['valley','Chihuahua Aerospace Valley','Industria aeroespacial local','chihuahua aerospace valley empresas industria aviación mexico méxico local manufacturing'],
  ['missions','Misiones reales','Archivo de misiones','missions archive misiones historias fallas incidentes empresas'],
  ['real','Telemetría SMAP','Datos reales de NASA/JPL','telemetry datos real smap nasa jpl'],
@@ -445,7 +445,7 @@ function initEarthHero(){
  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
  const image=new Image();
  const stop=()=>{if(frame){cancelAnimationFrame(frame);frame=0;}last=lastDraw=0;};
- const permitted=()=>ready&&visible&&!document.hidden&&!hero.hidden&&!preference.matches&&!hero.classList.contains('motion-paused');
+ const permitted=()=>ready&&visible&&!document.hidden&&!hero.hidden&&!preference.matches;
  const resize=()=>{const n=Math.max(256,Math.min(900,Math.round(globe.clientWidth*Math.min(devicePixelRatio||1,1.4))));if(canvas.width!==n||canvas.height!==n){canvas.width=canvas.height=n;}};
  function paint(){if(!ready)return;resize();gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(program);gl.uniform1f(angleLoc,angle);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
  function animate(now){frame=0;if(!permitted()){last=lastDraw=0;return;}if(last===0)last=now;angle=(angle+Math.min(now-last,100)*Math.PI*2/110000)%(Math.PI*2);last=now;if(now-lastDraw>=28){paint();lastDraw=now;}frame=requestAnimationFrame(animate);}
@@ -508,12 +508,7 @@ function initEarthHero(){
 }
 initEarthHero();
 
-// Decorative motion can be paused; reduced-motion preferences take precedence.
-const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
-let motionPaused=false;try{motionPaused=localStorage.getItem('tahoe-motion-paused')==='true';}catch{}
-function updateMotionControl(){const label=motionPaused?'Reanudar movimiento':'Pausar movimiento';$('homeHero').classList.toggle('motion-paused',motionPaused);$('motionToggle').setAttribute('aria-pressed',String(motionPaused));$('motionToggle').setAttribute('aria-label',t(label));$('motionToggle').title=t(label);$('motionToggle').hidden=motionPreference.matches;set('motionLabel',label);}
-$('motionToggle').addEventListener('click',()=>{motionPaused=!motionPaused;try{localStorage.setItem('tahoe-motion-paused',String(motionPaused));}catch{}updateMotionControl();});
-motionPreference.addEventListener('change',updateMotionControl);
+// Earth motion follows the device’s reduced-motion preference.
 for(const id of ['threshold','heat','missing','capacity','emissivity','scenario','magnitude','noise'])$(id).addEventListener('input',()=>{stopPlayback();render();});
 $('csv').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5*1024*1024)throw new Error('Archivo demasiado grande (5 MB).');imported={points:parseCsv(await file.text()),name:file.name};selected=-1;stopPlayback();render();}catch(err){imported=null;render();set('status',err.message);}});
 $('exportMission').addEventListener('click',()=>{if(mode==='missions'&&report)downloadObject({...report,visualization:'Illustrative; does not indicate actual position, attitude, or fault location.'},'tahoe-expediente-'+missionId+'.json');});
@@ -570,5 +565,5 @@ $('play').addEventListener('click',()=>{if(playing!==null){stopPlayback();return
 $('chart').addEventListener('pointerdown',e=>{if(!active?.points.length||!chartProjection)return;const matrix=$('chart').getScreenCTM();if(!matrix)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());const q=chartProjection;const sample=q.minX+(pt.x-q.L)/(q.W-q.L-q.R)*(q.maxX-q.minX);stopPlayback();selectSample(nearestSample(active.points,sample));});
 $('rotateLeft').addEventListener('click',()=>viewer.rotate(-.25));$('rotateRight').addEventListener('click',()=>viewer.rotate(.25));$('resetView').addEventListener('click',()=>viewer.reset());
 
-setupLanguage();updateMotionControl();lesson();renderNotes();
+setupLanguage();lesson();renderNotes();
 try{const resp=await fetch('./smap-p1.json');if(!resp.ok)throw Error('dataset');dataset=await resp.json();if(dataset.points.length!==800||dataset.training.length!==300)throw Error('sample length');}catch(e){console.error(e)}render();
