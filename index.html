@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#03060c"><title>Tahoe Space — Exploración espacial</title>
-<link rel="stylesheet" href="./style.css?v=0.25">
+<link rel="stylesheet" href="./style.css?v=0.26">
 </head>
 <body>
 <header class="topbar">
@@ -39,7 +39,7 @@
    </svg></h1>
    <h2>Explora el espacio. Comprende la evidencia.</h2>
    <p>Un espacio para aprender sobre satélites, estudiar misiones reales y experimentar con evidencia reproducible.</p><div class="hero-actions"><button class="button primary" data-launch-mode="missions">Explorar misiones</button><button class="button" data-launch-mode="anatomy">Explorar tecnología espacial</button></div>
-  </div><button type="button" class="motion-toggle" id="motionToggle" aria-label="Pausar movimiento" title="Pausar movimiento" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-icon" d="M7 4v12M13 4v12"/><path class="play-icon" d="m6 4 10 6-10 6z"/></svg><span id="motionLabel">Pausar movimiento</span></button><div class="hero-edition"><span>RESEARCH BUILD 0.25</span><span>REAL DATA · REPRODUCIBLE METHODS</span></div>
+  </div><button type="button" class="motion-toggle" id="motionToggle" aria-label="Pausar movimiento" title="Pausar movimiento" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-icon" d="M7 4v12M13 4v12"/><path class="play-icon" d="m6 4 10 6-10 6z"/></svg><span id="motionLabel">Pausar movimiento</span></button><div class="hero-edition"><span>RESEARCH BUILD 0.26</span><span>REAL DATA · REPRODUCIBLE METHODS</span></div>
  </section>
  <section id="investigation" class="sectionhead"><div><p class="eyebrow"><span class="line"></span> Explora · aprende · investiga</p><h2 id="workspaceHeading">Centro de exploración</h2></div><div class="export-actions advanced-only"><button class="button" id="export">Exportar análisis <span aria-hidden="true">↓</span></button><button class="button" id="exportCsv">Exportar CSV</button></div></section>
  <nav class="science-navigation" id="scienceNavigation" aria-label="Ciencias aplicadas" hidden>
@@ -67,6 +67,73 @@
  <section class="panel satellite-academy" id="satelliteAcademy" hidden aria-labelledby="academyTitle"><div class="academy-top"><div><span class="label">TAHOE / AULA ESPACIAL</span><h2 id="academyTitle" tabindex="-1">Anatomía de un satélite</h2><p>Del principio de la órbita a las plataformas y los observatorios más conocidos.</p></div><button class="button" id="academyClose" aria-label="Cerrar guía de satélites">Cerrar guía ✕</button></div><nav class="academy-nav" role="group" aria-label="Contenido de la guía"><button class="academy-tab" data-academy="principles" aria-pressed="true"><span>01</span>Órbita y misión</button><button class="academy-tab" data-academy="systems" aria-pressed="false"><span>02</span>Sistemas</button><button class="academy-tab" data-academy="models" aria-pressed="false"><span>03</span>Modelos 2D</button></nav><div id="academyContent"></div><p class="academy-disclaimer">Material educativo basado en fuentes públicas. Las ilustraciones son originales, conceptuales y no están a escala.</p></section>
  <section class="explore-workspace" id="exploreWorkspace" hidden aria-label="Explorar"></section>
  <section id="scienceClassroom" class="science-classroom" hidden aria-labelledby="scienceIntroTitle">
+
+   <section class="science-inspiration" aria-labelledby="scienceInspirationTitle">
+    <div class="science-inspiration-copy"><p class="science-label">TAHOE / TU FUTURO COMIENZA AQUÍ</p>
+    <h2 id="scienceInspirationTitle">El cielo no es el límite.</h2>
+    <p class="science-inspiration-lead">La ingeniería aeroespacial y aeronáutica es un mundo lleno de posibilidades. Desde crear tecnologías para observar nuestro planeta hasta mejorar la aviación civil, cada pregunta puede convertirse en el inicio de un gran descubrimiento.</p>
+    <p>No necesitas saberlo todo hoy. La curiosidad, las matemáticas y las ganas de aprender son un excelente comienzo. Hay oportunidades también en Chihuahua.</p></div>
+    <a class="science-skip" href="#scienceIntroTitle">Ir a las lecciones <span aria-hidden="true">↓</span></a>
+   </section>
+   <section class="academic-directory" aria-labelledby="academicDirectoryTitle">
+    <div class="academic-directory-heading"><div><p class="science-label">EXPLORA TU CAMINO</p><h2 id="academicDirectoryTitle">Oferta académica</h2><p>Conoce universidades de Chihuahua y México que ofrecen carreras aeroespaciales, aeronáuticas o afines. Consulta directamente sus planes y convocatorias.</p></div></div>
+    <h3 class="academic-group-title">En Chihuahua</h3>
+    <div class="academic-grid academic-grid-local"><article class="academic-card" data-academic-id="uach">
+ <div class="academic-card-head"><span class="academic-mark academic-mark-neutral" aria-hidden="true">UACH</span><div><h4>Universidad Autónoma de Chihuahua</h4><span class="academic-location">Chihuahua, Chihuahua · Campus II</span></div></div>
+ <span class="academic-type">Aeroespacial · Pública</span>
+ <h5>Licenciatura en Ingeniería Aeroespacial</h5><p>Ciencias de materiales, estructuras y tecnología del sector civil. El programa documenta opciones de doble grado internacional.</p>
+ <div class="academic-links"><a href="https://uach.mx/pregrado/licenciatura-en-ingenieria-aeroespacial/" target="_blank" rel="noopener noreferrer">Ver programa oficial <span aria-hidden="true">→</span></a><a href="https://uach.mx/becas/pregrado/" target="_blank" rel="noopener noreferrer">Becas UACH <span aria-hidden="true">→</span></a></div>
+ </article><article class="academic-card" data-academic-id="upch">
+ <div class="academic-card-head"><span class="academic-mark"><img src="./academic-marks/upch.png" alt="" loading="lazy" decoding="async"></span><div><h4>Universidad Politécnica de Chihuahua</h4><span class="academic-location">Chihuahua, Chihuahua · Labor de Terrazas</span></div></div>
+ <span class="academic-type">Aeronáutica · Pública</span>
+ <h5>Ingeniería Aeronáutica</h5><p>Manufactura aeronáutica, materiales, calidad, diseño conceptual y proyectos industriales.</p>
+ <div class="academic-links"><a href="https://www.upchihuahua.edu.mx/ingenieria-aeronautica/" target="_blank" rel="noopener noreferrer">Ver programa oficial <span aria-hidden="true">→</span></a></div>
+ </article><article class="academic-card" data-academic-id="uacj">
+ <div class="academic-card-head"><span class="academic-mark academic-mark-dark"><img src="./academic-marks/uacj.png" alt="" loading="lazy" decoding="async"></span><div><h4>Universidad Autónoma de Ciudad Juárez</h4><span class="academic-location">Ciudad Juárez, Chihuahua · IIT</span></div></div>
+ <span class="academic-type">Aeronáutica · Pública</span>
+ <h5>Ingeniería en Aeronáutica</h5><p>Formación orientada a la manufactura, materiales, mantenimiento y gestión de la aviación civil.</p>
+ <div class="academic-links"><a href="https://www.uacj.mx/oferta/IIT_IAERO.html" target="_blank" rel="noopener noreferrer">Ver programa oficial <span aria-hidden="true">→</span></a></div>
+ </article><article class="academic-card" data-academic-id="utch">
+ <div class="academic-card-head"><span class="academic-mark"><img src="./academic-marks/utch.png" alt="" loading="lazy" decoding="async"></span><div><h4>Universidad Tecnológica de Chihuahua</h4><span class="academic-location">Chihuahua, Chihuahua</span></div></div>
+ <span class="academic-type academic-related">Ruta afín · Pública</span>
+ <h5>Mecatrónica y Mantenimiento Industrial</h5><p>TSU e ingenierías afines al sector. Su oferta publicada no incluye una carrera llamada Ingeniería Aeronáutica.</p>
+ <div class="academic-links"><a href="https://www.utch.edu.mx/index.php/oferta-academica/" target="_blank" rel="noopener noreferrer">Ver programa oficial <span aria-hidden="true">→</span></a><a href="https://noticias.utch.edu.mx/?p=4110" target="_blank" rel="noopener noreferrer">Inglés técnico aeronáutico (2025) <span aria-hidden="true">→</span></a></div>
+ </article></div>
+    <h3 class="academic-group-title">En otras partes de México</h3>
+    <div class="academic-grid"><article class="academic-card" data-academic-id="unam">
+ <div class="academic-card-head"><span class="academic-mark academic-mark-neutral" aria-hidden="true">UNAM</span><div><h4>Universidad Nacional Autónoma de México</h4><span class="academic-location">Ciudad de México y Juriquilla, Querétaro</span></div></div>
+ <span class="academic-type">Aeroespacial · Pública</span>
+ <h5>Ingeniería Aeroespacial</h5><p>Facultad de Ingeniería y ENES Juriquilla. Integra ciencias básicas, tecnología aeronáutica y espacial; consulta el proceso de ingreso indirecto.</p>
+ <div class="academic-links"><a href="https://case.unam.mx/oferta-academica/ing-aeroespacial" target="_blank" rel="noopener noreferrer">Ver programa oficial <span aria-hidden="true">→</span></a></div>
+ </article><article class="academic-card" data-academic-id="unaq">
+ <div class="academic-card-head"><span class="academic-mark"><img src="./academic-marks/unaq.png" alt="" loading="lazy" decoding="async"></span><div><h4>Universidad Aeronáutica en Querétaro</h4><span class="academic-location">Colón, Querétaro · Parque Aeroespacial</span></div></div>
+ <span class="academic-type">Aeronáutica · Pública</span>
+ <h5>Ingenierías aeronáuticas</h5><p>Manufactura, diseño mecánico, electrónica y mantenimiento de aeronaves. Consulta las modalidades y convocatorias de cada programa.</p>
+ <div class="academic-links"><a href="https://www.unaq.edu.mx/oferta-educativa/ing/" target="_blank" rel="noopener noreferrer">Ver programa oficial <span aria-hidden="true">→</span></a><a href="https://www.unaq.edu.mx/admisiones/preguntas-frecuentes-de-aspirantes/" target="_blank" rel="noopener noreferrer">Información para aspirantes <span aria-hidden="true">→</span></a></div>
+ </article><article class="academic-card" data-academic-id="ipn">
+ <div class="academic-card-head"><span class="academic-mark academic-mark-neutral" aria-hidden="true">IPN</span><div><h4>Instituto Politécnico Nacional</h4><span class="academic-location">Ciudad de México y Silao, Guanajuato</span></div></div>
+ <span class="academic-type">Aeronáutica · Pública</span>
+ <h5>Ingeniería Aeronáutica</h5><p>ESIME Ticomán y UPIIG Guanajuato. Ciencias de ingeniería, sistemas de aeronaves, manufactura y servicios de aviación.</p>
+ <div class="academic-links"><a href="https://www.ipn.mx/oferta-educativa/educacion-superior/ver-carrera.html?id=1&amp;lg=es" target="_blank" rel="noopener noreferrer">Ver programa oficial <span aria-hidden="true">→</span></a></div>
+ </article><article class="academic-card" data-academic-id="uanl">
+ <div class="academic-card-head"><span class="academic-mark"><img src="./academic-marks/uanl.png" alt="" loading="lazy" decoding="async"></span><div><h4>Universidad Autónoma de Nuevo León</h4><span class="academic-location">San Nicolás de los Garza, Nuevo León · FIME</span></div></div>
+ <span class="academic-type">Aeronáutica · Pública</span>
+ <h5>Ingeniería Aeronáutica</h5><p>Formación en ciencias de ingeniería, componentes aeronáuticos, materiales, mantenimiento y transporte aéreo civil.</p>
+ <div class="academic-links"><a href="https://www.uanl.mx/oferta/ingeniero-en-aeronautica/" target="_blank" rel="noopener noreferrer">Ver programa oficial <span aria-hidden="true">→</span></a></div>
+ </article><article class="academic-card" data-academic-id="uabc">
+ <div class="academic-card-head"><span class="academic-mark"><img src="./academic-marks/uabc.png" alt="" loading="lazy" decoding="async"></span><div><h4>Universidad Autónoma de Baja California</h4><span class="academic-location">Mexicali y Tijuana (Valle de las Palmas), Baja California</span></div></div>
+ <span class="academic-type">Aeroespacial · Pública</span>
+ <h5>Ingeniería Aeroespacial</h5><p>Materiales, manufactura, estructuras y desarrollo tecnológico para la industria aeroespacial.</p>
+ <div class="academic-links"><a href="https://cgfp.uabc.mx/ingenieria-aeroespacial-2/" target="_blank" rel="noopener noreferrer">Ver programa oficial <span aria-hidden="true">→</span></a><a href="https://ingenieria.mxl.uabc.mx/pe_iae/" target="_blank" rel="noopener noreferrer">Campus Mexicali <span aria-hidden="true">→</span></a></div>
+ </article><article class="academic-card" data-academic-id="upaep">
+ <div class="academic-card-head"><span class="academic-mark academic-mark-neutral" aria-hidden="true">UPAEP</span><div><h4>UPAEP</h4><span class="academic-location">Puebla, Puebla · Campus Puebla</span></div></div>
+ <span class="academic-type">Aeroespacial · Privada</span>
+ <h5>Ingeniería Aeroespacial</h5><p>Aeroestructuras, electrónica, simulación educativa y tecnologías para pequeños satélites.</p>
+ <div class="academic-links"><a href="https://upaep.mx/hazlo/plantilla.php?id=286" target="_blank" rel="noopener noreferrer">Ver programa oficial <span aria-hidden="true">→</span></a><a href="https://upaep.mx/images/upaep/Catalogue_UPAEP2026_PrevFinal.pdf#page=200" target="_blank" rel="noopener noreferrer">Catálogo académico 2026 <span aria-hidden="true">→</span></a></div>
+ </article></div>
+    <p class="academic-note">Selección informativa revisada en enero de 2027; no es un ranking. Las sedes, planes, costos y requisitos de ingreso pueden cambiar. Tahoe Space no está afiliado a estas universidades. Los logotipos pertenecen a sus instituciones; usamos siglas neutras cuando sus reglas de identidad requieren autorización o aconsejan evitar el símbolo en referencias externas.</p>
+    <a class="science-skip academic-bottom-skip" href="#scienceIntroTitle">Comenzar a estudiar <span aria-hidden="true">↓</span></a>
+   </section>
    <header class="science-intro"><div><p class="science-label">TAHOE / AULA DE CIENCIAS</p><h2 id="scienceIntroTitle">Aprende a tu ritmo.</h2><p>Una idea a la vez. Sin cronómetro ni calificaciones; vuelve, practica o profundiza cuando quieras.</p></div><aside class="science-progress"><span class="science-label">TU PROGRESO</span><strong id="scienceProgress">Comienza cuando quieras</strong><progress id="scienceProgressBar" value="0" max="28" aria-label="Progreso de aprendizaje"></progress><small id="scienceProgressNotice">Progreso local · sin plazos</small></aside></header>
    <nav class="science-subjects" role="group" aria-label="Disciplinas científicas">
     <button type="button" data-science-subject="math" aria-pressed="true"><span class="science-subject-number">01</span><span class="science-subject-symbol" aria-hidden="true">x²</span><strong>Matemáticas</strong><small>Medir e interpretar datos</small></button>
@@ -144,6 +211,6 @@
    <p>Pago externo en MXN. Sin suscripción ni acceso exclusivo.</p>
   </div>
  </section>
- <footer><span>TAHOE SPACE · INVESTIGACIÓN INDEPENDIENTE</span><a href="https://jasso25.github.io/Tahoe-Space/community.html">Comunidad / Community ↗</a><span>Sin sistemas operacionales · v0.25</span></footer>
-</main><script type="module" src="./app.mjs?v=0.25"></script>
+ <footer><span>TAHOE SPACE · INVESTIGACIÓN INDEPENDIENTE</span><a href="https://jasso25.github.io/Tahoe-Space/community.html">Comunidad / Community ↗</a><span>Sin sistemas operacionales · v0.26</span></footer>
+</main><script type="module" src="./app.mjs?v=0.26"></script>
 </body></html>
