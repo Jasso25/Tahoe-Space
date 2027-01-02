@@ -1,4 +1,9 @@
 const translations=new Map(`
+Selecciona una universidad para conocer su programa y visitar su sitio oficial.	Select a university to discover its program and visit its official website.
+Universidades y programas	Universities and programs
+Programa académico	Academic program
+Enlaces oficiales	Official links
+↑ Volver a la lista	↑ Back to the list
 TAHOE / TU FUTURO COMIENZA AQUÍ	TAHOE / YOUR FUTURE STARTS HERE
 El cielo no es el límite.	The sky is not the limit.
 La ingeniería aeroespacial y aeronáutica es un mundo lleno de posibilidades. Desde crear tecnologías para observar nuestro planeta hasta mejorar la aviación civil, cada pregunta puede convertirse en el inicio de un gran descubrimiento.	Aerospace and aeronautical engineering open a world of possibilities. From technologies that observe our planet to improvements in civil aviation, every question can be the beginning of a great discovery.
@@ -61,7 +66,7 @@ Abrir Explorar	Open Explore
 Explorar tecnología espacial	Explore space technology
 Tecnología aeroespacial	Aerospace technology
 
-Sin sistemas operacionales · v0.26	No operational systems · v0.26
+Sin sistemas operacionales · v0.27	No operational systems · v0.27
 MÉXICO / INDUSTRIA AEROESPACIAL	MEXICO / AEROSPACE INDUSTRY
 Conoce las empresas, los programas civiles y la cadena industrial que conecta Chihuahua con la aviación mundial.	Discover the companies, civilian programs and industrial supply chain connecting Chihuahua to global aviation.
 Explorar Chihuahua ↗	Explore Chihuahua ↗
