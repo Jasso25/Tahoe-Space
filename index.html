@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Tahoe Space — Exploración espacial</title>
-<link rel="stylesheet" href="./style.css?v=0.30">
+<link rel="stylesheet" href="./style.css?v=0.31">
 </head>
 <body>
 <header class="topbar">
@@ -39,11 +39,11 @@
    </svg></h1>
    <h2>Explora el espacio. Comprende la evidencia.</h2>
    <p>Un espacio para aprender sobre satélites, estudiar misiones reales y experimentar con evidencia reproducible.</p><div class="hero-actions"><button class="button primary" data-launch-mode="missions">Explorar misiones</button><button class="button" data-launch-mode="anatomy">Explorar tecnología espacial</button></div>
-  </div><button type="button" class="motion-toggle" id="motionToggle" aria-label="Pausar movimiento" title="Pausar movimiento" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-icon" d="M7 4v12M13 4v12"/><path class="play-icon" d="m6 4 10 6-10 6z"/></svg><span id="motionLabel">Pausar movimiento</span></button><div class="hero-edition"><span>RESEARCH BUILD 0.30</span><span>REAL DATA · REPRODUCIBLE METHODS</span><a class="earth-credit" href="https://science.nasa.gov/svs/blue-marble-2015/" target="_blank" rel="noopener noreferrer">NASA / SUOMI NPP · BLUE MARBLE 2015 ↗</a></div>
+  </div><button type="button" class="motion-toggle" id="motionToggle" aria-label="Pausar movimiento" title="Pausar movimiento" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-icon" d="M7 4v12M13 4v12"/><path class="play-icon" d="m6 4 10 6-10 6z"/></svg><span id="motionLabel">Pausar movimiento</span></button><div class="hero-edition"><span>RESEARCH BUILD 0.31</span><span>REAL DATA · REPRODUCIBLE METHODS</span><a class="earth-credit" href="https://science.nasa.gov/svs/blue-marble-2015/" target="_blank" rel="noopener noreferrer">NASA / SUOMI NPP · BLUE MARBLE 2015 ↗</a></div>
  </section>
  <section id="investigation" class="sectionhead"><div><p class="eyebrow"><span class="line"></span> Explora · aprende · investiga</p><h2 id="workspaceHeading">Centro de exploración</h2></div><div class="export-actions advanced-only"><button class="button" id="export">Exportar análisis <span aria-hidden="true">↓</span></button><button class="button" id="exportCsv">Exportar CSV</button></div></section>
  <nav class="science-navigation" id="scienceNavigation" aria-label="Ciencias aplicadas" hidden>
-  <button type="button" data-launch-mode="science" id="scienceLessonsNav" aria-pressed="true">Temas científicos</button>
+  <button type="button" data-launch-mode="science" id="scienceLessonsNav" aria-pressed="true">Plan de estudio</button>
   <details id="scienceLabs" class="science-labs-nav"><summary><span>Laboratorios</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="science-labs-menu">
    <button type="button" data-launch-mode="real"><strong>Telemetría SMAP</strong><small>Datos reales de NASA/JPL</small></button>
    <button type="button" data-launch-mode="simulation"><strong>Laboratorio térmico</strong><small>Simulación de temperatura</small></button>
@@ -73,7 +73,7 @@
     <h2 id="scienceInspirationTitle">El cielo no es el límite.</h2>
     <p class="science-inspiration-lead">La ingeniería aeroespacial y aeronáutica es un mundo lleno de posibilidades. Desde crear tecnologías para observar nuestro planeta hasta mejorar la aviación civil, cada pregunta puede convertirse en el inicio de un gran descubrimiento.</p>
     <p>No necesitas saberlo todo hoy. La curiosidad, las matemáticas y las ganas de aprender son un excelente comienzo. Hay oportunidades también en Chihuahua.</p>
-    <a class="science-skip" href="#scienceIntroTitle">Ir a las lecciones <span aria-hidden="true">↓</span></a></div><figure class="science-landmark"><img src="./valley-media/chihuahua-entrance.jpg" width="678" height="452" alt="Monumento naranja en la entrada de Chihuahua, con el paisaje montañoso al fondo." loading="lazy" decoding="async"><figcaption>Entrada a Chihuahua, México</figcaption></figure>
+    <a class="science-skip" href="#scienceIntroTitle">Ir al plan de estudio <span aria-hidden="true">↓</span></a></div><figure class="science-landmark"><img src="./valley-media/chihuahua-entrance.jpg" width="678" height="452" alt="Monumento naranja en la entrada de Chihuahua, con el paisaje montañoso al fondo." loading="lazy" decoding="async"><figcaption>Entrada a Chihuahua, México</figcaption></figure>
    </section>
    <section class="academic-directory" aria-labelledby="academicDirectoryTitle">
     <div class="academic-directory-heading"><div><p class="science-label">EXPLORA TU CAMINO</p><h2 id="academicDirectoryTitle">Oferta académica</h2><p>Conoce universidades de Chihuahua y México que ofrecen carreras aeroespaciales, aeronáuticas o afines. Consulta directamente sus planes y convocatorias.</p></div></div>
@@ -140,18 +140,7 @@
     <p class="academic-note">Selección informativa revisada en enero de 2027; no es un ranking. Las sedes, planes, costos y requisitos de ingreso pueden cambiar. Tahoe Space no está afiliado a estas universidades. Los logotipos pertenecen a sus instituciones; usamos siglas neutras cuando sus reglas de identidad requieren autorización o aconsejan evitar el símbolo en referencias externas.</p>
     <a class="science-skip academic-bottom-skip" href="#scienceIntroTitle">Comenzar a estudiar <span aria-hidden="true">↓</span></a>
    </section>
-   <header class="science-intro"><div><p class="science-label">TAHOE / AULA DE CIENCIAS</p><h2 id="scienceIntroTitle">Aprende a tu ritmo.</h2><p>Una idea a la vez. Sin cronómetro ni calificaciones; vuelve, practica o profundiza cuando quieras.</p></div><aside class="science-progress"><span class="science-label">TU PROGRESO</span><strong id="scienceProgress">Comienza cuando quieras</strong><progress id="scienceProgressBar" value="0" max="28" aria-label="Progreso de aprendizaje"></progress><small id="scienceProgressNotice">Progreso local · sin plazos</small></aside></header>
-   <nav class="science-subjects" role="group" aria-label="Disciplinas científicas">
-    <button type="button" data-science-subject="math" aria-pressed="true"><span class="science-subject-number">01</span><span class="science-subject-symbol" aria-hidden="true">x²</span><strong>Matemáticas</strong><small>Medir e interpretar datos</small></button>
-    <button type="button" data-science-subject="physics" aria-pressed="false"><span class="science-subject-number">02</span><span class="science-subject-symbol" aria-hidden="true">E</span><strong>Física</strong><small>Energía, calor y medición</small></button>
-    <button type="button" data-science-subject="chemistry" aria-pressed="false"><span class="science-subject-number">03</span><span class="science-subject-symbol" aria-hidden="true">mol</span><strong>Química</strong><small>Materia y transformaciones</small></button>
-    <button type="button" data-science-subject="calculus" aria-pressed="false"><span class="science-subject-number">04</span><span class="science-subject-symbol" aria-hidden="true">∫</span><strong>Cálculo</strong><small>Cambio y acumulación</small></button>
-   </nav>
-   <div class="science-study-toolbar"><div class="science-levels" role="group" aria-label="Nivel de estudio"><button type="button" data-science-level="basic" aria-pressed="true">Básico</button><button type="button" data-science-level="advanced" aria-pressed="false">Avanzado</button></div><span id="scienceSubjectProgress" class="science-route-info"></span><button class="science-picker-toggle" type="button" id="sciencePickToggle" aria-controls="scienceIndex" aria-expanded="false">Elegir tema</button></div>
-   <aside class="science-index" id="scienceIndex" aria-label="Índice de temas" hidden><div class="science-index-head"><h3>Temario</h3><p id="scienceLessonCount" class="science-label" role="status"></p></div><label for="scienceSearch" class="science-label science-search-label">Buscar en esta materia</label><div class="science-search"><input id="scienceSearch" type="search" placeholder="Buscar tema" autocomplete="off" maxlength="80"><button type="button" id="scienceClear" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">×</button></div><div id="scienceLessonList" class="science-lesson-list"></div></aside>
-   <div class="science-workbench"><article id="scienceLessonDetail" class="science-lesson-detail" aria-label="Lección seleccionada"></article></div>
-   <details class="science-lab-disclosure" id="scienceLabDisclosure" hidden><summary>Explorar minilaboratorio (opcional)</summary><section id="scienceLab" class="science-lab" aria-label="Minilaboratorio didáctico"></section></details>
-   <p class="science-scope">Contenido educativo con ejemplos idealizados. Los resultados no son datos de vuelo, diagnósticos certificados ni especificaciones de vehículos. Consulta las fuentes y conserva el contexto de cada resultado.</p>
+   <section id="studyPlan" class="study-plan" aria-labelledby="scienceIntroTitle"></section>
  </section>
  <section class="valley-workspace" id="valleyWorkspace" hidden aria-label="Chihuahua Aerospace Valley"></section>
  <section class="mission-browser panel" id="missionBrowser" hidden aria-labelledby="missionCatalogTitle">
@@ -217,6 +206,6 @@
    <p>Pago externo en MXN. Sin suscripción ni acceso exclusivo.</p>
   </div>
  </section>
- <footer><span>TAHOE SPACE · INVESTIGACIÓN INDEPENDIENTE</span><a href="https://jasso25.github.io/Tahoe-Space/community.html">Comunidad / Community ↗</a><span>Sin sistemas operacionales · v0.30</span></footer>
-</main><script type="module" src="./app.mjs?v=0.30"></script>
+ <footer><span>TAHOE SPACE · INVESTIGACIÓN INDEPENDIENTE</span><a href="https://jasso25.github.io/Tahoe-Space/community.html">Comunidad / Community ↗</a><span>Sin sistemas operacionales · v0.31</span></footer>
+</main><script type="module" src="./app.mjs?v=0.31"></script>
 </body></html>

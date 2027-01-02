@@ -241,3 +241,7 @@ The selected southern-hemisphere viewing angle keeps the unobserved north-polar 
 ## v0.30 — Navigation and motion
 
 Hover and keyboard focus reveal a short blue underline on navigation, search, profile and settings controls while retaining the selected section. New views and menus use short entry fades; transitions never delay interactive navigation, and reduced-motion preferences disable animation.
+
+## v0.31 — Study plan
+
+Replaces the embedded guided science classroom with an independent bilingual, grouped curriculum map (46 subjects in eight branches). Inspired by UACH 2024, MIT AeroAstro Course 16 and general institute requirements, with UNAM 2023 and TU Delft references. Subject names and order are Tahoe's educational interpretation, not an official degree or equivalency. The first group includes biology as a general science (MIT reference, not an obligatory UACH subject). Users can download the whole roadmap, a branch or one subject in JSON and Markdown, with learning goals, suggested prerequisites, topics, safe conceptual activities, and source links. Existing foundational science lessons are preserved as optional supplemental worked examples in downloadable guides; mission and search links lead to their corresponding subject. User progress data is not deleted. Labs, the academic directory, and all other sections remain separate and intact.

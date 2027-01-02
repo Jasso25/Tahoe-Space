@@ -271,3 +271,21 @@ assert(findExploreItems('Hail Mary','cinema').some(c=>c.id==='cinema-hail-mary')
 assert(findExploreItems('energía').some(c=>c.id==='irosa'));
 assert.equal(findExploreItems('unmatched-xyz').length,0);
 console.log('PASS: 500 unique bilingual profiles, 6 categories, attributed sources, fictional specifications vs feasibility, photo metadata.');
+
+{
+ const {studyBranches,studySubjects,studySources,buildStudyGuide,findStudySubjects}=await import('./study-plan.mjs');
+ const ids=new Set(studySubjects.map(s=>s.id));
+ if(ids.size!==46||studyBranches.length!==8)throw new Error('Study plan counts');
+ const branchIds=new Set(studyBranches.map(b=>b.id));
+ for(const s of studySubjects){
+  if(!branchIds.has(s.branch)||!s.title.es||!s.title.en||!s.goal.es||!s.goal.en||s.topics.es.length!==3||s.topics.en.length!==3||!s.practice.es||!s.practice.en||s.references.some(k=>!studySources[k])||s.prerequisites.some(k=>!ids.has(k)||k===s.id))throw Error('Invalid study subject: '+s.id);
+  for(const lang of ['es','en']){const g=JSON.parse(JSON.stringify(buildStudyGuide(s.id,lang)));if(g.subjects.length!==1||g.subjects[0].id!==s.id||g.subjects[0].resources.some(r=>!r.url.startsWith('https://')))throw Error('Invalid subject guide: '+s.id);}
+ }
+ for(const lang of ['es','en']){
+  const all=buildStudyGuide('all',lang);
+  if(all.subjects.length!==46||all.subjects.flatMap(s=>s.supplementaryLessons).length!==28)throw Error('Incomplete guide');
+  for(const b of studyBranches)if(buildStudyGuide(b.id,lang).subjects.length!==studySubjects.filter(s=>s.branch===b.id).length)throw Error('Incomplete branch guide '+b.id);
+ }
+ if(!findStudySubjects('biología').some(s=>s.id==='biology')||!findStudySubjects('mathematics').some(s=>s.id==='math'))throw Error('Study plan bilingual search');
+ console.log('PASS: independent bilingual study plan, 46 subjects, eight branches, verified source fields and preserved 28 supplementary lessons.');
+}
