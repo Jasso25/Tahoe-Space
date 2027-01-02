@@ -249,3 +249,7 @@ Replaces the embedded guided science classroom with an independent bilingual, gr
 ## v0.32 — Valley map
 
 The Valley header displays the user-provided Chihuahua aerospace industry illustration (1536 × 1024, full framing and optimized WebP); it can be enlarged in an accessible image dialog. The map is illustrative, and individual locations are not independently verified. The photograph of the entrance monument continues unchanged in Applied Sciences.
+
+## v0.33 — Home framing and navigation
+
+The Earth is sized to fit the hero height, with a clear Spanish/English caption giving the actual acquisition date (October 14, 2015), Suomi NPP VIIRS and NASA Blue Marble source. The homepage no longer exposes a pause button; the renderer still respects device reduced-motion and visibility settings. Navigation is ordered Home, Valley, Studies (Estudios), Discover (Conoce), Real Missions, Research Desk; internal modes and existing content are preserved.

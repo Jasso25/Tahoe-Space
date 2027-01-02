@@ -1,4 +1,12 @@
 const translations=new Map(`
+Estudios	Studies
+Conoce	Discover
+Conoce la tecnología aeroespacial	Discover aerospace technology
+Abrir Conoce	Open Discover
+Imágenes satelitales reales de la Tierra	Real satellite imagery of Earth
+14 de octubre de 2015 · Satélite Suomi NPP (VIIRS)	October 14, 2015 · Suomi NPP satellite (VIIRS)
+Fuente: NASA · Blue Marble 2015 ↗	Source: NASA · Blue Marble 2015 ↗
+Rotación e iluminación ilustrativas	Illustrative rotation and lighting
 Plan de estudio	Study plan
 Ir al plan de estudio	Go to the study plan
 Monumento naranja en la entrada de Chihuahua, con el paisaje montañoso al fondo.	Orange monument at the entrance to Chihuahua, with mountains in the background.

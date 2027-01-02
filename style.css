@@ -1151,3 +1151,25 @@ button,a,input,select,textarea{transition:color var(--ui-fast) var(--ui-ease),ba
 .valley-map-viewport img{display:block;width:100%;height:auto;max-width:none}
 .valley-map-note{font:400 12px/1.5 var(--system);color:#b9cce0;margin:10px 0 0}
 @media(max-width:760px){.valley-landmark{max-width:510px}.valley-map-dialog{padding:10px}.valley-map-heading h3{font-size:15px}.valley-map-viewport img{width:1050px;max-width:none}}
+
+/* v0.33 — fit the complete Earth in the hero and credit its real imagery. */
+@media(min-width:761px){
+ .earth-globe{width:min(48vw,690px,calc(clamp(540px,78vh,780px) - 40px));right:clamp(14px,3vw,48px);top:50%}
+ .cinematic-hero .hero-copy{max-width:min(51%,660px)}
+}
+@media(min-width:761px) and (max-width:1180px){
+ .earth-globe{width:min(49vw,600px,calc(clamp(540px,78vh,780px) - 40px));right:2vw}
+ .cinematic-hero .hero-copy{max-width:56%}
+}
+.hero-edition{gap:4px;max-width:calc(100% - 44px);color:#b8d3e9;font:400 12px/1.45 var(--system);letter-spacing:0;text-align:right;z-index:3}
+.hero-edition strong{color:#f0f6fd;font-weight:500;font-size:13px;letter-spacing:0}
+.hero-edition .earth-credit{color:#91caff;font-size:12px;letter-spacing:0;opacity:1}
+.hero-edition small{color:#8eabc6;font:400 10px/1.4 var(--system)}
+@media(max-width:760px){
+ .earth-globe{width:min(83vw,450px);top:18px;right:50%;transform:translateX(50%)}
+ body:not(.expert) .cinematic-hero,.cinematic-hero{padding-bottom:114px}
+ .hero-edition{font-size:10px;max-width:calc(100% - 44px)}
+ .hero-edition strong{font-size:12px}
+ .hero-edition .earth-credit{font-size:11px}
+ .hero-edition small{font-size:9px}
+}
