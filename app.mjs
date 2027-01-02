@@ -11,7 +11,7 @@ import {sampleState,nearestSample} from './visual-state.mjs';
 import {scienceLessons,scienceSubjects} from './science-lessons.mjs';
 import {findScienceLessons} from './science-classroom.mjs';
 import {createStudyPlan,findStudySubjects,studyBranches} from './study-plan.mjs';
-import {createValleyWorkspace,findValleyCompanies} from './valley.mjs?v=0.25';
+import {createValleyWorkspace,findValleyCompanies} from './valley.mjs?v=0.32';
 import {exploreItems} from './explore-data.mjs?v=0.23';
 import {createExploreWorkspace,findExploreItems} from './explore.mjs?v=0.23';
 const $=id=>document.getElementById(id);
