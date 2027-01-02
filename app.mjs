@@ -258,9 +258,17 @@ function lesson(){
 }
 function changeMode(next){
  if(!['home','anatomy','science','valley','missions','real','simulation','sensor','import','compare'].includes(next))return;
- stopPlayback();if(next!=='anatomy')academyOpen=false;mode=next;selected=-1;
+ const previousMode=mode;stopPlayback();if(next!=='anatomy')academyOpen=false;mode=next;selected=-1;
  document.querySelectorAll('.tab').forEach(x=>{const on=x.dataset.mode===mode;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
  updateNavSelection();lesson();render();
+ // Give changing headings the same brief entry as the newly visible workspace.
+ // Do not delay navigation, reset focus, or animate when reduced motion is requested.
+ if(previousMode!==mode&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const heading=$('workspaceHeading');if(typeof heading.animate==='function'){
+   heading.getAnimations().forEach(a=>a.cancel());
+   heading.animate([{opacity:.58,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:210,easing:'cubic-bezier(.22,.75,.25,1)'});
+  }
+ }
 }
 function launchMode(next){closeNavigation();if(next==='missions'){showMissionCatalog('cases');return;}if(next==='import'&&!expert)setLevel(true);changeMode(next);if(next==='home'){document.querySelector('.brand').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});return;}$('workspaceHeading').setAttribute('tabindex','-1');$('workspaceHeading').focus({preventScroll:true});$('investigation').scrollIntoView({block:'start',behavior:'smooth'});}
 function openExploreItem(id){if(!exploreWorkspace.selectItem(id))return;launchMode('anatomy');exploreWorkspace.focusDetail();}

@@ -237,3 +237,7 @@ Google Maps campus links use the documented Maps URLs format (https://developers
 
 Homepage Earth texture: [NASA Scientific Visualization Studio, Blue Marble 2015](https://science.nasa.gov/svs/blue-marble-2015/), Suomi NPP VIIRS mosaic (14 October 2015); visualization by Jesse Allen, animation by Amy Moran. Resampled from the original flat-map TIFF. Tahoe renders the map on a rotating sphere with illustrative lighting and an accelerated rotation (not live Earth, actual light/time, orbital or attitude data). Static fallback from the same imagery. Motion honors the pause button and reduced-motion preferences and stops outside the visible homepage. Decorative star positions are fictional.
 The selected southern-hemisphere viewing angle keeps the unobserved north-polar strip outside the displayed hemisphere; no missing satellite pixels are fabricated.
+
+## v0.30 — Navigation and motion
+
+Hover and keyboard focus reveal a short blue underline on navigation, search, profile and settings controls while retaining the selected section. New views and menus use short entry fades; transitions never delay interactive navigation, and reduced-motion preferences disable animation.

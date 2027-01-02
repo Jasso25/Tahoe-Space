@@ -1033,3 +1033,46 @@ body h1,body h2,body h3,body h4{color:var(--stellar-white)}
 @media(max-width:760px){
  .cinematic-hero .earth-scene:after{background:linear-gradient(180deg,transparent 0%,transparent 15%,#0000009c 30%,#000000ef 50%,#000 67%)}
 }
+
+/* v0.30 — responsive microinteractions. Navigation never waits for an animation. */
+:root{--ui-ease:cubic-bezier(.22,.75,.25,1);--ui-fast:170ms;--ui-enter:240ms}
+button,a,input,select,textarea{transition:color var(--ui-fast) var(--ui-ease),background-color var(--ui-fast) var(--ui-ease),border-color var(--ui-fast) var(--ui-ease),box-shadow var(--ui-fast) var(--ui-ease)}
+.topbar :is(.main-nav>.tab,.global-search-trigger,.header-icon,#settingsToggle,.menu-toggle,.brand){position:relative;transition:color var(--ui-fast) var(--ui-ease),background-color var(--ui-fast) var(--ui-ease)}
+/* The actual selected section remains marked while another is previewed by hover. */
+.topbar .main-nav>.tab::after,
+.topbar :is(.global-search-trigger,.header-icon,#settingsToggle,.menu-toggle,.brand)::after{
+ content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;
+ background:#8fcaff;transform:scaleX(0);transform-origin:left center;opacity:.72;
+ transition:transform 210ms var(--ui-ease),opacity 160ms var(--ui-ease);
+ pointer-events:none;
+}
+.topbar .main-nav>.tab.active::after,
+.topbar .main-nav>.tab[aria-pressed=true]::after,
+.topbar :is(.global-search-trigger,.header-icon,#settingsToggle,.menu-toggle)[aria-expanded=true]::after{transform:scaleX(1);opacity:1}
+.topbar .main-nav>.tab:focus-visible::after,
+.topbar :is(.global-search-trigger,.header-icon,#settingsToggle,.menu-toggle,.brand):focus-visible::after{transform:scaleX(1);opacity:.9}
+.topbar :is(.global-search-trigger,.header-icon,#settingsToggle,.menu-toggle)::after{left:8px;right:8px;bottom:3px}
+.topbar .brand::after{left:40px;right:0;bottom:1px}
+@media(hover:hover){
+ .topbar .main-nav>.tab:hover::after,
+ .topbar :is(.global-search-trigger,.header-icon,#settingsToggle,.menu-toggle,.brand):hover::after{transform:scaleX(1);opacity:.9}
+ .topbar .main-nav>.tab:hover,.topbar :is(.global-search-trigger,.header-icon,#settingsToggle,.menu-toggle):hover{color:#bce1ff}
+}
+@media(max-width:1180px){
+ .topbar .main-nav>.tab::after{left:4px;right:auto;width:40px;bottom:7px}
+}
+@keyframes tahoe-view-enter{from{opacity:.50;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tahoe-detail-enter{from{opacity:.64;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tahoe-menu-enter{from{opacity:.35;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+/* Each visible panel enters without obstructing clicks, scroll, focus or the globe. */
+:is(#homeHero,#homeDashboard,#exploreWorkspace,#scienceClassroom,#valleyWorkspace,#researchDesk,#archiveWorkspace):not([hidden]){animation:tahoe-view-enter var(--ui-enter) var(--ui-ease) backwards}
+:is(#exploreDetail,#missionBrowser,#missionDetailHeader,#satelliteAcademy,.academic-card):not([hidden]),
+#valleyDetail>.valley-detail-head,.science-step-content>.science-learning-step{animation:tahoe-detail-enter 210ms var(--ui-ease) backwards}
+:is(.settings-dropdown,.profile-dropdown):not([hidden]),.global-search-dialog[open],.main-nav.mobile-open,.science-labs-nav[open]>.science-labs-menu{animation:tahoe-menu-enter 180ms var(--ui-ease) backwards}
+.explore-photo img{transition:transform 280ms var(--ui-ease),opacity var(--ui-fast) var(--ui-ease)}
+@media(hover:hover){.explore-card:hover .explore-photo img{transform:scale(1.025)}}
+/* Honor system accessibility preferences, including hover lines without motion. */
+@media(prefers-reduced-motion:reduce){
+ .topbar .main-nav>.tab::after,.topbar :is(.global-search-trigger,.header-icon,#settingsToggle,.menu-toggle,.brand)::after{transition:none!important}
+ .explore-card:hover .explore-photo img{transform:none}
+}
